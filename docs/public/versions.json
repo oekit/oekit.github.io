@@ -1,13 +1,17 @@
 {
-  "generatedAt": "2026-11-28T09:53:12Z",
+  "generatedAt": "2026-11-28T23:02:21Z",
   "org": "oekit",
   "modules": [
     {
       "module": "pkg",
-      "latest": "v0.61.5",
+      "latest": "v0.62.0",
       "nested": [],
       "matrixDeps": [],
       "breakingIndex": [
+        {
+          "version": "v0.62.0",
+          "line": "refactor(convert)!: 删除 5 个零调用方的 client-IP 死面（#617）——GetClientIP / GetClientIPWithProxies / GetClientIPWithXRI / GetClientIPWithProxiesAndXRI 与 ResolveClientIPWithXRI 全仓 0 生产调用方（活路径是 Set 形态 ResolveClie"
+        },
         {
           "version": "v0.59.0",
           "line": "v0.58.2 起标记 Deprecated 的 toolname 包**本版删除**——不再保留兼容壳。理由：归位公告（v0.58.2）已给出明确替代（github.com/oagentkit/toolname，API 逐字一致），兼容壳多留一天，「新代码该写哪个 import」的歧义就多一天。"
@@ -116,7 +120,7 @@
     },
     {
       "module": "concurrency",
-      "latest": "v0.40.0",
+      "latest": "v0.41.0",
       "nested": [],
       "matrixDeps": [
         "pkg"
@@ -158,7 +162,7 @@
     },
     {
       "module": "logx",
-      "latest": "v0.12.1",
+      "latest": "v0.13.0",
       "nested": [
         {
           "path": "hertzlog",
