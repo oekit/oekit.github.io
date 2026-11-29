@@ -50,11 +50,13 @@ Migrating from the ekit monolith to oekit: path mapping, API changes, version co
 > etc. are **standalone nested modules** (with their own tags), not leftovers of two-level
 > directories.
 >
-> **The full matrix has 12 nested modules** (each released independently; the import path is the
+> **The full matrix has 15 nested modules** (each released independently; the import path is the
 > module path): `bootstrap/nacos`, `bootstrap/obs`, `logx/sink`, `logx/hlog`, `logx/hertzlog`,
 > `logx/kitexlog`, `timertask/redis`, `registry/nacosimpl`, `registry/nacos`,
 > `kitex/observability/tracing/instrumentation/kitexotel`, `kitex/istio`,
-> `kitex/cmd/thrift2openapi`, `tracing/tests`. They are the vehicle for **dependency isolation** —
+> `kitex/cmd/thrift2openapi`, `tracing/gormotel`, `tracing/redisotel`,
+> `core/transport/hertzbridge` (the last three from the 2026-11-28 governance split). They are
+> the vehicle for **dependency isolation** —
 > a consumer that only imports the root module is not pulled into these heavy dependencies
 > (`logx/sink` isolates lumberjack, `bootstrap/nacos` isolates ~50 Alibaba Cloud SDKs,
 > `timertask/redis` isolates go-redis, `kitex/istio` isolates xds, `kitex/.../kitexotel` isolates
@@ -67,7 +69,7 @@ Migrating from the ekit monolith to oekit: path mapping, API changes, version co
 > go get github.com/oekit/timertask/redis@latest
 > ```
 >
-> The full 11 entries (with responsibilities and install lines) are in the "nested modules"
+> The full 15 entries (with responsibilities and install lines) are in the "nested modules"
 > section of [llms.txt](https://oekit.github.io/llms.txt).
 
 ### bootstrap.Run removal rewrite (v0.4.0)
