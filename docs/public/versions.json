@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T23:02:21Z",
+  "generatedAt": "2026-11-29T04:28:26Z",
   "org": "oekit",
   "modules": [
     {
@@ -263,12 +263,32 @@
     },
     {
       "module": "core",
-      "latest": "v0.18.0",
-      "nested": [],
+      "latest": "v0.19.0",
+      "nested": [
+        {
+          "path": "transport/hertzbridge",
+          "latest": "v0.1.0",
+          "breakingIndex": [
+            {
+              "version": "transport/hertzbridge/v0.1.0",
+              "line": "refactor(core)!: transport/hertzbridge 拆为嵌套模块——cloudwego/hertz 出基础层根 go.mod（#257）。#37 重依赖嵌套纪律：core 是基础层（13 仓 require），hertz 却平铺根 go.mod（唯一生产消费点是 hertzbridge 一个子包）——框架版本选择权交给基础层、DESC「transport 仅标准库」承诺被"
+            }
+          ],
+          "hostVersion": "v0.19.0"
+        }
+      ],
       "matrixDeps": [
         "pkg"
       ],
       "breakingIndex": [
+        {
+          "version": "transport/hertzbridge/v0.1.0",
+          "line": "refactor(core)!: transport/hertzbridge 拆为嵌套模块——cloudwego/hertz 出基础层根 go.mod（#257）。#37 重依赖嵌套纪律：core 是基础层（13 仓 require），hertz 却平铺根 go.mod（唯一生产消费点是 hertzbridge 一个子包）——框架版本选择权交给基础层、DESC「transport 仅标准库」承诺被"
+        },
+        {
+          "version": "v0.19.0",
+          "line": "refactor(core)!: transport/hertzbridge 拆为嵌套模块——cloudwego/hertz 出基础层根 go.mod（#257）。#37 重依赖嵌套纪律：core 是基础层（13 仓 require），hertz 却平铺根 go.mod（唯一生产消费点是 hertzbridge 一个子包）——框架版本选择权交给基础层、DESC「transport 仅标准库」承诺被"
+        },
         {
           "version": "v0.15.0",
           "line": "feat(transport): 新增 transport/hertzbridge 子包——hertz RequestContext/RequestHeader/ResponseHeader → transport 抽象的适配单源（middleware#177 中期方案、middleware#180 落点）：NewServerTransport/NewServerContext/NewReques"
@@ -350,13 +370,48 @@
     },
     {
       "module": "tracing",
-      "latest": "v0.4.9",
-      "nested": [],
+      "latest": "v0.5.0",
+      "nested": [
+        {
+          "path": "gormotel",
+          "latest": "v0.1.0",
+          "breakingIndex": [
+            {
+              "version": "gormotel/v0.1.0",
+              "line": "refactor(tracing)!: gormotel/redisotel 拆为嵌套模块——gorm/sqlite/go-redis 重依赖出根模块（#215）。#37 重依赖嵌套纪律：两包此前平铺根 go.mod，只要 trace_id 真相源的消费方（middleware/httpx/network）也被连带拖进数据层模块图。根 go.mod/go.sum 的 gorm/sqlite/go-"
+            }
+          ],
+          "hostVersion": "v0.5.0"
+        },
+        {
+          "path": "redisotel",
+          "latest": "v0.1.0",
+          "breakingIndex": [
+            {
+              "version": "redisotel/v0.1.0",
+              "line": "refactor(tracing)!: gormotel/redisotel 拆为嵌套模块——gorm/sqlite/go-redis 重依赖出根模块（#215）。#37 重依赖嵌套纪律：两包此前平铺根 go.mod，只要 trace_id 真相源的消费方（middleware/httpx/network）也被连带拖进数据层模块图。根 go.mod/go.sum 的 gorm/sqlite/go-"
+            }
+          ],
+          "hostVersion": "v0.5.0"
+        }
+      ],
       "matrixDeps": [
         "logx",
         "pkg"
       ],
       "breakingIndex": [
+        {
+          "version": "redisotel/v0.1.0",
+          "line": "refactor(tracing)!: gormotel/redisotel 拆为嵌套模块——gorm/sqlite/go-redis 重依赖出根模块（#215）。#37 重依赖嵌套纪律：两包此前平铺根 go.mod，只要 trace_id 真相源的消费方（middleware/httpx/network）也被连带拖进数据层模块图。根 go.mod/go.sum 的 gorm/sqlite/go-"
+        },
+        {
+          "version": "gormotel/v0.1.0",
+          "line": "refactor(tracing)!: gormotel/redisotel 拆为嵌套模块——gorm/sqlite/go-redis 重依赖出根模块（#215）。#37 重依赖嵌套纪律：两包此前平铺根 go.mod，只要 trace_id 真相源的消费方（middleware/httpx/network）也被连带拖进数据层模块图。根 go.mod/go.sum 的 gorm/sqlite/go-"
+        },
+        {
+          "version": "v0.5.0",
+          "line": "refactor(tracing)!: gormotel/redisotel 拆为嵌套模块——gorm/sqlite/go-redis 重依赖出根模块（#215）。#37 重依赖嵌套纪律：两包此前平铺根 go.mod，只要 trace_id 真相源的消费方（middleware/httpx/network）也被连带拖进数据层模块图。根 go.mod/go.sum 的 gorm/sqlite/go-"
+        },
         {
           "version": "v0.3.4",
           "line": "**BREAKING** fix(init): 重 Init 的旧 provider 关闭与全局替换对称化（[#50](https://github.com/oekit/tracing/issues/50)、[#52](https://github.com/oekit/tracing/issues/52)）——此前 `prev.Shutdown` 无条件执行，而 `otel.SetMeterPro"
@@ -1246,17 +1301,17 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.7.18",
+      "tag": "v0.7.19",
       "modules": {
         "github.com/oekit/authx": "v0.14.0",
         "github.com/oekit/bootstrap": "v0.7.15",
         "github.com/oekit/bootstrap/nacos": "v0.3.25",
         "github.com/oekit/bootstrap/obs": "v0.2.26",
-        "github.com/oekit/concurrency": "v0.40.0",
+        "github.com/oekit/concurrency": "v0.41.0",
         "github.com/oekit/core": "v0.18.0",
         "github.com/oekit/data": "v0.25.0",
         "github.com/oekit/etcdx": "v0.3.8",
-        "github.com/oekit/gormx": "v0.14.2",
+        "github.com/oekit/gormx": "v0.15.3",
         "github.com/oekit/hertz": "v0.14.2",
         "github.com/oekit/httpx": "v0.14.1",
         "github.com/oekit/k8s": "v0.3.3",
@@ -1264,7 +1319,7 @@
         "github.com/oekit/kitex/cmd/thrift2openapi": "v0.1.0",
         "github.com/oekit/kitex/istio": "v0.7.0",
         "github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel": "v0.7.17",
-        "github.com/oekit/logx": "v0.12.1",
+        "github.com/oekit/logx": "v0.13.0",
         "github.com/oekit/logx/hertzlog": "v0.1.2",
         "github.com/oekit/logx/hlog": "v0.1.12",
         "github.com/oekit/logx/kitexlog": "v0.1.12",
@@ -1274,7 +1329,7 @@
         "github.com/oekit/network": "v0.12.1",
         "github.com/oekit/nns": "v0.10.2",
         "github.com/oekit/nns-endpoint": "v0.5.2",
-        "github.com/oekit/pkg": "v0.60.0",
+        "github.com/oekit/pkg": "v0.62.0",
         "github.com/oekit/redisx": "v0.16.8",
         "github.com/oekit/registry": "v0.8.4",
         "github.com/oekit/registry/nacos": "v0.2.0",
