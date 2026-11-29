@@ -115,7 +115,7 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [core/transport/hertzbridge](https://github.com/oekit/core/tree/main/transport/hertzbridge): Hertz RequestContext/Header → core/transport 抽象的适配单源（middleware#177/#180、hertz#216）——cloudwego/hertz 重依赖隔离在此，core 基础层根模块零框架依赖（2026-11-28 治理拆分）
   - 安装：`go get github.com/oekit/core/transport/hertzbridge@latest`
-  - 版本：`v0.1.0` · 对应父仓 `core v0.19.0`
+  - 版本：`v0.1.1` · 对应父仓 `core v0.19.0`
 
 ## 场景安装行（复制即用）
 
