@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T01:43:41Z",
+  "generatedAt": "2026-11-29T02:44:18Z",
   "org": "oekit",
   "units": [
     {
@@ -3141,6 +3141,107 @@
         "github.com/oekit/tracing",
         "github.com/oekit/workflow"
       ]
+    },
+    {
+      "unit": "tracing/gormotel",
+      "module": "github.com/oekit/tracing/gormotel",
+      "ok": true,
+      "consumerModules": 40,
+      "thirdParty": 38,
+      "thirdPartyList": [
+        "github.com/cespare/xxhash/v2",
+        "github.com/davecgh/go-spew",
+        "github.com/dustin/go-humanize",
+        "github.com/glebarez/go-sqlite",
+        "github.com/glebarez/sqlite",
+        "github.com/go-logr/logr",
+        "github.com/go-logr/stdr",
+        "github.com/google/go-cmp",
+        "github.com/google/uuid",
+        "github.com/jinzhu/inflection",
+        "github.com/jinzhu/now",
+        "github.com/kr/pretty",
+        "github.com/mattn/go-isatty",
+        "github.com/mattn/go-sqlite3",
+        "github.com/pmezard/go-difflib",
+        "github.com/remyoudompheng/bigfft",
+        "github.com/rogpeppe/go-internal",
+        "github.com/stretchr/testify",
+        "go.opentelemetry.io/auto/sdk",
+        "go.opentelemetry.io/otel",
+        "go.opentelemetry.io/otel/log",
+        "go.opentelemetry.io/otel/metric",
+        "go.opentelemetry.io/otel/sdk",
+        "go.opentelemetry.io/otel/trace",
+        "go.yaml.in/yaml/v3",
+        "golang.org/x/mod",
+        "golang.org/x/sync",
+        "golang.org/x/sys",
+        "golang.org/x/text",
+        "golang.org/x/tools",
+        "gopkg.in/check.v1",
+        "gopkg.in/yaml.v3",
+        "gorm.io/driver/sqlite",
+        "gorm.io/gorm",
+        "modernc.org/libc",
+        "modernc.org/mathutil",
+        "modernc.org/memory",
+        "modernc.org/sqlite"
+      ],
+      "ownModules": [
+        "github.com/oekit/pkg",
+        "github.com/oekit/tracing/gormotel"
+      ]
+    },
+    {
+      "unit": "tracing/redisotel",
+      "module": "github.com/oekit/tracing/redisotel",
+      "ok": true,
+      "consumerModules": 30,
+      "thirdParty": 29,
+      "thirdPartyList": [
+        "github.com/bsm/ginkgo/v2",
+        "github.com/bsm/gomega",
+        "github.com/cespare/xxhash/v2",
+        "github.com/davecgh/go-spew",
+        "github.com/go-logr/logr",
+        "github.com/go-logr/stdr",
+        "github.com/google/go-cmp",
+        "github.com/google/uuid",
+        "github.com/klauspost/cpuid/v2",
+        "github.com/kr/pretty",
+        "github.com/pmezard/go-difflib",
+        "github.com/redis/go-redis/extra/rediscmd/v9",
+        "github.com/redis/go-redis/extra/redisotel/v9",
+        "github.com/redis/go-redis/v9",
+        "github.com/rogpeppe/go-internal",
+        "github.com/stretchr/testify",
+        "github.com/zeebo/xxh3",
+        "go.opentelemetry.io/auto/sdk",
+        "go.opentelemetry.io/otel",
+        "go.opentelemetry.io/otel/log",
+        "go.opentelemetry.io/otel/metric",
+        "go.opentelemetry.io/otel/sdk",
+        "go.opentelemetry.io/otel/sdk/metric",
+        "go.opentelemetry.io/otel/trace",
+        "go.uber.org/atomic",
+        "go.yaml.in/yaml/v3",
+        "golang.org/x/sys",
+        "gopkg.in/check.v1",
+        "gopkg.in/yaml.v3"
+      ],
+      "ownModules": [
+        "github.com/oekit/tracing/redisotel"
+      ]
+    },
+    {
+      "unit": "core/transport/hertzbridge",
+      "module": "github.com/oekit/core/transport/hertzbridge",
+      "ok": false,
+      "consumerModules": 0,
+      "thirdParty": 0,
+      "thirdPartyList": [],
+      "ownModules": []
     }
   ]
 }
