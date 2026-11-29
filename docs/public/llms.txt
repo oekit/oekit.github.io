@@ -115,16 +115,19 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [core/transport/hertzbridge](https://github.com/oekit/core/tree/main/transport/hertzbridge): Hertz RequestContext/Header → core/transport 抽象的适配单源（middleware#177/#180、hertz#216）——cloudwego/hertz 重依赖隔离在此，core 基础层根模块零框架依赖（2026-11-28 治理拆分）
   - 安装：`go get github.com/oekit/core/transport/hertzbridge@latest`
-  - 版本：`v0.1.0` · 对应父仓 `core v0.19.0`
+  - 版本：`v0.1.1` · 对应父仓 `core v0.19.0`
 
 - [hertz/crudh](https://github.com/oekit/hertz/tree/main/crudh): 框架无关 CRUD Service 的 hertz HTTP handler 适配（gormx/crud 消费）——gorm/gormx 重依赖隔离在此，hertz 框架仓根零数据层依赖（2026-11-29 治理拆分，hertz#401）
   - 安装：`go get github.com/oekit/hertz/crudh@latest`
+  - 版本：`v0.1.0` · 对应父仓 `hertz v0.15.0`
 
 - [hertz/validatorh](https://github.com/oekit/hertz/tree/main/validatorh): hertz 请求校验 handler（底层 authx/validator）——authx 身份层重依赖隔离在此，hertz 框架仓根零身份层依赖（2026-11-29 治理拆分，hertz#401）
   - 安装：`go get github.com/oekit/hertz/validatorh@latest`
+  - 版本：`v0.1.0` · 对应父仓 `hertz v0.15.0`
 
 - [hertz/health/redischeck](https://github.com/oekit/hertz/tree/main/health/redischeck): go-redis 健康检查器（Degraded 软依赖口径）——go-redis 重依赖隔离在此，hertz 框架仓根零 Redis 依赖（2026-11-29 治理拆分，hertz#401；包级隔离自 #216 起升级为模块级）
   - 安装：`go get github.com/oekit/hertz/health/redischeck@latest`
+  - 版本：`v0.1.0` · 对应父仓 `hertz v0.15.0`
 
 ## 场景安装行（复制即用）
 
