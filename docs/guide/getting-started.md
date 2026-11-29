@@ -95,6 +95,7 @@ go get github.com/oekit/kitex github.com/oekit/nns github.com/oekit/nns-endpoint
 
 | 模块 | 装它会拉进 | 其中第三方 | 量级 |
 |---|---|---|---|
+| [`core/transport/hertzbridge`](https://github.com/oekit/core/transport/hertzbridge) | 0 | 0 | 零第三方 |
 | [`logx`](https://github.com/oekit/logx) | 1 | 0 | 零第三方 |
 | [`oekit`](https://github.com/oekit/oekit) | 36 | 0 | 零第三方 |
 | [`pkg`](https://github.com/oekit/pkg) | 1 | 0 | 零第三方 |
@@ -112,7 +113,9 @@ go get github.com/oekit/kitex github.com/oekit/nns github.com/oekit/nns-endpoint
 | [`bootstrap`](https://github.com/oekit/bootstrap) | 21 | 16 | 中 |
 | [`logx/hlog`](https://github.com/oekit/logx/hlog) | 25 | 22 | 重 |
 | [`data`](https://github.com/oekit/data) | 31 | 25 | 重 |
+| [`tracing/redisotel`](https://github.com/oekit/tracing/redisotel) | 30 | 29 | 重 |
 | [`gormx`](https://github.com/oekit/gormx) | 33 | 30 | 重 |
+| [`tracing/gormotel`](https://github.com/oekit/tracing/gormotel) | 40 | 38 | 重 |
 | [`logx/kitexlog`](https://github.com/oekit/logx/kitexlog) | 45 | 42 | 重 |
 | [`logx/hertzlog`](https://github.com/oekit/logx/hertzlog) | 45 | 44 | 重 |
 | [`metrics`](https://github.com/oekit/metrics) | 53 | 50 | 重 |
