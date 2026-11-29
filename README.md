@@ -9,8 +9,14 @@
 - `docs/index.md` — 落地页（hero + 模块矩阵 + 快速开始）
 - `docs/guide/*.md` — 9 篇指南（Markdown 书写，TOC/侧边栏/上下篇自动生成）
 - `docs/about/*.md` — 架构总览、平台契约（ekit 时期）、服务模板
+- `docs/en/` — 英文镜像（/en/ locale）：首页 + guide/* + about/architecture；
+  平台契约/服务模板暂未翻译，en 侧导航标注 (Chinese) 指回中文页
 - `docs/public/` — 原样拷贝资产（llms.txt、versions.json、架构图 SVG、旧路径重定向）
-- `docs/.vitepress/config.mjs` — 导航与侧边栏配置
+- `docs/.vitepress/config.mjs` — 导航与侧边栏配置（含双语 locales）
+- `docs/.vitepress/theme/lang.ts` — 按系统语言自动选中文/英文 + 语言切换器共用逻辑
+
+首访按系统语言自动跳转（内联脚本，见 `theme/lang.ts`）；手动切换记忆在
+`localStorage['vp-lang-pref']`。
 
 ## 本地开发
 
