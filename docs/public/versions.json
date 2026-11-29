@@ -1,13 +1,29 @@
 {
-  "generatedAt": "2026-11-29T12:54:04Z",
+  "generatedAt": "2026-11-29T20:34:00Z",
   "org": "oekit",
   "modules": [
     {
       "module": "pkg",
-      "latest": "v0.62.0",
+      "latest": "v0.65.0",
       "nested": [],
       "matrixDeps": [],
       "breakingIndex": [
+        {
+          "version": "v0.65.0",
+          "line": "**BREAKING**（refactor）：删除 pkg/config 包残壳（治理审计「配置双轨」项终裁收尾，pkg#629；core#270 摘除最后消费方后整包退役）——v0.64.0 已裁 Load/Redact/LoadOption 死面（#629/#632）；本版随 core#270（标量解析 setFromString/durationType 下沉 core/config 包内私"
+        },
+        {
+          "version": "v0.65.0",
+          "line": "refactor：cache 装饰器与 container 队列的 Close 契约补强（matrix-tools code_pattern_gate B1，2026-11-28 治理波存量燃尽，oekit#262 台账项）。签名变化 **BREAKING**：`container.Queue.Close` 从 `Close()` 改为 `Close(ctx context.Context) er"
+        },
+        {
+          "version": "v0.65.0",
+          "line": "feat(timex): 新增 Clock 统一时钟抽象（Now/Since/After/NewTimer/NewTicker + SystemClock 直通实现；Timer/Ticker 与 stdlib 逐字同形——C 为只读通道字段、Stop/Reset 语义对齐，`time.After/NewTimer/NewTicker` 调用点可机械替换）+ 新子包 `timex/clocktest"
+        },
+        {
+          "version": "v0.64.0",
+          "line": "refactor(config)!: **BREAKING** 删 `Load`/`Redact`/`LoadOption` 家族与自研 YAML 子集解析器（#629，D2 配置双轨最后一裁）——全矩阵 0 调用方，配置加载单源归 core/config；保留 `DurationType`/`SetFromString` 标量机制点（core#129）并新增直测。零迁移成本。"
+        },
         {
           "version": "v0.62.0",
           "line": "refactor(convert)!: 删除 5 个零调用方的 client-IP 死面（#617）——GetClientIP / GetClientIPWithProxies / GetClientIPWithXRI / GetClientIPWithProxiesAndXRI 与 ResolveClientIPWithXRI 全仓 0 生产调用方（活路径是 Set 形态 ResolveClie"
@@ -120,12 +136,16 @@
     },
     {
       "module": "concurrency",
-      "latest": "v0.41.0",
+      "latest": "v0.42.0",
       "nested": [],
       "matrixDeps": [
         "pkg"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.42.0",
+          "line": "**BREAKING**（refactor）：ratelimit 三处 Close 对齐「Close(ctx) error + sync.Once」仓规（matrix-tools code_pattern_gate B1，2026-11-28 治理波存量燃尽，oekit#262 台账项）——`KeyedLimiterOf.Close` / `KeyedLimiter.Close` / `Locko"
+        },
         {
           "version": "v0.36.0",
           "line": "**BREAKING**：删除 syncx.Slot.Panicked 历史兼容字段（v0.7.0 起 Slot.Err 已承载 *async.PanicError，Deprecated 到期退役）。下游迁移：errors.As(slot.Err, &pe) 后读 pe.Value 取 panic payload（携带栈）。FanIn 契约不动。"
@@ -162,7 +182,7 @@
     },
     {
       "module": "logx",
-      "latest": "v0.13.0",
+      "latest": "v0.14.0",
       "nested": [
         {
           "path": "hertzlog",
@@ -263,7 +283,7 @@
     },
     {
       "module": "core",
-      "latest": "v0.19.0",
+      "latest": "v0.21.0",
       "nested": [
         {
           "path": "transport/hertzbridge",
@@ -278,6 +298,7 @@
         }
       ],
       "matrixDeps": [
+        "logx",
         "pkg"
       ],
       "breakingIndex": [
@@ -305,7 +326,7 @@
     },
     {
       "module": "authx",
-      "latest": "v0.15.0",
+      "latest": "v0.16.0",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -440,7 +461,7 @@
     },
     {
       "module": "registry",
-      "latest": "v0.9.0",
+      "latest": "v0.10.0",
       "nested": [
         {
           "path": "nacos",
@@ -524,7 +545,7 @@
     },
     {
       "module": "gormx",
-      "latest": "v0.16.0",
+      "latest": "v0.16.1",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -587,7 +608,7 @@
     },
     {
       "module": "redisx",
-      "latest": "v0.16.8",
+      "latest": "v0.16.9",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -595,6 +616,10 @@
         "pkg"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.16.9",
+          "line": "refactor：`PeriodLimit.Close` / `TokenLimiter.Close` 防重入收编组件自身 sync.Once（matrix-tools code_pattern_gate B1，2026-11-28 治理波存量燃尽，oekit#262 台账项；签名不变，零 breaking）。方法文档此前宣称 sync.Once 幂等（探活停机 stop 经 redisMonit"
+        },
         {
           "version": "v0.16.0",
           "line": "**BREAKING**：删除 Batch/NewBatch 旧类型（redisx#161 终局）——Batch 是 Pipeline 的功能子集旧类型（12 方法全为单行委托），前缀管道抽象收敛为 Pipeline/TxPipeline 单套。下游迁移：client.NewBatch() → client.Pipeline()（方法同构）。地板随迁 pkg v0.48.0 / logx v0.1"
@@ -643,7 +668,7 @@
     },
     {
       "module": "etcdx",
-      "latest": "v0.4.0",
+      "latest": "v0.4.1",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -652,6 +677,10 @@
         "registry"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.4.1",
+          "line": "refactor：`registry.Registrar.Close` 防重入收编组件自身 sync.Once（matrix-tools code_pattern_gate B1，2026-11-28 治理波存量燃尽，oekit#262 台账项；签名不变，零 breaking）。closed 终态闸语义不变：重复调用首次之外立即返回 nil（regs 本就整体清空、失败条目无 Close 级重试路"
+        },
         {
           "version": "v0.3.0",
           "line": "refactor(distlock)【BREAKING】: distlock 契约单源落地（etcdx#123，消费 github.com/oekit/pkg v0.45.0 的 distlock 后端中立契约）——Locker 改为 pkg/distlock.Locker 类型别名，EtcdLocker 直接满足契约；哨兵改 pkg 同值别名（ErrLockNotAcquired/ErrLock"
@@ -664,7 +693,7 @@
     },
     {
       "module": "data",
-      "latest": "v0.25.1",
+      "latest": "v0.25.2",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -674,6 +703,10 @@
         "redisx"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.25.2",
+          "line": "refactor：`twolevel.TwoLevelCache.Close` 幂等守卫补强（matrix-tools code_pattern_gate B1，2026-11-28 治理波存量燃尽，oekit#262 台账项；签名不变，零 breaking）。幂等分层：广播订阅段保持状态复位（release 内建 Once + busSub 归 nil，保 Close→Start 重建语义 #1"
+        },
         {
           "version": "v0.22.0",
           "line": "**BREAKING**：redisx 门面删除 Batch 类型别名（源包 redisx v0.16.0 已删 Batch/NewBatch，门面跟版税同步裁剪）。下游迁移：data/redisx.Batch → data/redisx.Pipeline（方法同构）。地板全量追平 redisx v0.16.0 / pkg v0.48.0 / concurrency v0.36.0 / logx "
@@ -758,7 +791,7 @@
     },
     {
       "module": "httpx",
-      "latest": "v0.15.0",
+      "latest": "v0.16.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -769,6 +802,14 @@
         "tracing"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.16.0",
+          "line": "**BREAKING**（refactor）：`Client.Close` 签名从 `Close()` 改为 `Close(ctx context.Context) error`——对齐 org 生命周期硬规则「组件 Close 统一 `Close(ctx) error` 签名 + sync.Once 幂等」（matrix-tools code_pattern_gate B1，2026-11-28"
+        },
+        {
+          "version": "v0.16.0",
+          "line": "**BREAKING**（refactor）：熔断双引擎合一——删除 sony/gobreaker 依赖，`WithCircuitBreaker` 统一挂载矩阵规范引擎 concurrency/breaker（审计发现：2026-11-28 治理审计「双引擎」项，httpx#312）。签名从 `WithCircuitBreaker(name string, settings gobreaker.S"
+        },
         {
           "version": "v0.12.0",
           "line": "**BREAKING**：依赖地板抬 oekit/metrics v0.4.0（其历史 int 入口 State*/StateName/ObserveBreakerState/ObserveTransition 已删）。本仓熔断 seed gauge 迁 ObserveBreakerStateTyped + CircuitStateClosed。下游若直接消费 metrics 历史入口需随地板同迁"
@@ -813,7 +854,7 @@
     },
     {
       "module": "network",
-      "latest": "v0.13.0",
+      "latest": "v0.14.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -822,6 +863,10 @@
         "tracing"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.14.0",
+          "line": "**BREAKING**（refactor）：wsutil 两处 Close 对齐「Close(ctx) error + sync.Once」仓规（matrix-tools code_pattern_gate B1，2026-11-28 治理波存量燃尽，oekit#262 台账项）——`Broadcaster.Close` / `Outbox.Close` 从 `Close()` 改为 `Clos"
+        },
         {
           "version": "v0.13.0",
           "line": "refactor(mq)!: 删除 v1 订阅面 Subscriber/MQClient/MessageHandler/Subscription（#277）——全仓 0 导入者、0 实现者（活路径是 V2，v2 复用 Publisher/Requester 不变）；package 注释 v1 示例与 doc.go 提及同步删。BREAKING 迁移：订阅面用 mq_v2 的 SubscriberV"
@@ -850,7 +895,7 @@
     },
     {
       "module": "timertask",
-      "latest": "v0.5.13",
+      "latest": "v0.5.14",
       "nested": [
         {
           "path": "redis",
@@ -900,9 +945,10 @@
     },
     {
       "module": "middleware",
-      "latest": "v0.24.0",
+      "latest": "v0.26.0",
       "nested": [],
       "matrixDeps": [
+        "authx",
         "concurrency",
         "core",
         "logx",
@@ -944,7 +990,7 @@
     },
     {
       "module": "k8s",
-      "latest": "v0.3.3",
+      "latest": "v0.3.4",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -963,8 +1009,24 @@
     },
     {
       "module": "nns",
-      "latest": "v0.11.0",
-      "nested": [],
+      "latest": "v0.13.0",
+      "nested": [
+        {
+          "path": "nacos",
+          "latest": "v0.1.0",
+          "breakingIndex": [
+            {
+              "version": "nacos/v0.1.0",
+              "line": "feat(nacos): 嵌套模块 github.com/oekit/nns/nacos 首发（nns#289 治理审计 §1.2）——承接自根包迁出的 `nnsnacos.New`（Nacos 焊死的门面构造，签名与行为逐字迁移），依赖 nns v0.12.0、registry/nacos v0.2.0、registry/nacosimpl v0.3.0、logx v0.13.0；nacos-s"
+            },
+            {
+              "version": "nacos/v0.1.0",
+              "line": "**BREAKING**（对 nns 根包而言）：`nns.New(cfg, opts...)` 迁入本模块为 `nnsnacos.New(cfg, opts...)`——签名与行为逐字迁移（mock 门控、group 灌入、#210 naming/config 独立降级语义）；返回类型同为 `*nns.NNSClient`，NNSClient/NNSOption 留根包。依赖：nns v0.12"
+            }
+          ],
+          "hostVersion": "v0.12.0"
+        }
+      ],
       "matrixDeps": [
         "concurrency",
         "core",
@@ -973,6 +1035,14 @@
         "registry"
       ],
       "breakingIndex": [
+        {
+          "version": "nacos/v0.1.0",
+          "line": "feat(nacos): 嵌套模块 github.com/oekit/nns/nacos 首发（nns#289 治理审计 §1.2）——承接自根包迁出的 `nnsnacos.New`（Nacos 焊死的门面构造，签名与行为逐字迁移），依赖 nns v0.12.0、registry/nacos v0.2.0、registry/nacosimpl v0.3.0、logx v0.13.0；nacos-s"
+        },
+        {
+          "version": "v0.12.0",
+          "line": "**BREAKING**（治理审计 §1.2，0.x minor 允许 breaking）：`nns.New(cfg, opts...)`（Nacos 焊死的门面构造）迁入嵌套模块 **nns/nacos**（`github.com/oekit/nns/nacos`，`nnsnacos.New`）——签名与行为逐字迁移（mock 门控、group 灌入、#210 naming/config 独立降"
+        },
         {
           "version": "v0.9.0",
           "line": "**BREAKING**：删除 (*ServiceClient).GetRegistrar() 双访问器（#146 终局）——kitex/hertz 适配层已全迁 Registrar()。下游迁移：GetRegistrar() → Registrar()（完全等价）。地板随迁 pkg v0.48.0 / logx v0.11.0 / concurrency v0.36.0。"
@@ -1012,12 +1082,16 @@
         {
           "version": "v0.4.0",
           "line": "依赖升级：registry v0.4.0（SPI 包提升至模块根）"
+        },
+        {
+          "version": "nacos/v0.1.0",
+          "line": "**BREAKING**（对 nns 根包而言）：`nns.New(cfg, opts...)` 迁入本模块为 `nnsnacos.New(cfg, opts...)`——签名与行为逐字迁移（mock 门控、group 灌入、#210 naming/config 独立降级语义）；返回类型同为 `*nns.NNSClient`，NNSClient/NNSOption 留根包。依赖：nns v0.12"
         }
       ]
     },
     {
       "module": "nns-endpoint",
-      "latest": "v0.5.3",
+      "latest": "v0.5.4",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1029,6 +1103,14 @@
         "registry"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.5.4",
+          "line": "**BREAKING**（refactor）：三处 Close 对齐「Close(ctx) error + sync.Once」仓规（matrix-tools code_pattern_gate B1，oekit#262 台账项，2026-11-28 治理波存量燃尽）——`GRPCEndpointFactory.Close` / `HTTPEndpointFactory.Close` / `GRP"
+        },
+        {
+          "version": "v0.5.4",
+          "line": "**BREAKING**（refactor）：删除 sony/gobreaker 直接依赖——熔断统一 concurrency/breaker 规范引擎（nns-endpoint#267，治理审计「双引擎」项，与 httpx#312 同波；关联 nns-endpoint#267）。`WithBreakerSettings(tmpl gobreaker.Settings)` 改为 `WithBrea"
+        },
         {
           "version": "v0.4.0",
           "line": "**BREAKING**：依赖地板抬 metrics v0.4.0 / pkg v0.48.0 / httpx v0.12.0（三者兼容层均已删）。本仓迁移：熔断 seed gauge ObserveBreakerState(…, StateClosed) → ObserveBreakerStateTyped(…, CircuitStateClosed)（OnStateChange 路径此前已是 "
@@ -1065,15 +1147,19 @@
     },
     {
       "module": "bootstrap",
-      "latest": "v0.7.16",
+      "latest": "v0.8.0",
       "nested": [
         {
           "path": "nacos",
-          "latest": "v0.3.26",
+          "latest": "v0.3.27",
           "breakingIndex": [
             {
               "version": "nacos/v0.3.0",
               "line": "**feat!**：`WithNNS` 注册延迟到 `App.Ready()` 之后——修复「注册先于 server 监听、反注册后于 server 关闭」双序错误，关停序 nns-deregister → server.Shutdown 对齐 kratos Stop"
+            },
+            {
+              "version": "nacos/v0.3.27",
+              "line": "refactor(nacos): newNNSClient 缝迁 `nnsnacos.New`（bootstrap/nacos#325）——上游 nns v0.12.0 **BREAKING**（nns#289，治理审计 §1.2）：`nns.New`（Nacos 焊死的门面构造）迁入嵌套模块 github.com/oekit/nns/nacos。唯一焊点一行迁移，缝签名不变（`nns.NNSOp"
             },
             {
               "version": "nacos/v0.3.0",
@@ -1088,13 +1174,13 @@
               "line": "依赖升级：nns v0.4.0 / registry v0.4.0（双仓包提升至模块根）"
             }
           ],
-          "hostVersion": "v0.7.16"
+          "hostVersion": "v0.8.0"
         },
         {
           "path": "obs",
-          "latest": "v0.2.27",
+          "latest": "v0.2.28",
           "breakingIndex": [],
-          "hostVersion": "v0.7.16"
+          "hostVersion": "v0.8.0"
         }
       ],
       "matrixDeps": [
@@ -1121,6 +1207,10 @@
           "line": "**healthz 路径同步**：`github.com/oekit/bootstrap/bootstrap/healthz` → `github.com/oekit/bootstrap/healthz`"
         },
         {
+          "version": "nacos/v0.3.27",
+          "line": "refactor(nacos): newNNSClient 缝迁 `nnsnacos.New`（bootstrap/nacos#325）——上游 nns v0.12.0 **BREAKING**（nns#289，治理审计 §1.2）：`nns.New`（Nacos 焊死的门面构造）迁入嵌套模块 github.com/oekit/nns/nacos。唯一焊点一行迁移，缝签名不变（`nns.NNSOp"
+        },
+        {
           "version": "nacos/v0.3.0",
           "line": "**注册时机变更**：`WithNNS`/`WithRequiredNNS` 的服务注册由组件 Init 阶段延迟到 `app.Ready()` 之后（bootstrap v0.6.0 就绪门）。调用方必须在 server 就绪后触发 `app.Ready()`（推荐经 hertz/kitex `RunServer` 的 `WithOnReady`），否则服务不会 进入注册中心；Ready 永不触"
         },
@@ -1136,40 +1226,40 @@
     },
     {
       "module": "hertz",
-      "latest": "v0.15.0",
+      "latest": "v0.17.0",
       "nested": [
         {
           "path": "crudh",
-          "latest": "v0.1.0",
+          "latest": "v0.1.1",
           "breakingIndex": [
             {
               "version": "crudh/v0.1.0",
               "line": "refactor(hertz)!: crudh/validatorh/health/redischeck 拆为嵌套模块——gormx/authx/go-redis 出框架仓根 go.mod（#401）。#37 重依赖嵌套纪律：三组重依赖各唯一消费点是一个子包却平铺根——外部 go get hertz 即拖数据层/身份层/Redis 模块图。import 路径全部不变、全矩阵零仓 import 三子"
             }
           ],
-          "hostVersion": "v0.15.0"
+          "hostVersion": "v0.16.0"
         },
         {
           "path": "health/redischeck",
-          "latest": "v0.1.0",
+          "latest": "v0.1.1",
           "breakingIndex": [
             {
               "version": "health/redischeck/v0.1.0",
               "line": "refactor(hertz)!: crudh/validatorh/health/redischeck 拆为嵌套模块——gormx/authx/go-redis 出框架仓根 go.mod（#401）。#37 重依赖嵌套纪律：三组重依赖各唯一消费点是一个子包却平铺根——外部 go get hertz 即拖数据层/身份层/Redis 模块图。import 路径全部不变、全矩阵零仓 import 三子"
             }
           ],
-          "hostVersion": "v0.15.0"
+          "hostVersion": "v0.16.0"
         },
         {
           "path": "validatorh",
-          "latest": "v0.1.0",
+          "latest": "v0.1.1",
           "breakingIndex": [
             {
               "version": "validatorh/v0.1.0",
               "line": "refactor(hertz)!: crudh/validatorh/health/redischeck 拆为嵌套模块——gormx/authx/go-redis 出框架仓根 go.mod（#401）。#37 重依赖嵌套纪律：三组重依赖各唯一消费点是一个子包却平铺根——外部 go get hertz 即拖数据层/身份层/Redis 模块图。import 路径全部不变、全矩阵零仓 import 三子"
             }
           ],
-          "hostVersion": "v0.15.0"
+          "hostVersion": "v0.16.0"
         }
       ],
       "matrixDeps": [
@@ -1185,6 +1275,14 @@
         "tracing"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.16.0",
+          "line": "refactor(sse): hertz/sse 收编为 pkg/sse 薄壳——消除 8 函数同名近重复（#408，PR #409）。ResponderOption 变为 pkgsse.ResponderOption 别名；WithHeartbeat/WithHeartbeatComment 单行委托；装配改由 pkgsse.NewResponder 单源后读回生效配置（新增 pkg v0.63"
+        },
+        {
+          "version": "v0.16.0",
+          "line": "refactor: 深挖审计尾波（hertz#412/#413/#414，PR #417）——governance 两处同构本地化退役：setRateLimitRejectHeaders 逐字副本（全矩阵唯一 sim 1.00 跨仓复制）改调 mw.SetRateLimitRejectHeaders（middleware v0.26.0 导出面），lookupTimeoutKey+pathSegm"
+        },
         {
           "version": "health/redischeck/v0.1.0",
           "line": "refactor(hertz)!: crudh/validatorh/health/redischeck 拆为嵌套模块——gormx/authx/go-redis 出框架仓根 go.mod（#401）。#37 重依赖嵌套纪律：三组重依赖各唯一消费点是一个子包却平铺根——外部 go get hertz 即拖数据层/身份层/Redis 模块图。import 路径全部不变、全矩阵零仓 import 三子"
@@ -1269,7 +1367,7 @@
     },
     {
       "module": "kitex",
-      "latest": "v0.10.2",
+      "latest": "v0.10.4",
       "nested": [
         {
           "path": "cmd/thrift2openapi",
@@ -1336,7 +1434,7 @@
     },
     {
       "module": "workflow",
-      "latest": "v0.11.5",
+      "latest": "v0.11.6",
       "nested": [],
       "matrixDeps": [
         "concurrency",
