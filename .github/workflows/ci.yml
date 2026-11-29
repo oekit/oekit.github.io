@@ -55,9 +55,20 @@ jobs:
       #   声明漂移由 matrix-tools 侧的审计兜底（它拿源的真实状态复核站点）。
       - name: Determine matrix-tools ref（站点声明的源状态）
         id: src
+        # oekit/oekit#253：缺失/空白**直接报错**，不再静默退回 main——
+        # 静默回退会把一次漏改/误删变成「隐式使用可变治理仓主分支」，
+        # BOM 新鲜度结论随外部仓库漂移而 CI 不红。钉扎期钉 SHA、常态钉
+        # main 都由维护者显式写入本文件；文件消失本身就是需要人看的漂移。
         run: |
-          ref=$(cat data/matrix_tools_ref 2>/dev/null | tr -d '[:space:]')
-          [ -n "$ref" ] || ref=main
+          if [ ! -f data/matrix_tools_ref ]; then
+            echo "::error::data/matrix_tools_ref 缺失——站点声明的源状态不能静默回退 main（oekit/oekit#253）。维护者请显式写入 'main' 或钉扎 SHA。"
+            exit 1
+          fi
+          ref=$(tr -d '[:space:]' < data/matrix_tools_ref)
+          if [ -z "$ref" ]; then
+            echo "::error::data/matrix_tools_ref 为空/纯空白——同上，显式声明源状态。"
+            exit 1
+          fi
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
       # ★ 源必须落在**站点工作区之外**：站点门禁会递归扫工作区里的 .md/.txt，
