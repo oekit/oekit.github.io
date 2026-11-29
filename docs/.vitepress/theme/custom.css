@@ -2,3 +2,11 @@
 .dark img[src="/architecture.svg"] {
   content: url("/architecture-dark.svg");
 }
+
+/* 隐藏 VitePress 自带的翻译下拉 —— 中/EN 入口由 theme/index.mjs 挂在
+ * nav-bar-content-after 槽位上。自带的翻译下拉不记忆用户的显式语言选择，
+ * 会跟「按系统语言自动跳转」互相打架。 */
+.VPNavBarTranslations,
+.VPNavScreenTranslations {
+  display: none !important;
+}
