@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T04:28:26Z",
+  "generatedAt": "2026-11-29T07:30:47Z",
   "org": "oekit",
   "modules": [
     {
@@ -305,13 +305,17 @@
     },
     {
       "module": "authx",
-      "latest": "v0.14.0",
+      "latest": "v0.15.0",
       "nested": [],
       "matrixDeps": [
         "logx",
         "pkg"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.15.0",
+          "line": "fix(authx)!: kitx→authx 改名残留清理（#261）——根包 package kitx→authx（零导入者）；README 组成表与快速使用示例的 oekit/kitx 旧路径全修（旧路径编译不过）；4 处 logx.Delegating(\"kitx/*\")→\"authx/*\"（**观测面 breaking**：日志流组件名变更，Loki/ES 查询与 dashboard 需"
+        },
         {
           "version": "v0.14.0",
           "line": "**破坏性变更**：仓与 module 改名 kitx → authx——module path 由 github.com/oekit/kitx 改为 github.com/oekit/authx（消除与 RPC 框架仓 kitex 的一字之差误查面）。消费方须把 import 前缀与 require 一并改到新路径并抬到 v0.14.0；旧路径 github.com/oekit/kitx 冻结在"
@@ -436,7 +440,7 @@
     },
     {
       "module": "registry",
-      "latest": "v0.8.4",
+      "latest": "v0.9.0",
       "nested": [
         {
           "path": "nacos",
@@ -472,6 +476,10 @@
         "pkg"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.9.0",
+          "line": "refactor(nacos)!: 删除 Deprecated 兼容入口 Listen[T]（#280）——与 ListenCtx 同参同返回，0 生产调用方（7 处测试已迁 ListenCtx），doc.go 示例同步。BREAKING 迁移：Listen[T](...) → ListenCtx[T](...)（ctx 显式化，语义不变）。"
+        },
         {
           "version": "nacosimpl/v0.2.0",
           "line": "**BREAKING**（nacosimpl v0.2.0，0.x minor）删 nacosimpl.GetPodIP 纯转发零调用导出（registry#139）——全仓零引用，注册地址改走 registry.ParseAddr / registry.InfoFrom（回环/非法地址 fail-closed），nacos/doc.go 注册示例同步改写"
@@ -516,13 +524,17 @@
     },
     {
       "module": "gormx",
-      "latest": "v0.15.3",
+      "latest": "v0.16.0",
       "nested": [],
       "matrixDeps": [
         "logx",
         "pkg"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.16.0",
+          "line": "refactor(migrate)!: 删除无 ctx 兼容入口 Run(d, opts)（#303）——0 生产调用方（5 处测试已迁 RunContext）。BREAKING 迁移：Run(d, ...) → RunContext(ctx, d, ...)。"
+        },
         {
           "version": "v0.12.1",
           "line": "fix: 审计批报 7 单——池配置逐项 set(#229)/SplitStatements 未闭合块注释 fail-closed(#230,**BREAKING:签名 +error**)/IntSoftDelete.Scan fail-closed(#231)/advisory lock 取消路径尽力解锁(#232)/分页溢出回显一致(#233)/ILIKE 方言分派 MySQL 改写 LOWE"
@@ -631,7 +643,7 @@
     },
     {
       "module": "etcdx",
-      "latest": "v0.3.8",
+      "latest": "v0.4.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -652,7 +664,7 @@
     },
     {
       "module": "data",
-      "latest": "v0.25.0",
+      "latest": "v0.25.1",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -746,7 +758,7 @@
     },
     {
       "module": "httpx",
-      "latest": "v0.14.1",
+      "latest": "v0.15.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -801,7 +813,7 @@
     },
     {
       "module": "network",
-      "latest": "v0.12.1",
+      "latest": "v0.13.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -810,6 +822,10 @@
         "tracing"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.13.0",
+          "line": "refactor(mq)!: 删除 v1 订阅面 Subscriber/MQClient/MessageHandler/Subscription（#277）——全仓 0 导入者、0 实现者（活路径是 V2，v2 复用 Publisher/Requester 不变）；package 注释 v1 示例与 doc.go 提及同步删。BREAKING 迁移：订阅面用 mq_v2 的 SubscriberV"
+        },
         {
           "version": "v0.11.0",
           "line": "**BREAKING**：删除 streamx.ErrStreamExhausted 别名（#104）——Source 契约口径唯一：耗尽即 io.EOF。下游迁移：errors.Is(err, ErrStreamExhausted) → errors.Is(err, io.EOF)（同一值，零行为变化）。地板随迁 pkg v0.48.0 / logx v0.11.0 / concurrency "
@@ -884,7 +900,7 @@
     },
     {
       "module": "middleware",
-      "latest": "v0.23.1",
+      "latest": "v0.24.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -947,7 +963,7 @@
     },
     {
       "module": "nns",
-      "latest": "v0.10.2",
+      "latest": "v0.11.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1001,7 +1017,7 @@
     },
     {
       "module": "nns-endpoint",
-      "latest": "v0.5.2",
+      "latest": "v0.5.3",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1049,11 +1065,11 @@
     },
     {
       "module": "bootstrap",
-      "latest": "v0.7.15",
+      "latest": "v0.7.16",
       "nested": [
         {
           "path": "nacos",
-          "latest": "v0.3.25",
+          "latest": "v0.3.26",
           "breakingIndex": [
             {
               "version": "nacos/v0.3.0",
@@ -1072,13 +1088,13 @@
               "line": "依赖升级：nns v0.4.0 / registry v0.4.0（双仓包提升至模块根）"
             }
           ],
-          "hostVersion": "v0.7.12"
+          "hostVersion": "v0.7.16"
         },
         {
           "path": "obs",
-          "latest": "v0.2.26",
+          "latest": "v0.2.27",
           "breakingIndex": [],
-          "hostVersion": "v0.7.8"
+          "hostVersion": "v0.7.16"
         }
       ],
       "matrixDeps": [
@@ -1120,7 +1136,7 @@
     },
     {
       "module": "hertz",
-      "latest": "v0.14.2",
+      "latest": "v0.14.3",
       "nested": [],
       "matrixDeps": [
         "authx",
@@ -1205,7 +1221,7 @@
     },
     {
       "module": "kitex",
-      "latest": "v0.10.1",
+      "latest": "v0.10.2",
       "nested": [
         {
           "path": "cmd/thrift2openapi",
@@ -1301,14 +1317,15 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.7.19",
+      "tag": "v0.7.20",
       "modules": {
         "github.com/oekit/authx": "v0.14.0",
         "github.com/oekit/bootstrap": "v0.7.15",
         "github.com/oekit/bootstrap/nacos": "v0.3.25",
         "github.com/oekit/bootstrap/obs": "v0.2.26",
         "github.com/oekit/concurrency": "v0.41.0",
-        "github.com/oekit/core": "v0.18.0",
+        "github.com/oekit/core": "v0.19.0",
+        "github.com/oekit/core/transport/hertzbridge": "v0.1.0",
         "github.com/oekit/data": "v0.25.0",
         "github.com/oekit/etcdx": "v0.3.8",
         "github.com/oekit/gormx": "v0.15.3",
@@ -1336,7 +1353,9 @@
         "github.com/oekit/registry/nacosimpl": "v0.3.0",
         "github.com/oekit/timertask": "v0.5.13",
         "github.com/oekit/timertask/redis": "v0.2.22",
-        "github.com/oekit/tracing": "v0.4.9",
+        "github.com/oekit/tracing": "v0.5.0",
+        "github.com/oekit/tracing/gormotel": "v0.1.0",
+        "github.com/oekit/tracing/redisotel": "v0.1.0",
         "github.com/oekit/workflow": "v0.11.5"
       }
     }
