@@ -1,6 +1,6 @@
 # oekit
 
-> Open Easy Kit — 开源 · 易用 · 工具集合。23 个独立发版的 Go 模块（根模块），另有 18 个嵌套模块各自独立发版，合计 42 个发版单元：微工具库、日志/追踪/指标门面、注册发现、HTTP/Kitex 生态、应用引导。
+> Open Easy Kit — 开源 · 易用 · 工具集合。23 个独立发版的 Go 模块（根模块），另有 19 个嵌套模块各自独立发版，合计 43 个发版单元：微工具库、日志/追踪/指标门面、注册发现、HTTP/Kitex 生态、应用引导。
 
 oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格自底向上，每仓独立 SemVer + 独立 CI。每个仓库根目录都有 AGENTS.md（面向 AI Agent 的规范与硬规则）。
 
@@ -59,11 +59,11 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [bootstrap/nacos](https://github.com/oekit/bootstrap/tree/main/nacos): bootstrap 的 Nacos/NNS 服务治理接入——以 BootstrapperOption 注入，父仓保持零 Nacos 依赖（v0.3.0 起注册延迟到 App.Ready 之后）
   - 安装：`go get github.com/oekit/bootstrap/nacos@latest`
-  - 版本：`v0.3.26` · 对应父仓 `bootstrap v0.7.16`
+  - 版本：`v0.3.27` · 对应父仓 `bootstrap v0.8.0`
 
 - [bootstrap/obs](https://github.com/oekit/bootstrap/tree/main/obs): bootstrap 的可观测性接入——以 BootstrapperOption 注入 Prometheus 指标（oekit/metrics）与 OpenTelemetry 追踪（oekit/tracing），父仓保持零 prometheus/otel 依赖
   - 安装：`go get github.com/oekit/bootstrap/obs@latest`
-  - 版本：`v0.2.27` · 对应父仓 `bootstrap v0.7.16`
+  - 版本：`v0.2.28` · 对应父仓 `bootstrap v0.8.0`
 
 - [logx/sink](https://github.com/oekit/logx/tree/main/sink): logx 的输出目标实现——Sink 抽象 + MultiSink/FileSink/RotatingSink 三个内置实现，重依赖隔离在此，根包纯 stdlib
   - 安装：`go get github.com/oekit/logx/sink@latest`
@@ -119,15 +119,15 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [hertz/crudh](https://github.com/oekit/hertz/tree/main/crudh): 框架无关 CRUD Service 的 hertz HTTP handler 适配（gormx/crud 消费）——gorm/gormx 重依赖隔离在此，hertz 框架仓根零数据层依赖（2026-11-29 治理拆分，hertz#401）
   - 安装：`go get github.com/oekit/hertz/crudh@latest`
-  - 版本：`v0.1.0` · 对应父仓 `hertz v0.15.0`
+  - 版本：`v0.1.1` · 对应父仓 `hertz v0.16.0`
 
 - [hertz/validatorh](https://github.com/oekit/hertz/tree/main/validatorh): hertz 请求校验 handler（底层 authx/validator）——authx 身份层重依赖隔离在此，hertz 框架仓根零身份层依赖（2026-11-29 治理拆分，hertz#401）
   - 安装：`go get github.com/oekit/hertz/validatorh@latest`
-  - 版本：`v0.1.0` · 对应父仓 `hertz v0.15.0`
+  - 版本：`v0.1.1` · 对应父仓 `hertz v0.16.0`
 
 - [hertz/health/redischeck](https://github.com/oekit/hertz/tree/main/health/redischeck): go-redis 健康检查器（Degraded 软依赖口径）——go-redis 重依赖隔离在此，hertz 框架仓根零 Redis 依赖（2026-11-29 治理拆分，hertz#401；包级隔离自 #216 起升级为模块级）
   - 安装：`go get github.com/oekit/hertz/health/redischeck@latest`
-  - 版本：`v0.1.0` · 对应父仓 `hertz v0.15.0`
+  - 版本：`v0.1.1` · 对应父仓 `hertz v0.16.0`
 
 ## 场景安装行（复制即用）
 
