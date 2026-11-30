@@ -9,7 +9,7 @@
   <rect x="0.5" y="0.5" width="1239" height="1263.0" rx="16" fill="none" stroke="#30363D"/>
   <text x="40" y="48" font-size="26" font-weight="700" fill="#E6EDF3">oekit 模块矩阵 · 架构总览</text>
   <text x="40" y="74" font-size="13" fill="#9DA7B3">23 个独立发版的 Go 模块（SemVer + 独立 CI）· 依赖自底向上 · github.com/oekit</text>
-  <text x="1200" y="48" font-size="12" fill="#7D8590" text-anchor="end">Go 1.25+ · MIT</text>
+  <text x="1200" y="48" font-size="12" fill="#7D8590" text-anchor="end">Go 1.26+ · MIT</text>
   <rect x="32" y="96" width="1176" height="56" rx="10" fill="#0D1117" stroke="#6E7681" stroke-dasharray="6 4"/>
   <text x="620" y="130" font-size="15" font-weight="600" fill="#C9D1D9" text-anchor="middle">你的服务 · 业务微服务（Hertz HTTP / Kitex RPC）</text>
   <line x1="620" y1="154" x2="620" y2="174.0" stroke="#6E7681" stroke-width="1.5" marker-end="url(#arr-gray)"/>
