@@ -147,10 +147,9 @@ title: 选型速查（场景 → 包）
 | 目录 tar 传输 | `tarx` | Scan/Write/Extract 三件套，拒 Zip Slip |
 | 断点续传/分片上传 | `resumable` | 会话状态机 + ChunkStore 接口 |
 | 子进程治理 | `procx` | 内存上限 cgroup v2；与 shellx 配套 |
-| 零依赖静态配置 | `config` | yaml 子集 + env 覆盖 + Redact |
 | 分布式锁契约（后端中立） | `distlock` | Locker/哨兵集/WithLock 单源——redisx·etcdx 后端消费（etcdx#123 治本） |
 | singleflight 契约测试 | `singleflighttest` | 共享契约套件 |
-| 反射深拷贝 / 类型解析 | `reflectx` | DeepCopyValue 指针环防护；config.SetFromString 字符串按 reflect.Kind 落位 |
+| 反射深拷贝 / 类型解析 | `reflectx` | DeepCopyValue 指针环防护；core/config 标量解析（pkg/config 的 SetFromString 机制已下沉包内私有） |
 
 ## 硬规则速览（全矩阵适用）
 
@@ -268,6 +267,7 @@ title: 选型速查（场景 → 包）
 | logx | `hertzlog` | Hertz 日志后端桥接——logrus/zap/zerolog/slog 四后端各自实现 hlog.FullLogger（依赖隔离，logx 根包不引三方日志库） | `go get github.com/oekit/logx/hertzlog@latest` |
 | logx | `kitexlog` | Kitex 日志后端桥接——把 logx.Logger 适配为 Kitex klog.FullLogger（依赖隔离，logx 根包不引 kitex） | `go get github.com/oekit/logx/kitexlog@latest` |
 | timertask | `redis` | timertask 的 Redis 后端——RedisBackend/ShardManager 与可靠投递，go-redis 隔离在此，根包零 redis 依赖（v0.2.0 起） | `go get github.com/oekit/timertask/redis@latest` |
+| nns | `nacos` | nns 的 Nacos 门面构造——nnsnacos.New（自 nns v0.12.0 迁入的焊点：Nacos 焊死的门面构造，签名与行为逐字迁移），nacos-sdk-go v2 + alibaba… | `go get github.com/oekit/nns/nacos@latest` |
 | registry | `nacosimpl` | Nacos SPI 实现——Discoverer/ConfigStore/Registrar 基于 nacos-sdk-go v2（nacos-sdk 重依赖隔离在此，registry 根仓零 nacos-sdk） | `go get github.com/oekit/registry/nacosimpl@latest` |
 | registry | `nacos` | Nacos 客户端门面——Bootstrap 配置、client 工厂与 config 加载（实现 core/config.ConfigSource，配 ConfigWatcher 热更新） | `go get github.com/oekit/registry/nacos@latest` |
 | kitex | `observability/tracing/instrumentation/kitexotel` | Kitex 的 OpenTelemetry tracing 接入——client/server suite + metainfo 透传（obs-opentelemetry 重依赖隔离在此，kitex 根仓回归零… | `go get github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel@latest` |
