@@ -96,7 +96,7 @@ go get github.com/oekit/kitex github.com/oekit/nns github.com/oekit/nns-endpoint
 | 模块 | 装它会拉进 | 其中第三方 | 量级 |
 |---|---|---|---|
 | [`logx`](https://github.com/oekit/logx) | 1 | 0 | 零第三方 |
-| [`oekit`](https://github.com/oekit/oekit) | 42 | 0 | 零第三方 |
+| [`oekit`](https://github.com/oekit/oekit) | 43 | 0 | 零第三方 |
 | [`pkg`](https://github.com/oekit/pkg) | 1 | 0 | 零第三方 |
 | [`timertask`](https://github.com/oekit/timertask) | 2 | 0 | 零第三方 |
 | [`concurrency`](https://github.com/oekit/concurrency) | 3 | 1 | 轻 |
@@ -129,6 +129,7 @@ go get github.com/oekit/kitex github.com/oekit/nns github.com/oekit/nns-endpoint
 | [`bootstrap/obs`](https://github.com/oekit/bootstrap/obs) | 126 | 118 | 重 |
 | [`nns-endpoint`](https://github.com/oekit/nns-endpoint) | 133 | 120 | 重 |
 | [`bootstrap/nacos`](https://github.com/oekit/bootstrap/nacos) | 138 | 127 | 重 |
+| [`nns/nacos`](https://github.com/oekit/nns/nacos) | 136 | 127 | 重 |
 | [`middleware`](https://github.com/oekit/middleware) | 155 | 145 | 重 |
 | [`registry/nacos`](https://github.com/oekit/registry/nacos) | 172 | 166 | 重 |
 | [`registry/nacosimpl`](https://github.com/oekit/registry/nacosimpl) | 171 | 166 | 重 |
