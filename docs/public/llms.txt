@@ -133,6 +133,15 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
   - 安装：`go get github.com/oekit/hertz/health/redischeck@latest`
   - 版本：`v0.1.1` · 对应父仓 `hertz v0.16.0`
 
+- [hertz/render](https://github.com/oekit/hertz/tree/main/render): 业务 Render 实现（CSV/JSONRPC/MessagePack）——msgpack 序列化重依赖隔离在此，hertz 框架仓根零 msgpack 依赖（2026-12-02 治理拆分，hertz#430）
+  - 安装：`go get github.com/oekit/hertz/render@latest`
+
+- [hertz/hertzotel](https://github.com/oekit/hertz/tree/main/hertzotel): Hertz server/client 的 OpenTelemetry tracing 接入——obs-opentelemetry OTel SDK 全树重依赖隔离在此，hertz 框架仓根零 OTel SDK 依赖（2026-12-02 治理拆分，hertz#430；OpenTracing 老生态走 hertztracer）
+  - 安装：`go get github.com/oekit/hertz/hertzotel@latest`
+
+- [hertz/hertztracer](https://github.com/oekit/hertz/tree/main/hertztracer): Hertz server/client 的 OpenTracing tracing 接入（jaeger/zipkin 老生态）——opentracing-go + hertz-contrib/tracer 重依赖隔离在此，hertz 框架仓根零 OpenTracing 依赖（2026-12-02 治理拆分，hertz#430；OTel 生态走 hertzotel）
+  - 安装：`go get github.com/oekit/hertz/hertztracer@latest`
+
 ## 场景安装行（复制即用）
 
 每行 = 该场景的模块组合安装命令（单源 gen_skill.SCENARIOS，冒烟见 matrix-tools scenario_smoke）。
