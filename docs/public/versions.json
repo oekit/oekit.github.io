@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T21:40:11Z",
+  "generatedAt": "2026-12-01T23:07:02Z",
   "org": "oekit",
   "modules": [
     {
@@ -187,45 +187,25 @@
         {
           "path": "hertzlog",
           "latest": "v0.1.2",
-          "breakingIndex": [
-            {
-              "version": "hertzlog/v0.1.2",
-              "line": "**BREAKING**：BaseLogger.Level 字段改 AtomicLevel 原子存储，ShouldLog/Enabled 热路径免锁——直接读写 .Level 的代码需改 Level.Load()/SetLevel()（#171）。重构清零（2026-11-11 审查批次）：hlog 8 个 Ctx* 方法收敛 emitf + toHlogLevel 单源（#161）；级别闸门抽 "
-            }
-          ],
+          "breakingIndex": [],
           "hostVersion": "v0.10.0"
         },
         {
           "path": "hlog",
           "latest": "v0.1.12",
-          "breakingIndex": [
-            {
-              "version": "hlog/v0.1.12",
-              "line": "**BREAKING**：BaseLogger.Level 字段改 AtomicLevel 原子存储，ShouldLog/Enabled 热路径免锁——直接读写 .Level 的代码需改 Level.Load()/SetLevel()（#171）。重构清零（2026-11-11 审查批次）：hlog 8 个 Ctx* 方法收敛 emitf + toHlogLevel 单源（#161）；级别闸门抽 "
-            }
-          ],
+          "breakingIndex": [],
           "hostVersion": "v0.10.0"
         },
         {
           "path": "kitexlog",
           "latest": "v0.1.12",
-          "breakingIndex": [
-            {
-              "version": "kitexlog/v0.1.12",
-              "line": "**BREAKING**：BaseLogger.Level 字段改 AtomicLevel 原子存储，ShouldLog/Enabled 热路径免锁——直接读写 .Level 的代码需改 Level.Load()/SetLevel()（#171）。重构清零（2026-11-11 审查批次）：hlog 8 个 Ctx* 方法收敛 emitf + toHlogLevel 单源（#161）；级别闸门抽 "
-            }
-          ],
+          "breakingIndex": [],
           "hostVersion": "v0.10.0"
         },
         {
           "path": "sink",
           "latest": "v0.1.2",
-          "breakingIndex": [
-            {
-              "version": "sink/v0.1.2",
-              "line": "**BREAKING**：BaseLogger.Level 字段改 AtomicLevel 原子存储，ShouldLog/Enabled 热路径免锁——直接读写 .Level 的代码需改 Level.Load()/SetLevel()（#171）。重构清零（2026-11-11 审查批次）：hlog 8 个 Ctx* 方法收敛 emitf + toHlogLevel 单源（#161）；级别闸门抽 "
-            }
-          ],
+          "breakingIndex": [],
           "hostVersion": "v0.10.0"
         }
       ],
@@ -234,22 +214,6 @@
         {
           "version": "v0.11.0",
           "line": "日志门面契约批：组挂载序契约（WithAttrs 先于 WithGroup 属性归位 #192）、序列化降级补 time 字段与组前缀（#193）、FilterKey 对 WithFilter 前 base 属性生效 + AttrKeyMasker 键集下沉三后端（#194）、JSON 时间戳 AppendFormat 直写移除中间串分配（#195）；kv 热路径 string 直取零分配（#17"
-        },
-        {
-          "version": "kitexlog/v0.1.12",
-          "line": "**BREAKING**：BaseLogger.Level 字段改 AtomicLevel 原子存储，ShouldLog/Enabled 热路径免锁——直接读写 .Level 的代码需改 Level.Load()/SetLevel()（#171）。重构清零（2026-11-11 审查批次）：hlog 8 个 Ctx* 方法收敛 emitf + toHlogLevel 单源（#161）；级别闸门抽 "
-        },
-        {
-          "version": "hertzlog/v0.1.2",
-          "line": "**BREAKING**：BaseLogger.Level 字段改 AtomicLevel 原子存储，ShouldLog/Enabled 热路径免锁——直接读写 .Level 的代码需改 Level.Load()/SetLevel()（#171）。重构清零（2026-11-11 审查批次）：hlog 8 个 Ctx* 方法收敛 emitf + toHlogLevel 单源（#161）；级别闸门抽 "
-        },
-        {
-          "version": "hlog/v0.1.12",
-          "line": "**BREAKING**：BaseLogger.Level 字段改 AtomicLevel 原子存储，ShouldLog/Enabled 热路径免锁——直接读写 .Level 的代码需改 Level.Load()/SetLevel()（#171）。重构清零（2026-11-11 审查批次）：hlog 8 个 Ctx* 方法收敛 emitf + toHlogLevel 单源（#161）；级别闸门抽 "
-        },
-        {
-          "version": "sink/v0.1.2",
-          "line": "**BREAKING**：BaseLogger.Level 字段改 AtomicLevel 原子存储，ShouldLog/Enabled 热路径免锁——直接读写 .Level 的代码需改 Level.Load()/SetLevel()（#171）。重构清零（2026-11-11 审查批次）：hlog 8 个 Ctx* 方法收敛 emitf + toHlogLevel 单源（#161）；级别闸门抽 "
         },
         {
           "version": "v0.10.0",
@@ -288,12 +252,7 @@
         {
           "path": "transport/hertzbridge",
           "latest": "v0.1.1",
-          "breakingIndex": [
-            {
-              "version": "transport/hertzbridge/v0.1.0",
-              "line": "refactor(core)!: transport/hertzbridge 拆为嵌套模块——cloudwego/hertz 出基础层根 go.mod（#257）。#37 重依赖嵌套纪律：core 是基础层（13 仓 require），hertz 却平铺根 go.mod（唯一生产消费点是 hertzbridge 一个子包）——框架版本选择权交给基础层、DESC「transport 仅标准库」承诺被"
-            }
-          ],
+          "breakingIndex": [],
           "hostVersion": "v0.19.0"
         }
       ],
@@ -302,10 +261,6 @@
         "pkg"
       ],
       "breakingIndex": [
-        {
-          "version": "transport/hertzbridge/v0.1.0",
-          "line": "refactor(core)!: transport/hertzbridge 拆为嵌套模块——cloudwego/hertz 出基础层根 go.mod（#257）。#37 重依赖嵌套纪律：core 是基础层（13 仓 require），hertz 却平铺根 go.mod（唯一生产消费点是 hertzbridge 一个子包）——框架版本选择权交给基础层、DESC「transport 仅标准库」承诺被"
-        },
         {
           "version": "v0.19.0",
           "line": "refactor(core)!: transport/hertzbridge 拆为嵌套模块——cloudwego/hertz 出基础层根 go.mod（#257）。#37 重依赖嵌套纪律：core 是基础层（13 仓 require），hertz 却平铺根 go.mod（唯一生产消费点是 hertzbridge 一个子包）——框架版本选择权交给基础层、DESC「transport 仅标准库」承诺被"
@@ -395,28 +350,18 @@
     },
     {
       "module": "tracing",
-      "latest": "v0.5.0",
+      "latest": "v0.5.1",
       "nested": [
         {
           "path": "gormotel",
           "latest": "v0.1.0",
-          "breakingIndex": [
-            {
-              "version": "gormotel/v0.1.0",
-              "line": "refactor(tracing)!: gormotel/redisotel 拆为嵌套模块——gorm/sqlite/go-redis 重依赖出根模块（#215）。#37 重依赖嵌套纪律：两包此前平铺根 go.mod，只要 trace_id 真相源的消费方（middleware/httpx/network）也被连带拖进数据层模块图。根 go.mod/go.sum 的 gorm/sqlite/go-"
-            }
-          ],
+          "breakingIndex": [],
           "hostVersion": "v0.5.0"
         },
         {
           "path": "redisotel",
           "latest": "v0.1.0",
-          "breakingIndex": [
-            {
-              "version": "redisotel/v0.1.0",
-              "line": "refactor(tracing)!: gormotel/redisotel 拆为嵌套模块——gorm/sqlite/go-redis 重依赖出根模块（#215）。#37 重依赖嵌套纪律：两包此前平铺根 go.mod，只要 trace_id 真相源的消费方（middleware/httpx/network）也被连带拖进数据层模块图。根 go.mod/go.sum 的 gorm/sqlite/go-"
-            }
-          ],
+          "breakingIndex": [],
           "hostVersion": "v0.5.0"
         }
       ],
@@ -425,14 +370,6 @@
         "pkg"
       ],
       "breakingIndex": [
-        {
-          "version": "redisotel/v0.1.0",
-          "line": "refactor(tracing)!: gormotel/redisotel 拆为嵌套模块——gorm/sqlite/go-redis 重依赖出根模块（#215）。#37 重依赖嵌套纪律：两包此前平铺根 go.mod，只要 trace_id 真相源的消费方（middleware/httpx/network）也被连带拖进数据层模块图。根 go.mod/go.sum 的 gorm/sqlite/go-"
-        },
-        {
-          "version": "gormotel/v0.1.0",
-          "line": "refactor(tracing)!: gormotel/redisotel 拆为嵌套模块——gorm/sqlite/go-redis 重依赖出根模块（#215）。#37 重依赖嵌套纪律：两包此前平铺根 go.mod，只要 trace_id 真相源的消费方（middleware/httpx/network）也被连带拖进数据层模块图。根 go.mod/go.sum 的 gorm/sqlite/go-"
-        },
         {
           "version": "v0.5.0",
           "line": "refactor(tracing)!: gormotel/redisotel 拆为嵌套模块——gorm/sqlite/go-redis 重依赖出根模块（#215）。#37 重依赖嵌套纪律：两包此前平铺根 go.mod，只要 trace_id 真相源的消费方（middleware/httpx/network）也被连带拖进数据层模块图。根 go.mod/go.sum 的 gorm/sqlite/go-"
@@ -899,11 +836,11 @@
     },
     {
       "module": "timertask",
-      "latest": "v0.6.0",
+      "latest": "v0.6.2",
       "nested": [
         {
           "path": "redis",
-          "latest": "v0.2.23",
+          "latest": "v0.2.25",
           "breakingIndex": [
             {
               "version": "redis/v0.2.23",
@@ -922,7 +859,7 @@
               "line": "**从根包迁出**：`RedisBackend`/`NewRedisBackend`/`ShardManager`/`NewShardManager` 原位于 `github.com/oekit/timertask` 根包，v0.2.0 起迁至本模块——**import 路径与 go.mod require 两处都要改**（本模块是独立 module，须 `go get github.com/oe"
             }
           ],
-          "hostVersion": "v0.6.0"
+          "hostVersion": "v0.6.2"
         }
       ],
       "matrixDeps": [
@@ -973,7 +910,7 @@
     },
     {
       "module": "middleware",
-      "latest": "v0.27.0",
+      "latest": "v0.27.1",
       "nested": [],
       "matrixDeps": [
         "authx",
@@ -1037,7 +974,7 @@
     },
     {
       "module": "nns",
-      "latest": "v0.13.1",
+      "latest": "v0.14.0",
       "nested": [
         {
           "path": "nacos",
@@ -1223,7 +1160,7 @@
           "line": "**BREAKING**（refactor）：`WorkerManager.Close` 签名从 `Close()` 改为 `Close(ctx context.Context) error`——对齐 org 生命周期硬规则「组件 Close 统一 `Close(ctx) error` 签名 + sync.Once 幂等」（matrix-tools code_pattern_gate B1，202"
         },
         {
-          "version": "v0.6.10",
+          "version": "v0.6.15",
           "line": "**BREAKING** fix(app): 关停错误上抛——资源关闭失败时退出码不再为 0（[#80](https://github.com/oekit/bootstrap/issues/80)）——`closeAll` 对 closer 错误只 `logger.Error` 后继续，错误进不了 lifecycle.Manager 的 shutdownErrs；`Run` 只返回 runErr—"
         },
         {
@@ -1263,23 +1200,13 @@
         {
           "path": "crudh",
           "latest": "v0.1.1",
-          "breakingIndex": [
-            {
-              "version": "crudh/v0.1.0",
-              "line": "refactor(hertz)!: crudh/validatorh/health/redischeck 拆为嵌套模块——gormx/authx/go-redis 出框架仓根 go.mod（#401）。#37 重依赖嵌套纪律：三组重依赖各唯一消费点是一个子包却平铺根——外部 go get hertz 即拖数据层/身份层/Redis 模块图。import 路径全部不变、全矩阵零仓 import 三子"
-            }
-          ],
+          "breakingIndex": [],
           "hostVersion": "v0.16.0"
         },
         {
           "path": "health/redischeck",
           "latest": "v0.1.1",
-          "breakingIndex": [
-            {
-              "version": "health/redischeck/v0.1.0",
-              "line": "refactor(hertz)!: crudh/validatorh/health/redischeck 拆为嵌套模块——gormx/authx/go-redis 出框架仓根 go.mod（#401）。#37 重依赖嵌套纪律：三组重依赖各唯一消费点是一个子包却平铺根——外部 go get hertz 即拖数据层/身份层/Redis 模块图。import 路径全部不变、全矩阵零仓 import 三子"
-            }
-          ],
+          "breakingIndex": [],
           "hostVersion": "v0.16.0"
         },
         {
@@ -1303,12 +1230,7 @@
         {
           "path": "validatorh",
           "latest": "v0.1.1",
-          "breakingIndex": [
-            {
-              "version": "validatorh/v0.1.0",
-              "line": "refactor(hertz)!: crudh/validatorh/health/redischeck 拆为嵌套模块——gormx/authx/go-redis 出框架仓根 go.mod（#401）。#37 重依赖嵌套纪律：三组重依赖各唯一消费点是一个子包却平铺根——外部 go get hertz 即拖数据层/身份层/Redis 模块图。import 路径全部不变、全矩阵零仓 import 三子"
-            }
-          ],
+          "breakingIndex": [],
           "hostVersion": "v0.16.0"
         }
       ],
@@ -1336,18 +1258,6 @@
         {
           "version": "v0.16.0",
           "line": "refactor: 深挖审计尾波（hertz#412/#413/#414，PR #417）——governance 两处同构本地化退役：setRateLimitRejectHeaders 逐字副本（全矩阵唯一 sim 1.00 跨仓复制）改调 mw.SetRateLimitRejectHeaders（middleware v0.26.0 导出面），lookupTimeoutKey+pathSegm"
-        },
-        {
-          "version": "health/redischeck/v0.1.0",
-          "line": "refactor(hertz)!: crudh/validatorh/health/redischeck 拆为嵌套模块——gormx/authx/go-redis 出框架仓根 go.mod（#401）。#37 重依赖嵌套纪律：三组重依赖各唯一消费点是一个子包却平铺根——外部 go get hertz 即拖数据层/身份层/Redis 模块图。import 路径全部不变、全矩阵零仓 import 三子"
-        },
-        {
-          "version": "validatorh/v0.1.0",
-          "line": "refactor(hertz)!: crudh/validatorh/health/redischeck 拆为嵌套模块——gormx/authx/go-redis 出框架仓根 go.mod（#401）。#37 重依赖嵌套纪律：三组重依赖各唯一消费点是一个子包却平铺根——外部 go get hertz 即拖数据层/身份层/Redis 模块图。import 路径全部不变、全矩阵零仓 import 三子"
-        },
-        {
-          "version": "crudh/v0.1.0",
-          "line": "refactor(hertz)!: crudh/validatorh/health/redischeck 拆为嵌套模块——gormx/authx/go-redis 出框架仓根 go.mod（#401）。#37 重依赖嵌套纪律：三组重依赖各唯一消费点是一个子包却平铺根——外部 go get hertz 即拖数据层/身份层/Redis 模块图。import 路径全部不变、全矩阵零仓 import 三子"
         },
         {
           "version": "v0.15.0",
@@ -1432,12 +1342,7 @@
         {
           "path": "istio",
           "latest": "v0.7.0",
-          "breakingIndex": [
-            {
-              "version": "istio/v0.1.0",
-              "line": "**BREAKING**: 根模块依赖面断开 apache/thrift v0.16.0——kitexotel 与 istio 拆成嵌套模块（import 路径不变），根包 NewServerTracingSuite / NewClientTracingSuite 迁至 kitexotel；下游选到的 thrift 回到 v0.13.0（#37）"
-            }
-          ],
+          "breakingIndex": [],
           "hostVersion": "v0.7.0"
         },
         {
@@ -1454,12 +1359,7 @@
         {
           "path": "observability/tracing/instrumentation/kitexotel",
           "latest": "v0.7.17",
-          "breakingIndex": [
-            {
-              "version": "observability/tracing/instrumentation/kitexotel/v0.1.0",
-              "line": "**BREAKING**: 根模块依赖面断开 apache/thrift v0.16.0——kitexotel 与 istio 拆成嵌套模块（import 路径不变），根包 NewServerTracingSuite / NewClientTracingSuite 迁至 kitexotel；下游选到的 thrift 回到 v0.13.0（#37）"
-            }
-          ],
+          "breakingIndex": [],
           "hostVersion": "v0.8.7"
         }
       ],
@@ -1486,14 +1386,6 @@
         {
           "version": "v0.8.0",
           "line": "**BREAKING**：1) 删除 NewLogger（Deprecated 别名）——迁移 github.com/oekit/logx/kitexlog 的 kitexlog.NewLogger（行为一致）。2) 熔断指标面随 metrics v0.4.0 迁类型化入口（CircuitState 枚举/ObserveBreakerStateTyped/ObserveTransitionType"
-        },
-        {
-          "version": "observability/tracing/instrumentation/kitexotel/v0.1.0",
-          "line": "**BREAKING**: 根模块依赖面断开 apache/thrift v0.16.0——kitexotel 与 istio 拆成嵌套模块（import 路径不变），根包 NewServerTracingSuite / NewClientTracingSuite 迁至 kitexotel；下游选到的 thrift 回到 v0.13.0（#37）"
-        },
-        {
-          "version": "istio/v0.1.0",
-          "line": "**BREAKING**: 根模块依赖面断开 apache/thrift v0.16.0——kitexotel 与 istio 拆成嵌套模块（import 路径不变），根包 NewServerTracingSuite / NewClientTracingSuite 迁至 kitexotel；下游选到的 thrift 回到 v0.13.0（#37）"
         },
         {
           "version": "v0.7.0",
@@ -1524,7 +1416,7 @@
           "line": "**BREAKING** fix(hook): After 改按逆注册序执行——AOP 洋葱配对恢复，span/事务类嵌套 hook 不再交叉关闭（#84）——此前 Before 正序、After 也正序，外层 hook 的收尾先于内层执行（TracingHook 先关 span 导致 AuditHook 事件丢失/挂错 parent，事务型 hook 的 COMMIT 先于内层收尾）；文档原明写"
         },
         {
-          "version": "v0.3.6",
+          "version": "v0.3.7",
           "line": "**BREAKING** fix(async): `RunAsync` 补取消兜底——外部 cancel/超时后 `Future.Wait` 不再假成功（[#35](https://github.com/oekit/workflow/issues/35)）——`Run` 完成路径有取消兜底（全部任务走 skip/豁免 ⇒ firstErr 为 nil ⇒ 返回 ctx.Err()，「假成功」已修）"
         },
         {
@@ -1534,53 +1426,5 @@
       ]
     }
   ],
-  "verifiedCombos": [
-    {
-      "tag": "v0.7.33",
-      "modules": {
-        "github.com/oekit/authx": "v0.17.0",
-        "github.com/oekit/bootstrap": "v0.9.0",
-        "github.com/oekit/bootstrap/nacos": "v0.3.27",
-        "github.com/oekit/bootstrap/obs": "v0.2.28",
-        "github.com/oekit/concurrency": "v0.43.0",
-        "github.com/oekit/core": "v0.21.0",
-        "github.com/oekit/core/transport/hertzbridge": "v0.1.1",
-        "github.com/oekit/data": "v0.26.1",
-        "github.com/oekit/etcdx": "v0.4.2",
-        "github.com/oekit/gormx": "v0.16.1",
-        "github.com/oekit/hertz": "v0.18.1",
-        "github.com/oekit/hertz/crudh": "v0.1.1",
-        "github.com/oekit/hertz/health/redischeck": "v0.1.1",
-        "github.com/oekit/hertz/validatorh": "v0.1.1",
-        "github.com/oekit/httpx": "v0.16.1",
-        "github.com/oekit/k8s": "v0.3.4",
-        "github.com/oekit/kitex": "v0.10.6",
-        "github.com/oekit/kitex/cmd/thrift2openapi": "v0.1.0",
-        "github.com/oekit/kitex/istio": "v0.7.0",
-        "github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel": "v0.7.17",
-        "github.com/oekit/logx": "v0.14.0",
-        "github.com/oekit/logx/hertzlog": "v0.1.2",
-        "github.com/oekit/logx/hlog": "v0.1.12",
-        "github.com/oekit/logx/kitexlog": "v0.1.12",
-        "github.com/oekit/logx/sink": "v0.1.2",
-        "github.com/oekit/metrics": "v0.4.3",
-        "github.com/oekit/middleware": "v0.26.1",
-        "github.com/oekit/network": "v0.14.1",
-        "github.com/oekit/nns": "v0.13.1",
-        "github.com/oekit/nns-endpoint": "v0.5.5",
-        "github.com/oekit/nns/nacos": "v0.1.0",
-        "github.com/oekit/pkg": "v0.67.0",
-        "github.com/oekit/redisx": "v0.16.10",
-        "github.com/oekit/registry": "v0.11.1",
-        "github.com/oekit/registry/nacos": "v0.3.2",
-        "github.com/oekit/registry/nacosimpl": "v0.3.1",
-        "github.com/oekit/timertask": "v0.5.15",
-        "github.com/oekit/timertask/redis": "v0.2.22",
-        "github.com/oekit/tracing": "v0.5.0",
-        "github.com/oekit/tracing/gormotel": "v0.1.0",
-        "github.com/oekit/tracing/redisotel": "v0.1.0",
-        "github.com/oekit/workflow": "v0.11.6"
-      }
-    }
-  ]
+  "verifiedCombos": []
 }
