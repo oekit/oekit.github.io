@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-01T18:34:49Z",
+  "generatedAt": "2026-12-01T21:20:15Z",
   "org": "oekit",
   "modules": [
     {
       "module": "pkg",
-      "latest": "v0.67.0",
+      "latest": "v0.68.2",
       "nested": [],
       "matrixDeps": [],
       "breakingIndex": [
@@ -465,7 +465,7 @@
       "nested": [
         {
           "path": "nacos",
-          "latest": "v0.3.1",
+          "latest": "v0.3.2",
           "breakingIndex": [
             {
               "version": "nacos/v0.1.14",
@@ -899,7 +899,7 @@
     },
     {
       "module": "timertask",
-      "latest": "v0.5.15",
+      "latest": "v0.6.0",
       "nested": [
         {
           "path": "redis",
@@ -908,6 +908,10 @@
             {
               "version": "redis/v0.2.20",
               "line": "chore: Go 地板 1.24.0 → 1.26.0（根与 ci.yml/lint 配置；嵌套 redis 已就位）；pkg 依赖 v0.44.0 → v0.45.0（panic 收编单源 errors.Recovered）。**BREAKING**：local.Clock 接口新增 NewTimer(d time.Duration) Timer 方法——外部自定义 Clock 实现需补该方法"
+            },
+            {
+              "version": "redis/v0.2.23",
+              "line": "build: 嵌套地板 timertask v0.5.15 → v0.6.0（跟随 timertask v0.6.0 发版，release_train 嵌套 train）——父模块 local.Clock 归一 timex.Clock 类型别名 BREAKING（pkg#635 测试债 foundation 第三拍兑现）；redis 对父模块仅消费 Handler/TimerTaskOption "
             },
             {
               "version": "redis/v0.2.0",
@@ -921,6 +925,10 @@
         "pkg"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.6.0",
+          "line": "**BREAKING**（refactor）：`local.Clock` 归一为 `timex.Clock`（**类型别名**）——测试债 foundation 第三拍（pkg#635 迁移计划「local.Clock 归一 BREAKING」兑现）：Clock 接口获得 Since/NewTicker 全集；`local.Timer` **接口删除**（改 `*timex.Timer` 具体类型"
+        },
         {
           "version": "v0.5.15",
           "line": "refactor(local): FakeClock 组合 clocktest 单源——测试债 foundation 第二拍 B 路径（pkg#635 迁移计划 §1-B）：waiter/Advance 同步唤醒逻辑收编 pkg/timex/clocktest（Advance 同步投递/Stop 摘除零泄漏语义单源），本类型只保留 v0.5.x 接口面（Clock/Timer 接口、NewTime"
@@ -944,6 +952,10 @@
         {
           "version": "v0.2.0",
           "line": "**根包不再依赖 `github.com/oekit/logx`**：日志改用标准库 `log/slog`（消费方经 `slog.SetDefault` 汇流）；同时剥离 `github.com/oekit/concurrency`（`async.GoSafe` 改为包内等价实现）"
+        },
+        {
+          "version": "redis/v0.2.23",
+          "line": "build: 嵌套地板 timertask v0.5.15 → v0.6.0（跟随 timertask v0.6.0 发版，release_train 嵌套 train）——父模块 local.Clock 归一 timex.Clock 类型别名 BREAKING（pkg#635 测试债 foundation 第三拍兑现）；redis 对父模块仅消费 Handler/TimerTaskOption "
         },
         {
           "version": "redis/v0.2.0",
@@ -1238,7 +1250,7 @@
     },
     {
       "module": "hertz",
-      "latest": "v0.18.1",
+      "latest": "v0.19.0",
       "nested": [
         {
           "path": "crudh",
@@ -1261,6 +1273,24 @@
             }
           ],
           "hostVersion": "v0.16.0"
+        },
+        {
+          "path": "hertzotel",
+          "latest": "v0.1.2",
+          "breakingIndex": [],
+          "hostVersion": "v0.19.0"
+        },
+        {
+          "path": "hertztracer",
+          "latest": "v0.1.2",
+          "breakingIndex": [],
+          "hostVersion": "v0.19.0"
+        },
+        {
+          "path": "render",
+          "latest": "v0.1.2",
+          "breakingIndex": [],
+          "hostVersion": "v0.19.0"
         },
         {
           "path": "validatorh",
@@ -1287,6 +1317,10 @@
         "tracing"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.19.0",
+          "line": "refactor!: 根模块嵌套化瘦身——render/hertztracer/hertzotel 三嵌套 + nns/tests 测试配套模块（2026-12-01 审计 R3 架构面，hertz#430，hertz#442；三嵌套 v0.1.0 同 train）——根 go.mod 114→54 行：摘 msgpack/opentracing/hertz-contrib/tracer/obs-"
+        },
         {
           "version": "v0.16.0",
           "line": "refactor(sse): hertz/sse 收编为 pkg/sse 薄壳——消除 8 函数同名近重复（#408，PR #409）。ResponderOption 变为 pkgsse.ResponderOption 别名；WithHeartbeat/WithHeartbeatComment 单行委托；装配改由 pkgsse.NewResponder 单源后读回生效配置（新增 pkg v0.63"
@@ -1379,7 +1413,7 @@
     },
     {
       "module": "kitex",
-      "latest": "v0.10.5",
+      "latest": "v0.11.0",
       "nested": [
         {
           "path": "cmd/thrift2openapi",
@@ -1397,6 +1431,12 @@
             }
           ],
           "hostVersion": "v0.7.0"
+        },
+        {
+          "path": "nacosgov",
+          "latest": "v0.1.0",
+          "breakingIndex": [],
+          "hostVersion": "v0.11.0"
         },
         {
           "path": "observability/tracing/instrumentation/kitexotel",
@@ -1422,6 +1462,10 @@
         "tracing"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.11.0",
+          "line": "**BREAKING**（refactor）：Nacos 治理族整仓下沉嵌套模块 `github.com/oekit/kitex/nacosgov`（2026-12-01 审计 R3 架构面，kitex#376，kitex#387；nacosgov/v0.1.0 同 train）——GovernanceConfig/NewGovernanceConfig/NewClientSuite/NewSer"
+        },
         {
           "version": "v0.8.0",
           "line": "**BREAKING**：1) 删除 NewLogger（Deprecated 别名）——迁移 github.com/oekit/logx/kitexlog 的 kitexlog.NewLogger（行为一致）。2) 熔断指标面随 metrics v0.4.0 迁类型化入口（CircuitState 枚举/ObserveBreakerStateTyped/ObserveTransitionType"
@@ -1475,7 +1519,7 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.7.31",
+      "tag": "v0.7.33",
       "modules": {
         "github.com/oekit/authx": "v0.17.0",
         "github.com/oekit/bootstrap": "v0.9.0",
@@ -1493,7 +1537,7 @@
         "github.com/oekit/hertz/validatorh": "v0.1.1",
         "github.com/oekit/httpx": "v0.16.1",
         "github.com/oekit/k8s": "v0.3.4",
-        "github.com/oekit/kitex": "v0.10.5",
+        "github.com/oekit/kitex": "v0.10.6",
         "github.com/oekit/kitex/cmd/thrift2openapi": "v0.1.0",
         "github.com/oekit/kitex/istio": "v0.7.0",
         "github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel": "v0.7.17",
@@ -1511,7 +1555,7 @@
         "github.com/oekit/pkg": "v0.67.0",
         "github.com/oekit/redisx": "v0.16.10",
         "github.com/oekit/registry": "v0.11.1",
-        "github.com/oekit/registry/nacos": "v0.3.1",
+        "github.com/oekit/registry/nacos": "v0.3.2",
         "github.com/oekit/registry/nacosimpl": "v0.3.1",
         "github.com/oekit/timertask": "v0.5.15",
         "github.com/oekit/timertask/redis": "v0.2.22",
