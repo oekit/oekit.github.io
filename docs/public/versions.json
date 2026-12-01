@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T22:44:47Z",
+  "generatedAt": "2026-12-01T23:49:24Z",
   "org": "oekit",
   "modules": [
     {
@@ -849,7 +849,7 @@
     },
     {
       "module": "middleware",
-      "latest": "v0.27.0",
+      "latest": "v0.27.1",
       "nested": [],
       "matrixDeps": [
         "authx",
@@ -913,13 +913,13 @@
     },
     {
       "module": "nns",
-      "latest": "v0.13.1",
+      "latest": "v0.14.0",
       "nested": [
         {
           "path": "nacos",
-          "latest": "v0.1.0",
+          "latest": "v0.2.0",
           "breakingIndex": [],
-          "hostVersion": "v0.12.0"
+          "hostVersion": "v0.14.0"
         }
       ],
       "matrixDeps": [
@@ -930,6 +930,10 @@
         "registry"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.14.0",
+          "line": "refactor(registry)!: RegisterCore 下探接口形态——构造入参放宽为 ereg.Registrar 接口 + 可选钩子，收编 hertz/kitex 直连 Registry 孪生（**BREAKING**，0.x minor 允许 breaking；治理审计 Lane-3 中#4，nns#296 续篇，nns#320）——#296 首发时构造签名硬绑 *nnscli…"
+        },
         {
           "version": "v0.12.0",
           "line": "**BREAKING**（治理审计 §1.2，0.x minor 允许 breaking）：`nns.New(cfg, opts...)`（Nacos 焊死的门面构造）迁入嵌套模块 **nns/nacos**（`github.com/oekit/nns/nacos`，`nnsnacos.New`）——签名与行为逐字迁移（mock 门控、group 灌入、#210 naming/config 独立…"

@@ -87,7 +87,7 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [nns/nacos](https://github.com/oekit/nns/tree/main/nacos): nns 的 Nacos 门面构造——nnsnacos.New（自 nns v0.12.0 迁入的焊点：Nacos 焊死的门面构造，签名与行为逐字迁移），nacos-sdk-go v2 + alibaba 全树隔离在此，nns 根保持零第三方（nns#289，治理审计 §1.2）
   - 安装：`go get github.com/oekit/nns/nacos@latest`
-  - 版本：`v0.1.0` · 对应父仓 `nns v0.12.0`
+  - 版本：`v0.2.0` · 对应父仓 `nns v0.14.0`
 
 - [registry/nacosimpl](https://github.com/oekit/registry/tree/main/nacosimpl): Nacos SPI 实现——Discoverer/ConfigStore/Registrar 基于 nacos-sdk-go v2（nacos-sdk 重依赖隔离在此，registry 根仓零 nacos-sdk）
   - 安装：`go get github.com/oekit/registry/nacosimpl@latest`
