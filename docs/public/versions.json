@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T18:36:31Z",
+  "generatedAt": "2026-12-01T19:36:41Z",
   "org": "oekit",
   "modules": [
     {
@@ -465,7 +465,7 @@
       "nested": [
         {
           "path": "nacos",
-          "latest": "v0.3.1",
+          "latest": "v0.3.2",
           "breakingIndex": [
             {
               "version": "nacos/v0.1.14",
@@ -1379,7 +1379,7 @@
     },
     {
       "module": "kitex",
-      "latest": "v0.10.5",
+      "latest": "v0.10.6",
       "nested": [
         {
           "path": "cmd/thrift2openapi",
@@ -1475,7 +1475,7 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.7.31",
+      "tag": "v0.7.32",
       "modules": {
         "github.com/oekit/authx": "v0.17.0",
         "github.com/oekit/bootstrap": "v0.9.0",
@@ -1493,7 +1493,7 @@
         "github.com/oekit/hertz/validatorh": "v0.1.1",
         "github.com/oekit/httpx": "v0.16.1",
         "github.com/oekit/k8s": "v0.3.4",
-        "github.com/oekit/kitex": "v0.10.5",
+        "github.com/oekit/kitex": "v0.10.6",
         "github.com/oekit/kitex/cmd/thrift2openapi": "v0.1.0",
         "github.com/oekit/kitex/istio": "v0.7.0",
         "github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel": "v0.7.17",
