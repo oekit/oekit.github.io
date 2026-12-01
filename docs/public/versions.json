@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T02:27:03Z",
+  "generatedAt": "2026-12-01T02:36:38Z",
   "org": "oekit",
   "modules": [
     {
@@ -1471,7 +1471,7 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.7.27",
+      "tag": "v0.7.28",
       "modules": {
         "github.com/oekit/authx": "v0.16.0",
         "github.com/oekit/bootstrap": "v0.8.0",
