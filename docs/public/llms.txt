@@ -83,7 +83,7 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [timertask/redis](https://github.com/oekit/timertask/tree/main/redis): timertask 的 Redis 后端——RedisBackend/ShardManager 与可靠投递，go-redis 隔离在此，根包零 redis 依赖（v0.2.0 起）
   - 安装：`go get github.com/oekit/timertask/redis@latest`
-  - 版本：`v0.2.23` · 对应父仓 `timertask v0.6.0`
+  - 版本：`v0.2.25` · 对应父仓 `timertask v0.6.2`
 
 - [nns/nacos](https://github.com/oekit/nns/tree/main/nacos): nns 的 Nacos 门面构造——nnsnacos.New（自 nns v0.12.0 迁入的焊点：Nacos 焊死的门面构造，签名与行为逐字迁移），nacos-sdk-go v2 + alibaba 全树隔离在此，nns 根保持零第三方（nns#289，治理审计 §1.2）
   - 安装：`go get github.com/oekit/nns/nacos@latest`
@@ -145,10 +145,9 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
   - 安装：`go get github.com/oekit/hertz/hertztracer@latest`
   - 版本：`v0.1.2` · 对应父仓 `hertz v0.19.0`
 
-- [kitex/nacosgov](https://github.com/oekit/kitex/tree/main/nacosgov): Kitex 的 Nacos 治理族整仓下沉——GovernanceConfig/NewGovernanceConfig/NewClientSuite/NewServerSuite/SubscriptionState/WithGovernanceRetryBackoff 等全族 import 路径 github.com/oekit/kitex → github.com/oekit/kitex/nacosgov；nacos-sdk-go/v2 重依赖隔离在此，kitex 根模块零 nacos 依赖（2026-12-02 治理拆分，kitex#376/#387）
+- [kitex/nacosgov](https://github.com/oekit/kitex/tree/main/nacosgov): Kitex 治理配置客户端（GovernanceConfig/NewClientSuite/NewServerSuite 全族，retry/rpc_timeout/circuit_breaker/limiter 四策略订阅）——nacos-sdk-go 重依赖隔离在此，kitex 框架仓根零 Nacos 依赖（2026-12-02 治理拆分，kitex#376；全矩阵零外部消费方，BREAKING 迁移=改 import 路径）
   - 安装：`go get github.com/oekit/kitex/nacosgov@latest`
   - 版本：`v0.2.0` · 对应父仓 `kitex v0.11.0`
-
 ## 场景安装行（复制即用）
 
 每行 = 该场景的模块组合安装命令（单源 gen_skill.SCENARIOS，冒烟见 matrix-tools scenario_smoke）。

@@ -8,7 +8,7 @@
   <rect x="0" y="0" width="1240" height="1264.0" rx="16" fill="#FFFFFF"/>
   <rect x="0.5" y="0.5" width="1239" height="1263.0" rx="16" fill="none" stroke="#E9ECEF"/>
   <text x="40" y="48" font-size="26" font-weight="700" fill="#1B1F3B">oekit 模块矩阵 · 架构总览</text>
-  <text x="40" y="74" font-size="13" fill="#66708A">23 个独立发版的 Go 模块（SemVer + 独立 CI）· 依赖自底向上 · github.com/oekit</text>
+  <text x="40" y="74" font-size="13" fill="#66708A">23 个模块仓库（另有 23 个嵌套模块，共 46 个发版模块）· 依赖自底向上 · github.com/oekit</text>
   <text x="1200" y="48" font-size="12" fill="#66708A" text-anchor="end">Go 1.26+ · MIT</text>
   <rect x="32" y="96" width="1176" height="56" rx="10" fill="#FFFFFF" stroke="#868E96" stroke-dasharray="6 4"/>
   <text x="620" y="130" font-size="15" font-weight="600" fill="#495057" text-anchor="middle">你的服务 · 业务微服务（Hertz HTTP / Kitex RPC）</text>
@@ -91,7 +91,7 @@
   <rect x="32" y="982.0" width="1176" height="220" rx="12" fill="#F4F6F8" stroke="#CED4DA"/>
   <text x="48" y="1006.0" font-size="13" font-weight="700" fill="#343A40">基础库</text>
   <rect x="48" y="1018" width="426" height="72" rx="8" fill="#FFFFFF" stroke="#CED4DA"/>
-  <text x="64" y="1040" font-size="15" font-weight="600" fill="#343A40">pkg<tspan font-size="11.5" font-weight="400" fill="#66708A"> 微工具集 38 合 1</tspan></text>
+  <text x="64" y="1040" font-size="15" font-weight="600" fill="#343A40">pkg<tspan font-size="11.5" font-weight="400" fill="#66708A"> 微工具集 39 合 1</tspan></text>
   <text x="64" y="1055" font-size="10" fill="#66708A">errors · stringx · slicex · enumx · convert · encoding · jsonrepair · httpjson</text>
   <text x="64" y="1067" font-size="10" fill="#66708A">mathx · pathx · pagination · ptrx · timex · bloomx · cache · container</text>
   <text x="64" y="1079" font-size="10" fill="#66708A">contextx · bufiox · strmap · singleflighttest · urlguard · cli · pack</text>
