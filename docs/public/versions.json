@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:06:57Z",
+  "generatedAt": "2026-12-01T08:22:16Z",
   "org": "oekit",
   "modules": [
     {
@@ -693,7 +693,7 @@
     },
     {
       "module": "data",
-      "latest": "v0.26.0",
+      "latest": "v0.26.1",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1475,7 +1475,7 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.7.29",
+      "tag": "v0.7.30",
       "modules": {
         "github.com/oekit/authx": "v0.17.0",
         "github.com/oekit/bootstrap": "v0.9.0",
@@ -1484,7 +1484,7 @@
         "github.com/oekit/concurrency": "v0.43.0",
         "github.com/oekit/core": "v0.21.0",
         "github.com/oekit/core/transport/hertzbridge": "v0.1.1",
-        "github.com/oekit/data": "v0.26.0",
+        "github.com/oekit/data": "v0.26.1",
         "github.com/oekit/etcdx": "v0.4.2",
         "github.com/oekit/gormx": "v0.16.1",
         "github.com/oekit/hertz": "v0.18.1",
