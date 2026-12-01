@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T04:54:51Z",
+  "generatedAt": "2026-12-01T02:36:38Z",
   "org": "oekit",
   "modules": [
     {
@@ -703,10 +703,6 @@
         "redisx"
       ],
       "breakingIndex": [
-        {
-          "version": "v0.26.0",
-          "line": "**BREAKING**（refactor）：cached.BloomChecker.Add 签名改 (bool, error)（2026-12-01 数据族审计条目 1，data#353）——对齐 redisx.BloomFilter.Add（BF.ADD）逐字同形：此前单 error 签名使「redisx.BloomFilter 天然满足」声明为假、README 装配示例编译不过；bool=是"
-        },
         {
           "version": "v0.25.2",
           "line": "refactor：`twolevel.TwoLevelCache.Close` 幂等守卫补强（matrix-tools code_pattern_gate B1，2026-11-28 治理波存量燃尽，oekit#262 台账项；签名不变，零 breaking）。幂等分层：广播订阅段保持状态复位（release 内建 Once + busSub 归 nil，保 Close→Start 重建语义 #1"
