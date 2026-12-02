@@ -96,7 +96,7 @@ go get github.com/oekit/kitex github.com/oekit/nns github.com/oekit/nns-endpoint
 | 模块 | 装它会拉进 | 其中第三方 | 量级 |
 |---|---|---|---|
 | [`logx`](https://github.com/oekit/logx) | 1 | 0 | 零第三方 |
-| [`oekit`](https://github.com/oekit/oekit) | 43 | 0 | 零第三方 |
+| [`oekit`](https://github.com/oekit/oekit) | 47 | 0 | 零第三方 |
 | [`pkg`](https://github.com/oekit/pkg) | 1 | 0 | 零第三方 |
 | [`timertask`](https://github.com/oekit/timertask) | 2 | 0 | 零第三方 |
 | [`concurrency`](https://github.com/oekit/concurrency) | 3 | 1 | 轻 |
