@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T20:42:39Z",
+  "generatedAt": "2026-12-04T16:05:03Z",
   "org": "oekit",
   "modules": [
     {
@@ -281,7 +281,7 @@
     },
     {
       "module": "authx",
-      "latest": "v0.17.0",
+      "latest": "v0.17.1",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -533,7 +533,7 @@
     },
     {
       "module": "redisx",
-      "latest": "v0.16.12",
+      "latest": "v0.17.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -541,6 +541,14 @@
         "pkg"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.17.0",
+          "line": "**BREAKING**（0.x minor 窗口）：`GetDelCompat`（Redis < 6.2 的 Lua 回退）全链删除——根包命令面自此假定 Redis >= 6.2（GETDEL 等 6.2+ 命令）；矩阵内外零消费方，老服务端请升级 Redis 或停留 v0.16.x（README/doc.go/Pipeline 文档已标注版本要求）。"
+        },
+        {
+          "version": "v0.17.0",
+          "line": "**BREAKING**（0.x minor 窗口）：Semaphore 会话纪元（深度审计 P1-3）——每次成功 Acquire 生成随机会话 token（crypto/rand 128 bit → 32 hex），由旁路 hash 按 identifier 绑定（键构造保证与主 ZSET 同 Cluster slot）；acquire/renew/release/cleanup Lua 全…"
+        },
         {
           "version": "v0.16.0",
           "line": "**BREAKING**：删除 Batch/NewBatch 旧类型（redisx#161 终局）——Batch 是 Pipeline 的功能子集旧类型（12 方法全为单行委托），前缀管道抽象收敛为 Pipeline/TxPipeline 单套。下游迁移：client.NewBatch() → client.Pipeline()（方法同构）。地板随迁 pkg v0.48.0 / logx v0.…"
@@ -589,7 +597,7 @@
     },
     {
       "module": "etcdx",
-      "latest": "v0.4.2",
+      "latest": "v0.4.3",
       "nested": [],
       "matrixDeps": [
         "concurrency",
