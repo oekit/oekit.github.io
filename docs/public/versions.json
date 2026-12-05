@@ -1,13 +1,17 @@
 {
-  "generatedAt": "2026-12-05T15:48:53Z",
+  "generatedAt": "2026-12-05T18:20:31Z",
   "org": "oekit",
   "modules": [
     {
       "module": "pkg",
-      "latest": "v0.69.1",
+      "latest": "v0.70.0",
       "nested": [],
       "matrixDeps": [],
       "breakingIndex": [
+        {
+          "version": "v0.70.0",
+          "line": "**BREAKING**（api-lifecycle remove 期限履约）：删除 `slicex.Contains`/`slicex.Index`（迁 `slices.Contains`/`slices.Index`，stdlib 同形）与 `contextx.ValueOnlyFrom`（迁 `context.WithoutCancel`，Value 透传/Done·Err·Deadlin…"
+        },
         {
           "version": "v0.65.0",
           "line": "**BREAKING**（refactor）：删除 pkg/config 包残壳（治理审计「配置双轨」项终裁收尾，pkg#629；core#270 摘除最后消费方后整包退役）——v0.64.0 已裁 Load/Redact/LoadOption 死面（#629/#632）；本版随 core#270（标量解析 setFromString/durationType 下沉 core/config 包内…"
@@ -845,9 +849,9 @@
       "nested": [
         {
           "path": "redis",
-          "latest": "v0.2.25",
+          "latest": "v0.2.26",
           "breakingIndex": [],
-          "hostVersion": "v0.6.2"
+          "hostVersion": "v0.6.3"
         }
       ],
       "matrixDeps": [
@@ -1142,7 +1146,7 @@
     },
     {
       "module": "hertz",
-      "latest": "v0.19.1",
+      "latest": "v0.19.2",
       "nested": [
         {
           "path": "crudh",
@@ -1375,7 +1379,7 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.12.8",
+      "tag": "v0.12.9",
       "modules": {
         "github.com/oekit/authx": "v0.17.1",
         "github.com/oekit/bootstrap": "v0.9.1",
@@ -1386,7 +1390,7 @@
         "github.com/oekit/core/transport/hertzbridge": "v0.1.1",
         "github.com/oekit/data": "v0.27.0",
         "github.com/oekit/etcdx": "v0.4.3",
-        "github.com/oekit/gormx": "v0.16.1",
+        "github.com/oekit/gormx": "v0.16.2",
         "github.com/oekit/hertz": "v0.19.1",
         "github.com/oekit/hertz/crudh": "v0.1.2",
         "github.com/oekit/hertz/health/redischeck": "v0.1.1",
@@ -1414,7 +1418,7 @@
         "github.com/oekit/nns/nacos": "v0.2.0",
         "github.com/oekit/pkg": "v0.69.1",
         "github.com/oekit/redisx": "v0.19.0",
-        "github.com/oekit/registry": "v0.11.2",
+        "github.com/oekit/registry": "v0.11.3",
         "github.com/oekit/registry/nacos": "v0.4.0",
         "github.com/oekit/registry/nacosimpl": "v0.3.2",
         "github.com/oekit/timertask": "v0.6.3",
