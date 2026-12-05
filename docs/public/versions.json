@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T07:44:23Z",
+  "generatedAt": "2026-12-05T09:53:37Z",
   "org": "oekit",
   "modules": [
     {
@@ -256,7 +256,7 @@
     },
     {
       "module": "core",
-      "latest": "v0.21.1",
+      "latest": "v0.22.0",
       "nested": [
         {
           "path": "transport/hertzbridge",
@@ -639,7 +639,7 @@
     },
     {
       "module": "data",
-      "latest": "v0.26.2",
+      "latest": "v0.27.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -878,7 +878,7 @@
     },
     {
       "module": "middleware",
-      "latest": "v0.27.2",
+      "latest": "v0.28.0",
       "nested": [],
       "matrixDeps": [
         "authx",
@@ -1375,7 +1375,7 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.12.5",
+      "tag": "v0.12.6",
       "modules": {
         "github.com/oekit/authx": "v0.17.1",
         "github.com/oekit/bootstrap": "v0.9.1",
@@ -1413,7 +1413,7 @@
         "github.com/oekit/nns-endpoint": "v0.5.5",
         "github.com/oekit/nns/nacos": "v0.2.0",
         "github.com/oekit/pkg": "v0.69.0",
-        "github.com/oekit/redisx": "v0.18.1",
+        "github.com/oekit/redisx": "v0.19.0",
         "github.com/oekit/registry": "v0.11.2",
         "github.com/oekit/registry/nacos": "v0.4.0",
         "github.com/oekit/registry/nacosimpl": "v0.3.2",
