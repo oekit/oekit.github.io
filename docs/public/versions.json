@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T16:05:03Z",
+  "generatedAt": "2026-12-05T01:23:43Z",
   "org": "oekit",
   "modules": [
     {
@@ -186,31 +186,40 @@
       "nested": [
         {
           "path": "hertzlog",
-          "latest": "v0.1.2",
-          "breakingIndex": [],
-          "hostVersion": "v0.10.0"
+          "latest": "v0.2.0",
+          "breakingIndex": [
+            {
+              "version": "hertzlog/v0.2.0",
+              "line": "**BREAKING**：删除 aliases.go 四个 identity 适配函数 `AsHlogLoggerLogrus` / `AsHlogLoggerZap` / `AsHlogLoggerZerolog` / `AsHlogLoggerSlog`（#249）——后端类型（LogrusLogger/ZapLogger/ZerologLogger/SlogLogger）自身已实现 hlo…"
+            }
+          ],
+          "hostVersion": "v0.14.0"
         },
         {
           "path": "hlog",
-          "latest": "v0.1.12",
+          "latest": "v0.1.13",
           "breakingIndex": [],
-          "hostVersion": "v0.10.0"
+          "hostVersion": "v0.14.0"
         },
         {
           "path": "kitexlog",
-          "latest": "v0.1.12",
+          "latest": "v0.1.13",
           "breakingIndex": [],
-          "hostVersion": "v0.10.0"
+          "hostVersion": "v0.14.0"
         },
         {
           "path": "sink",
-          "latest": "v0.1.2",
+          "latest": "v0.1.3",
           "breakingIndex": [],
-          "hostVersion": "v0.10.0"
+          "hostVersion": "v0.14.0"
         }
       ],
       "matrixDeps": [],
       "breakingIndex": [
+        {
+          "version": "hertzlog/v0.2.0",
+          "line": "**BREAKING**：删除 aliases.go 四个 identity 适配函数 `AsHlogLoggerLogrus` / `AsHlogLoggerZap` / `AsHlogLoggerZerolog` / `AsHlogLoggerSlog`（#249）——后端类型（LogrusLogger/ZapLogger/ZerologLogger/SlogLogger）自身已实现 hlo…"
+        },
         {
           "version": "v0.11.0",
           "line": "日志门面契约批：组挂载序契约（WithAttrs 先于 WithGroup 属性归位 #192）、序列化降级补 time 字段与组前缀（#193）、FilterKey 对 WithFilter 前 base 属性生效 + AttrKeyMasker 键集下沉三后端（#194）、JSON 时间戳 AppendFormat 直写移除中间串分配（#195）；kv 热路径 string 直取零分配（#1…"
@@ -247,7 +256,7 @@
     },
     {
       "module": "core",
-      "latest": "v0.21.0",
+      "latest": "v0.21.1",
       "nested": [
         {
           "path": "transport/hertzbridge",
@@ -398,12 +407,16 @@
     },
     {
       "module": "registry",
-      "latest": "v0.11.1",
+      "latest": "v0.11.2",
       "nested": [
         {
           "path": "nacos",
-          "latest": "v0.3.2",
+          "latest": "v0.4.0",
           "breakingIndex": [
+            {
+              "version": "nacos/v0.4.0",
+              "line": "**BREAKING**：`LoadAndMerge` 增加 `ctx context.Context` 首参（registry#319）——配置**首读**退避重试（首读失败不再永久回落本地配置），重试/取消跟随调用方 ctx；同步收窄：ConfigSource.Read 恢复单次读（退避只在加载面）。调用方迁移：传入启动 ctx（`nacos.LoadAndMerge(ctx, client…"
+            },
             {
               "version": "nacos/v0.1.7",
               "line": "fix(nacos): Group 空值统一回填 `DEFAULT_GROUP` + Listen/Watch 失败可感知（[#51](https://github.com/oekit/registry/issues/51)、[#53](https://github.com/oekit/registry/issues/53)）——文档与 yaml 注释宣称的 Group 默认值此前从未被应用：G…"
@@ -413,7 +426,7 @@
         },
         {
           "path": "nacosimpl",
-          "latest": "v0.3.1",
+          "latest": "v0.3.2",
           "breakingIndex": [
             {
               "version": "nacosimpl/v0.2.0",
@@ -430,6 +443,10 @@
         "pkg"
       ],
       "breakingIndex": [
+        {
+          "version": "nacos/v0.4.0",
+          "line": "**BREAKING**：`LoadAndMerge` 增加 `ctx context.Context` 首参（registry#319）——配置**首读**退避重试（首读失败不再永久回落本地配置），重试/取消跟随调用方 ctx；同步收窄：ConfigSource.Read 恢复单次读（退避只在加载面）。调用方迁移：传入启动 ctx（`nacos.LoadAndMerge(ctx, client…"
+        },
         {
           "version": "v0.9.0",
           "line": "refactor(nacos)!: 删除 Deprecated 兼容入口 Listen[T]（#280）——与 ListenCtx 同参同返回，0 生产调用方（7 处测试已迁 ListenCtx），doc.go 示例同步。BREAKING 迁移：Listen[T](...) → ListenCtx[T](...)（ctx 显式化，语义不变）。"
@@ -779,7 +796,7 @@
     },
     {
       "module": "network",
-      "latest": "v0.14.1",
+      "latest": "v0.14.2",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1125,9 +1142,9 @@
       "nested": [
         {
           "path": "crudh",
-          "latest": "v0.1.1",
+          "latest": "v0.1.2",
           "breakingIndex": [],
-          "hostVersion": "v0.16.0"
+          "hostVersion": "v0.19.1"
         },
         {
           "path": "health/redischeck",
@@ -1261,9 +1278,9 @@
       "nested": [
         {
           "path": "cmd/thrift2openapi",
-          "latest": "v0.1.0",
+          "latest": "v0.1.1",
           "breakingIndex": [],
-          "hostVersion": "v0.7.12"
+          "hostVersion": "v0.11.1"
         },
         {
           "path": "istio",
@@ -1273,14 +1290,14 @@
         },
         {
           "path": "nacosgov",
-          "latest": "v0.2.0",
+          "latest": "v0.2.1",
           "breakingIndex": [
             {
               "version": "nacosgov/v0.2.0",
               "line": "refactor(nacosgov)!: ClientSuite.Close 收敛 Close(ctx) 契约（kitex#390，2026-12-01 审计 R1 生命周期签名违规；BREAKING——调用方 suite.Close() → suite.Close(ctx)，编译期暴露；ctx 语义：OrBackground 兜底 + 取消预检，内部 closer 链同步内存面不下传）+ 补齐…"
             }
           ],
-          "hostVersion": "v0.11.0"
+          "hostVersion": "v0.11.1"
         },
         {
           "path": "observability/tracing/instrumentation/kitexotel",
@@ -1354,9 +1371,9 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.12.1",
+      "tag": "v0.12.2",
       "modules": {
-        "github.com/oekit/authx": "v0.17.0",
+        "github.com/oekit/authx": "v0.17.1",
         "github.com/oekit/bootstrap": "v0.9.1",
         "github.com/oekit/bootstrap/nacos": "v0.3.27",
         "github.com/oekit/bootstrap/obs": "v0.2.28",
@@ -1364,7 +1381,7 @@
         "github.com/oekit/core": "v0.21.0",
         "github.com/oekit/core/transport/hertzbridge": "v0.1.1",
         "github.com/oekit/data": "v0.26.2",
-        "github.com/oekit/etcdx": "v0.4.2",
+        "github.com/oekit/etcdx": "v0.4.3",
         "github.com/oekit/gormx": "v0.16.1",
         "github.com/oekit/hertz": "v0.19.1",
         "github.com/oekit/hertz/crudh": "v0.1.1",
@@ -1392,7 +1409,7 @@
         "github.com/oekit/nns-endpoint": "v0.5.5",
         "github.com/oekit/nns/nacos": "v0.2.0",
         "github.com/oekit/pkg": "v0.69.0",
-        "github.com/oekit/redisx": "v0.16.12",
+        "github.com/oekit/redisx": "v0.17.0",
         "github.com/oekit/registry": "v0.11.1",
         "github.com/oekit/registry/nacos": "v0.3.2",
         "github.com/oekit/registry/nacosimpl": "v0.3.1",
