@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T04:14:45Z",
+  "generatedAt": "2026-12-05T06:39:51Z",
   "org": "oekit",
   "modules": [
     {
@@ -550,7 +550,7 @@
     },
     {
       "module": "redisx",
-      "latest": "v0.18.0",
+      "latest": "v0.18.1",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1375,7 +1375,7 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.12.3",
+      "tag": "v0.12.4",
       "modules": {
         "github.com/oekit/authx": "v0.17.1",
         "github.com/oekit/bootstrap": "v0.9.1",
@@ -1413,7 +1413,7 @@
         "github.com/oekit/nns-endpoint": "v0.5.5",
         "github.com/oekit/nns/nacos": "v0.2.0",
         "github.com/oekit/pkg": "v0.69.0",
-        "github.com/oekit/redisx": "v0.17.0",
+        "github.com/oekit/redisx": "v0.18.0",
         "github.com/oekit/registry": "v0.11.2",
         "github.com/oekit/registry/nacos": "v0.4.0",
         "github.com/oekit/registry/nacosimpl": "v0.3.2",
