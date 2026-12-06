@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T23:25:07Z",
+  "generatedAt": "2026-12-06T00:26:46Z",
   "org": "oekit",
   "modules": [
     {
@@ -140,7 +140,7 @@
     },
     {
       "module": "concurrency",
-      "latest": "v0.43.1",
+      "latest": "v0.43.2",
       "nested": [],
       "matrixDeps": [
         "pkg"
