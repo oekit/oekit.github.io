@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-06T23:21:41Z",
+  "generatedAt": "2026-12-07T16:48:22Z",
   "org": "oekit",
   "modules": [
     {
       "module": "pkg",
-      "latest": "v0.72.0",
+      "latest": "v0.73.0",
       "nested": [],
       "matrixDeps": [],
       "breakingIndex": [
@@ -1019,7 +1019,7 @@
     },
     {
       "module": "nns-endpoint",
-      "latest": "v0.5.5",
+      "latest": "v0.5.6",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1079,7 +1079,7 @@
       "nested": [
         {
           "path": "nacos",
-          "latest": "v0.3.27",
+          "latest": "v0.3.28",
           "breakingIndex": [
             {
               "version": "nacos/v0.3.0",
@@ -1098,7 +1098,7 @@
               "line": "依赖升级：nns v0.4.0 / registry v0.4.0（双仓包提升至模块根）"
             }
           ],
-          "hostVersion": "v0.8.0"
+          "hostVersion": "v0.9.1"
         },
         {
           "path": "obs",
@@ -1383,7 +1383,7 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.12.14",
+      "tag": "v0.12.15",
       "modules": {
         "github.com/oekit/authx": "v0.17.1",
         "github.com/oekit/bootstrap": "v0.9.1",
