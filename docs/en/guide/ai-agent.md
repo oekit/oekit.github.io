@@ -97,9 +97,17 @@ Rate limiting / circuit breaking / load shedding?
   - **To upgrade the lint version / add gate steps: change only `oekit/.github`; merging takes effect across the whole org** —
     do not copy rules into each module repo's ci.yml (that is the pre-migration pattern).
   - Each repo's ci.yml carries only per-repo parameters: `go-version` (tracks the repo go.mod major/minor),
-    `coverage-threshold` (default 30, 0 disables), `test-script`, `additional-script`.
-  - Known exceptions: `bootstrap` and `logx` use `additional-script` to cover nested submodules; `kitex-examples`
-    only builds, no tests (`test-script: go build ./...` + coverage gate disabled).
+    `coverage-threshold` (default 30, 0 disables), `test-script`, `additional-script`,
+    `test-nested` (default true — the shared workflow auto-discovers nested go.mod submodules and
+    runs build + test -race on them; nested-module testing is handled by it, no extra per-repo script needed).
+  - Known exceptions: the nested submodules of `bootstrap` and `logx` (nacos/obs, hlog/hertzlog/kitexlog/sink)
+    are handled automatically by `test-nested`; `kitex-examples` only builds, no tests
+    (`test-script: go build ./...` + coverage gate disabled).
+  - **Security scanning (Go CodeQL)**: the shared reusable workflow `codeql-go.yml@main`
+    (default `security-extended` query suite, manual build mode covering the root module + all nested
+    submodules) — schedule-only (weekly on Mondays) + manual dispatch, **never a PR/push gate**; static
+    security findings do not block merges. First batch covers 4 security-sensitive repos:
+    `pkg`, `authx`, `logx`, `httpx`.
   - Onboarding a new repo: copy the template from the `.github` README, or run its `scripts/sync-callers.sh`
     to generate one from a full legacy ci.yml.
   - A caller referencing `@main` takes effect immediately; for stability pin to a tag instead (e.g. `@v1`).
