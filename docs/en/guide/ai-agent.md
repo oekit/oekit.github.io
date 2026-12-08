@@ -105,9 +105,8 @@ Rate limiting / circuit breaking / load shedding?
     (`test-script: go build ./...` + coverage gate disabled).
   - **Security scanning (Go CodeQL)**: the shared reusable workflow `codeql-go.yml@main`
     (default `security-extended` query suite, manual build mode covering the root module + all nested
-    submodules) — schedule-only (weekly on Mondays) + manual dispatch, **never a PR/push gate**; static
-    security findings do not block merges. First batch covers 4 security-sensitive repos:
-    `pkg`, `authx`, `logx`, `httpx`.
+    submodules) — schedule-only (weekly staggered on Mondays) + manual dispatch, **never a PR/push gate**; static
+    security findings do not block merges. Rolled out across all **23/23 Go module repos**.
   - Onboarding a new repo: copy the template from the `.github` README, or run its `scripts/sync-callers.sh`
     to generate one from a full legacy ci.yml.
   - A caller referencing `@main` takes effect immediately; for stability pin to a tag instead (e.g. `@v1`).

@@ -103,8 +103,8 @@ title: AI Agent 使用指南
     （`test-script: go build ./...` + 关闭覆盖率门禁）。
   - **安全扫描（Go CodeQL）**：共享 reusable workflow `codeql-go.yml@main`
     （默认 `security-extended` 查询套件，manual 模式构建根模块 + 全部嵌套子模块）——
-    仅 schedule（每周一）+ 手动触发，**绝不挂 PR/push 门禁**，静态安全发现不阻塞合并；
-    首批接入 4 个安全敏感仓：`pkg`、`authx`、`logx`、`httpx`。
+    仅 schedule（每周一错峰）+ 手动触发，**绝不挂 PR/push 门禁**，静态安全发现不阻塞合并；
+    已覆盖全矩阵 **23/23 Go 模块仓**。
   - 新仓接入：拷 `.github` README 里的接入模板，或跑其 `scripts/sync-callers.sh`
     从旧版完整 ci.yml 自动生成。
   - caller 引用 `@main` 即时生效；要锁定稳定性可改为 tag 引用（如 `@v1`）。
