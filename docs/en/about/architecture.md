@@ -4,7 +4,7 @@ title: Architecture Overview
 
 # Architecture Overview
 
-oekit is 23 independently released Go module repositories (root modules), plus 15 nested modules each released on its own, 39 release units in total (independent SemVer + independent CI per repo). Dependencies run **strictly bottom-up**: upper layers combine freely, lower layers never depend upward, and the full matrix is acyclic.
+oekit consists of 23 independently released root modules + 23 nested modules + 1 BOM umbrella repo = 47 release units (independent SemVer + independent CI per repo). Dependencies run **strictly bottom-up**: upper layers combine freely, lower layers never depend upward, and the full matrix is acyclic.
 
 ![oekit module matrix · architecture overview](/architecture.svg)
 

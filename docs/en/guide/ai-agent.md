@@ -9,7 +9,7 @@ Get humans and AI agents both using oekit correctly within 5 minutes: machine-re
   
 | Entry point | Address | Purpose |
 |---|---|---|
-| llms.txt | [oekit.github.io/llms.txt](https://oekit.github.io/llms.txt) | Machine-readable index of the whole matrix: one-line descriptions of 39 release units (23 independently released Go modules + 15 nested modules + 1 BOM umbrella repo `oekit`) + all documentation links — one fetch builds a global picture |
+| llms.txt | [oekit.github.io/llms.txt](https://oekit.github.io/llms.txt) | Machine-readable index of the whole matrix: one-line descriptions of 23 independently released root modules + 23 nested modules + 1 BOM umbrella repo `oekit` = 47 release units + all documentation links — one fetch builds a global picture |
 | AGENTS.md | repository root of each repo | That repo's authoritative development rules: hard rules for error handling/logging/concurrency + this repo's package list. Must be read before changing code |
 | go doc | `go doc github.com/oekit/` | Interface signatures follow the source; every repo ships tests — for suspicious usage go straight to the _test.go files |
 
