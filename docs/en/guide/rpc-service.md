@@ -80,12 +80,19 @@ cli, _ := echo.NewClient("server-svc",
     client.WithSuite(suite))
 ```
 
+> Two contracts for custom extractors since kitex v0.11.2: **keys are case-sensitive end to end**
+> (the metainfo persistent bucket distinguishes case byte by byte — the reading side's key name must match
+> the writing side exactly); when an extractor returns an **empty key or value** (e.g. the user is not
+> logged in), injection is a no-op and each extractor logs a **one-time** Warn (no per-request spam).
+
 ## 6. Cross-protocol middleware: chainmw.ToKitex
 
 middleware's `chainmw` (Recovery/AccessLog/MetadataPropagate, a transport-agnostic core) runs one
 implementation on both ends: on the kitex side it bridges via `kitex/chainmw.ToKitex(mw chain.Middleware)`,
 sharing the same implementation with Hertz services (`chainmw.Recovery`'s monitoring report hook is
-panic-isolated; a third-party SDK panic does not affect business panic semantics):
+panic-isolated; a third-party SDK panic does not affect business panic semantics; since middleware v0.30.0
+the reporting hook runs under a **time budget** — default 1s, adjustable via `WithRecoveryReporterBudget`;
+a slow reporter that exceeds the budget is abandoned with a log line instead of stalling the request path):
 
 ```go
 import (
@@ -111,6 +118,13 @@ factory := endpoint.NewHTTPEndpointFactory(nnsc.ServiceClient())
 ep, err := factory.MakeEndpoint("payment-svc")
 // behind ep: service discovery + per-service circuit breaking + retry on another instance for 5xx/network errors + resilience metrics
 ```
+
+> Two upper bounds since nns-endpoint v0.5.7: the HTTP retry-on-another-instance count is clamped to
+> **10** (aligned with `WithRetryConfig`'s maxRetryAttempts=10; values beyond it log a Warn); the
+> `Retry-After` suggested backoff is clamped to **30s** (an hour-long Retry-After from a misbehaving
+> server no longer stretches a single retry wait to hours; clamping logs a Warn). The gRPC pool's LRU
+> eviction carries a **1s minimum-age protection window** (v0.5.7) — connections just checked out via
+> `Get` and still in flight are no longer evicted by a full pool.
 
 ## 8. Governance config template
 

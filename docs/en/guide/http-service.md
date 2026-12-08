@@ -84,6 +84,14 @@ svc := crud.NewBaseService[Project, int64, CreateProjectReq, UpdateProjectReq](r
 > > **Concurrency semantics**: when the repo implements `TxRepository` (GormRepository already does),
 > > Update automatically goes through "transaction + FOR UPDATE row-lock read" to eliminate lost updates;
 > > a failing afterUpdate hook rolls back the whole operation.
+> > Since gormx v0.17.0, `Delete` joins the same transactional symmetry (a failed delete or hook rolls back
+> > the whole operation), and transaction-aware hooks were added:
+> > `SetBeforeUpdateTx`/`SetAfterUpdateTx`/`SetBeforeDeleteTx`/`SetAfterDeleteTx` (hooks run inside the
+> > transaction; a failure rolls everything back); `gormrepo.BatchCreate` wraps an explicit transaction —
+> > no more partial commits even with `SkipDefaultTransaction` enabled.
+> > `IntSoftDelete` (int soft-delete column) coexisting with unique indexes has a "dead rows hold the unique
+> > key" trap; v0.17.0 documents the warning and ships the `UniqueAliveIndexSQL` DDL helper (unique index
+> > over alive rows only).
 > > To layer cache read/write orchestration onto CRUD (invalidate-after-write / invalidate-after-commit),
 > > wrap the repo with `data/cached` — see the [Caching Guide](/en/guide/caching.html).
 
@@ -116,11 +124,22 @@ h.Use(mw.BearerTokenAuth(mw.WithBearerToken(token), mw.WithAuthSkipPaths("/healt
 // contrib bridges: JWT/Sessions/Swagger/CSRF/pprof/Debug/Gzip/ETag/Lark… see the repo's contrib/ directory
 ```
 
+> Three hard contracts of the rate-limit middleware since middleware v0.30.0: ① `RateFunc` must resolve a
+> **stable quota for the same rate-limit key** (quota changes take effect via bucket-swap hot reload — do not
+> flip it per request, otherwise the swap jitter shows up as anomalies in the metrics); ② `WithRateLimitMaxEntries(n)`
+> capacity guard — a custom KeyFunc (e.g. bucketing by header API key) under flood grows the limiter table
+> without bound; once the table is full, **unregistered keys** get 429 across the board; ③ an invalid quota
+> from `RateFunc` panics by default (fail-fast); opt in to `RateLimitInvalidRateReject` when the config source
+> may occasionally emit bad values and you prefer rejecting that request instead.
+
 > **Cross-protocol reuse**: the same Recovery/AccessLog/metadata-propagation logic has a
 > transport-agnostic version `mw/chainmw` (built on `core/chain` + `core/transport`) — Hertz
 > services can use the root package stack directly, Kitex services reuse the same implementation
 > via `kitex/chainmw.ToKitex` (the panic reporting hook is isolated, a monitoring SDK panic does
-> not affect business logic). Credential path redaction: `mw.WithAccessLogRedactPathPrefixes`.
+> not affect business logic; since middleware v0.30.0 the reporting hook also runs under a
+> **time budget** — default 1s, adjustable via `WithRecoveryReporterBudget`; a slow reporter that
+> exceeds it is abandoned with a log line instead of stalling the request path).
+> Credential path redaction: `mw.WithAccessLogRedactPathPrefixes`.
 
 ### Scope boundary: services that own their response bodies (middleware v0.11.0+)
 

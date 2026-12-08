@@ -79,6 +79,12 @@ svc := crud.NewBaseService[Project, int64, CreateProjectReq, UpdateProjectReq](r
 
 > [!TIP] 提示
 > > **并发语义**：repo 实现 `TxRepository` 时（GormRepository 已实现），Update 自动走「事务 + FOR UPDATE 行锁读」消除丢更新；afterUpdate 钩子失败整体回滚。
+> > gormx v0.17.0 起 `Delete` 也接入同一事务对称（删除失败/钩子失败整体回滚），并新增
+> > `SetBeforeUpdateTx`/`SetAfterUpdateTx`/`SetBeforeDeleteTx`/`SetAfterDeleteTx` 事务感知钩子
+> > （钩子在事务内执行，失败即回滚）；`gormrepo.BatchCreate` 显式包裹事务——
+> > `SkipDefaultTransaction` 开启时也不再部分提交。
+> > `IntSoftDelete`（int 软删除列）与唯一索引共存有「死行占用唯一键」陷阱，v0.17.0 起
+> > godoc 明示警示并给出 `UniqueAliveIndexSQL` DDL 辅助（活行唯一索引）。
 > > 想给 CRUD 叠加缓存读写编排（写后失效/事务提交后失效），在 repo 外包一层 `data/cached`——见《[缓存指南](/guide/caching.html)》。
 
 ## 3. HTTP 层：crudh + middleware 栈
@@ -110,10 +116,19 @@ h.Use(mw.BearerTokenAuth(mw.WithBearerToken(token), mw.WithAuthSkipPaths("/healt
 // contrib 桥接：JWT/Sessions/Swagger/CSRF/pprof/Debug/Gzip/ETag/Lark… 见仓库 contrib/ 目录
 ```
 
+> middleware v0.30.0 起限流中间件的三个硬契约：① `RateFunc` 对**同一个限流 key**
+> 必须解析出**稳定配额**（配额变更经换桶热更生效，勿逐请求翻转——否则换桶抖动可在
+> 指标里观测到异常）；② `WithRateLimitMaxEntries(n)` 容量护栏——自定义 KeyFunc
+> （如按 header API key 分桶）被刷时限流表无上限增长，表满后**未登记 key** 一律 429；
+> ③ `RateFunc` 返回非法配额默认 panic（fail-fast），配置源可能偶发坏值时 opt-in
+> `RateLimitInvalidRateReject` 改为拒绝该请求。
+
 > **跨协议复用**：同一套 Recovery/AccessLog/元数据透传逻辑有 transport 无关版本
 > `mw/chainmw`（基于 `core/chain` + `core/transport`）——Hertz 服务可直接用根包栈，
 > Kitex 服务经 `kitex/chainmw.ToKitex` 复用同一实现（panic 上报钩子已做隔离，
-> 监控 SDK panic 不影响业务）。凭证路径脱敏：`mw.WithAccessLogRedactPathPrefixes`。
+> 监控 SDK panic 不影响业务；middleware v0.30.0 起上报钩子还有**时间预算**——
+> 缺省 1s，`WithRecoveryReporterBudget` 调整，慢 reporter 超时即放弃并记日志，
+> 不拖住请求路径）。凭证路径脱敏：`mw.WithAccessLogRedactPathPrefixes`。
 
 ### 适用边界：响应体自管的服务（middleware v0.11.0+）
 

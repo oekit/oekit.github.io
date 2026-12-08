@@ -33,7 +33,7 @@ err := errors.NewBizErrorWithStatus(40010, 409, "库存不足")
 err := errors.NewNotFoundError("order not found")
 ```
 
-- `ValidationError` (from kitx/validator validation failure) automatically Unwraps to BizError mapped to 400
+- `ValidationError` (from authx/validator validation failure) automatically Unwraps to BizError mapped to 400
 - Panics in concurrent tasks are collected by `concurrency/async` into typed `*PanicError{Value, Stack, Task}`
   (from v0.8.0; distinguishable via `errors.As`, carries the stack) — panics go through the same Is/As chain
 - Business exceptions from the peer side of a Kitex RPC are converted to a local BizError via [oekit/kitex](https://github.com/oekit/kitex)'s `WithBizErrorBridge()` (timeout→50400/504, no-instance→50300/503, ACL→40301/403)

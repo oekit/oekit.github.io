@@ -17,7 +17,7 @@ Three ways to get started: a single micro library, an observability facade combo
 
 ### Option 1: just one micro library
 
-oekit's 38 basic utility packages live in the single module [oekit/pkg](https://github.com/oekit/pkg) (zero third-party dependencies, stdlib only). Go compiles per package — import what you use:
+oekit's 39 basic utility packages live in the single module [oekit/pkg](https://github.com/oekit/pkg) (zero third-party dependencies, stdlib only). Go compiles per package — import what you use:
 
 ```bash
 go get github.com/oekit/pkg@latest
@@ -96,39 +96,50 @@ refreshed with the weekly matrix audit.
 | Module | Pulls in | Of which third-party | Weight |
 |---|---|---|---|
 | [`logx`](https://github.com/oekit/logx) | 1 | 0 | zero third-party |
-| [`oekit`](https://github.com/oekit/oekit) | 36 | 0 | zero third-party |
+| [`oekit`](https://github.com/oekit/oekit) | 47 | 0 | zero third-party |
 | [`pkg`](https://github.com/oekit/pkg) | 1 | 0 | zero third-party |
 | [`timertask`](https://github.com/oekit/timertask) | 2 | 0 | zero third-party |
 | [`concurrency`](https://github.com/oekit/concurrency) | 3 | 1 | light |
+| [`core`](https://github.com/oekit/core) | 4 | 1 | light |
 | [`logx/sink`](https://github.com/oekit/logx/sink) | 2 | 1 | light |
+| [`registry`](https://github.com/oekit/registry) | 6 | 1 | light |
 | [`workflow`](https://github.com/oekit/workflow) | 5 | 1 | light |
+| [`bootstrap`](https://github.com/oekit/bootstrap) | 7 | 2 | light |
+| [`nns`](https://github.com/oekit/nns) | 8 | 2 | light |
 | [`authx`](https://github.com/oekit/authx) | 12 | 9 | medium |
-| [`kitex/cmd/thrift2openapi`](https://github.com/oekit/kitex/cmd/thrift2openapi) | 10 | 9 | medium |
+| [`kitex/cmd/thrift2openapi`](https://github.com/oekit/kitex/cmd/thrift2openapi) | 11 | 9 | medium |
 | [`redisx`](https://github.com/oekit/redisx) | 17 | 13 | medium |
 | [`timertask/redis`](https://github.com/oekit/timertask/redis) | 18 | 13 | medium |
-| [`core`](https://github.com/oekit/core) | 17 | 15 | medium |
 | [`network`](https://github.com/oekit/network) | 20 | 15 | medium |
-| [`registry`](https://github.com/oekit/registry) | 20 | 15 | medium |
-| [`bootstrap`](https://github.com/oekit/bootstrap) | 21 | 16 | medium |
-| [`logx/hlog`](https://github.com/oekit/logx/hlog) | 25 | 22 | heavy |
+| [`logx/hlog`](https://github.com/oekit/logx/hlog) | 24 | 22 | heavy |
 | [`data`](https://github.com/oekit/data) | 31 | 25 | heavy |
-| [`gormx`](https://github.com/oekit/gormx) | 33 | 30 | heavy |
-| [`logx/kitexlog`](https://github.com/oekit/logx/kitexlog) | 45 | 42 | heavy |
+| [`core/transport/hertzbridge`](https://github.com/oekit/core/transport/hertzbridge) | 30 | 27 | heavy |
+| [`hertz/render`](https://github.com/oekit/hertz/render) | 31 | 29 | heavy |
+| [`tracing/redisotel`](https://github.com/oekit/tracing/redisotel) | 30 | 29 | heavy |
+| [`gormx`](https://github.com/oekit/gormx) | 34 | 31 | heavy |
+| [`hertz/hertztracer`](https://github.com/oekit/hertz/hertztracer) | 37 | 35 | heavy |
+| [`tracing/gormotel`](https://github.com/oekit/tracing/gormotel) | 40 | 38 | heavy |
+| [`hertz/validatorh`](https://github.com/oekit/hertz/validatorh) | 44 | 40 | heavy |
+| [`logx/kitexlog`](https://github.com/oekit/logx/kitexlog) | 44 | 42 | heavy |
 | [`logx/hertzlog`](https://github.com/oekit/logx/hertzlog) | 45 | 44 | heavy |
 | [`metrics`](https://github.com/oekit/metrics) | 53 | 50 | heavy |
-| [`httpx`](https://github.com/oekit/httpx) | 73 | 65 | heavy |
+| [`hertz/hertzotel`](https://github.com/oekit/hertz/hertzotel) | 56 | 54 | heavy |
+| [`hertz`](https://github.com/oekit/hertz) | 78 | 64 | heavy |
+| [`httpx`](https://github.com/oekit/httpx) | 72 | 64 | heavy |
 | [`k8s`](https://github.com/oekit/k8s) | 80 | 77 | heavy |
 | [`etcdx`](https://github.com/oekit/etcdx) | 97 | 91 | heavy |
-| [`tracing`](https://github.com/oekit/tracing) | 117 | 114 | heavy |
-| [`nns-endpoint`](https://github.com/oekit/nns-endpoint) | 133 | 121 | heavy |
-| [`hertz`](https://github.com/oekit/hertz) | 140 | 124 | heavy |
-| [`bootstrap/obs`](https://github.com/oekit/bootstrap/obs) | 144 | 136 | heavy |
-| [`bootstrap/nacos`](https://github.com/oekit/bootstrap/nacos) | 149 | 139 | heavy |
-| [`nns`](https://github.com/oekit/nns) | 147 | 139 | heavy |
-| [`middleware`](https://github.com/oekit/middleware) | 165 | 157 | heavy |
-| [`registry/nacos`](https://github.com/oekit/registry/nacos) | 172 | 166 | heavy |
-| [`registry/nacosimpl`](https://github.com/oekit/registry/nacosimpl) | 171 | 166 | heavy |
+| [`tracing`](https://github.com/oekit/tracing) | 100 | 97 | heavy |
+| [`bootstrap/obs`](https://github.com/oekit/bootstrap/obs) | 126 | 118 | heavy |
+| [`nns-endpoint`](https://github.com/oekit/nns-endpoint) | 133 | 120 | heavy |
+| [`bootstrap/nacos`](https://github.com/oekit/bootstrap/nacos) | 138 | 127 | heavy |
+| [`nns/nacos`](https://github.com/oekit/nns/nacos) | 136 | 127 | heavy |
+| [`middleware`](https://github.com/oekit/middleware) | 155 | 145 | heavy |
+| [`registry/nacos`](https://github.com/oekit/registry/nacos) | 160 | 154 | heavy |
+| [`registry/nacosimpl`](https://github.com/oekit/registry/nacosimpl) | 161 | 154 | heavy |
+| [`kitex/nacosgov`](https://github.com/oekit/kitex/nacosgov) | 165 | 157 | heavy |
+| [`hertz/crudh`](https://github.com/oekit/hertz/crudh) | 183 | 170 | heavy |
+| [`hertz/health/redischeck`](https://github.com/oekit/hertz/health/redischeck) | 206 | 189 | heavy |
 | [`kitex/istio`](https://github.com/oekit/kitex/istio) | 212 | 211 | heavy |
+| [`kitex`](https://github.com/oekit/kitex) | 225 | 215 | heavy |
 | [`kitex/observability/tracing/instrumentation/kitexotel`](https://github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel) | 227 | 223 | heavy |
-| [`kitex`](https://github.com/oekit/kitex) | 304 | 292 | heavy |
 <!-- deps-table:end -->
