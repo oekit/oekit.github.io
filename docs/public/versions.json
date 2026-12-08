@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-08T09:42:16Z",
+  "generatedAt": "2026-12-08T11:27:14Z",
   "org": "oekit",
   "modules": [
     {
       "module": "pkg",
-      "latest": "v0.74.0",
+      "latest": "v0.74.1",
       "nested": [],
       "matrixDeps": [],
       "breakingIndex": [
@@ -144,7 +144,7 @@
     },
     {
       "module": "concurrency",
-      "latest": "v0.44.0",
+      "latest": "v0.44.1",
       "nested": [],
       "matrixDeps": [
         "pkg"
@@ -419,11 +419,11 @@
     },
     {
       "module": "registry",
-      "latest": "v0.11.3",
+      "latest": "v0.11.4",
       "nested": [
         {
           "path": "nacos",
-          "latest": "v0.4.0",
+          "latest": "v0.4.1",
           "breakingIndex": [
             {
               "version": "nacos/v0.4.0",
@@ -434,18 +434,18 @@
               "line": "fix(nacos): Group 空值统一回填 `DEFAULT_GROUP` + Listen/Watch 失败可感知（[#51](https://github.com/oekit/registry/issues/51)、[#53](https://github.com/oekit/registry/issues/53)）——文档与 yaml 注释宣称的 Group 默认值此前从未被应用：G…"
             }
           ],
-          "hostVersion": "v0.11.1"
+          "hostVersion": "v0.11.4"
         },
         {
           "path": "nacosimpl",
-          "latest": "v0.3.2",
+          "latest": "v0.3.3",
           "breakingIndex": [
             {
               "version": "nacosimpl/v0.2.0",
               "line": "**BREAKING**（nacosimpl v0.2.0，0.x minor）删 nacosimpl.GetPodIP 纯转发零调用导出（registry#139）——全仓零引用，注册地址改走 registry.ParseAddr / registry.InfoFrom（回环/非法地址 fail-closed），nacos/doc.go 注册示例同步改写"
             }
           ],
-          "hostVersion": "v0.11.1"
+          "hostVersion": "v0.11.4"
         }
       ],
       "matrixDeps": [
@@ -651,7 +651,7 @@
     },
     {
       "module": "data",
-      "latest": "v0.27.0",
+      "latest": "v0.28.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -749,7 +749,7 @@
     },
     {
       "module": "httpx",
-      "latest": "v0.16.1",
+      "latest": "v0.16.2",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -812,7 +812,7 @@
     },
     {
       "module": "network",
-      "latest": "v0.14.2",
+      "latest": "v0.15.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -890,7 +890,7 @@
     },
     {
       "module": "middleware",
-      "latest": "v0.29.0",
+      "latest": "v0.30.0",
       "nested": [],
       "matrixDeps": [
         "authx",
@@ -1023,7 +1023,7 @@
     },
     {
       "module": "nns-endpoint",
-      "latest": "v0.5.6",
+      "latest": "v0.5.7",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1290,7 +1290,7 @@
     },
     {
       "module": "kitex",
-      "latest": "v0.11.1",
+      "latest": "v0.11.2",
       "nested": [
         {
           "path": "cmd/thrift2openapi",
@@ -1317,9 +1317,9 @@
         },
         {
           "path": "observability/tracing/instrumentation/kitexotel",
-          "latest": "v0.7.17",
+          "latest": "v0.7.18",
           "breakingIndex": [],
-          "hostVersion": "v0.8.7"
+          "hostVersion": "v0.11.2"
         }
       ],
       "matrixDeps": [
@@ -1387,18 +1387,18 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.12.16",
+      "tag": "v0.12.17",
       "modules": {
         "github.com/oekit/authx": "v0.17.1",
         "github.com/oekit/bootstrap": "v0.9.1",
         "github.com/oekit/bootstrap/nacos": "v0.3.28",
         "github.com/oekit/bootstrap/obs": "v0.2.28",
         "github.com/oekit/concurrency": "v0.44.0",
-        "github.com/oekit/core": "v0.22.0",
-        "github.com/oekit/core/transport/hertzbridge": "v0.1.1",
+        "github.com/oekit/core": "v0.23.0",
+        "github.com/oekit/core/transport/hertzbridge": "v0.1.2",
         "github.com/oekit/data": "v0.27.0",
         "github.com/oekit/etcdx": "v0.4.3",
-        "github.com/oekit/gormx": "v0.16.2",
+        "github.com/oekit/gormx": "v0.17.0",
         "github.com/oekit/hertz": "v0.19.2",
         "github.com/oekit/hertz/crudh": "v0.1.2",
         "github.com/oekit/hertz/health/redischeck": "v0.1.1",
@@ -1424,8 +1424,8 @@
         "github.com/oekit/nns": "v0.14.1",
         "github.com/oekit/nns-endpoint": "v0.5.6",
         "github.com/oekit/nns/nacos": "v0.2.0",
-        "github.com/oekit/pkg": "v0.73.0",
-        "github.com/oekit/redisx": "v0.19.0",
+        "github.com/oekit/pkg": "v0.74.0",
+        "github.com/oekit/redisx": "v0.20.0",
         "github.com/oekit/registry": "v0.11.3",
         "github.com/oekit/registry/nacos": "v0.4.0",
         "github.com/oekit/registry/nacosimpl": "v0.3.2",
