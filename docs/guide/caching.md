@@ -34,6 +34,14 @@ cfg, err := local.GetOrLoad(ctx, "tenant:acme")
 
 - `GetOrLoad` 未命中回源并回填；Source 返回 `(nil, nil)` 会缓存 null marker（防穿透）
 - 外面包一层 `cache.NewSingleFlightCache(backend)` 可防击穿（同 key 并发只回源一次）
+- 多 key 共享同一回源时用 keyed 变体（`GetOrLoadWithSourceTTLKeyedEntry` + `cache.KeyedEntry`，
+  pkg v0.72.0 起完善）——回源合并不再跨 key 串味，null marker 与 TTL 按 `(cacheKey, mergeKey)` 隔离
+- `RedisCache.MGet`（redisx v0.20.0 起）按 **500 键/批**分批往返；
+  分片客户端（Cluster/**Ring**）自动降级**逐键 GET**（Ring 下裸 MGET 按首键路由会静默缺键），
+  每实例只 Warn 一次
+- `Pipeline.Del/Exists` 多键在分片客户端**排队期即校验**——跨 slot/分片直接报
+  `ErrCrossSlotKeys`（errors.Is 可判定），不再等到 Exec 才报 CROSSSLOT；
+  单机/哨兵/主从不受影响
 
 ## 三行接入缓存 CRUD：cached
 
@@ -97,6 +105,8 @@ cached.WithBloomFilter[User](bf) // 回源前先问布隆，"绝对不存在"零
 
 启用前提：**所有写入走本装饰器**（Create 自动 Add，事务提交后同样生效）+ 存量 ID 预热 +
 ID 单调递增。违反会造成"数据消失"窗口（受 null marker TTL 约束）。读失败 fail-open。
+批量点读（`GetByIDs`）的 bloom 判定支持 `BloomMExister` 可选接口（data v0.28.0 起）——
+`redisx.BloomFilter` 实现它后整批键**单次往返**判定，不再逐键探测。
 
 ## 多实例两级缓存：twolevel
 
@@ -121,6 +131,9 @@ defer tlc.Close(ctx)
 - Del **先远端后本地**（反序会让本地旧值活过整个 L1 TTL）；SetWithTTL 显式 TTL
   同时作用于两层；null 防穿透完全委托 L2 marker
 - 只广播失效、不广播回填；发布 best-effort（远端实例 TTL 兜底）
+- **关闭顺序硬契约**（data v0.28.0 起）：先 `TwoLevelCache.Close(ctx)` 再关底层
+  redis client——顺序倒置会留下「父 client 已关、订阅循环还在后台重连」的僵尸订阅
+  （PubSub 重连必然被拒）；配套的订阅健康探测（定期 PING 底层 client）能提前暴露该形态
 
 ## 务必知道的语义边界
 
@@ -139,13 +152,15 @@ defer tlc.Close(ctx)
 
 ## 依赖版本
 
-- `github.com/oekit/data` ≥ **v0.15.0**（本指南语义面；当前 latest v0.15.0——v0.9.0 起
-  `cache`/`cachetest` 回归纯 re-export 门面，原生实现只剩 cached/twolevel 两个子包）
-- 配套：pkg ≥ v0.16.0（BatchGetter + cachetest 契约时钟注入 `RunWithClock`；
-  v0.16.0 起 LocalCache 可选形状——`NoBackgroundSweep` 无后台清扫 goroutine +
-  `CloneOnRead` 读命中返回副本 + `EvictPolicy` 可选 LRU + `GetEx` 命中标志，
-  新能力以可选接口 `Sweeper`/`HitGetter` 外置，未加入 `Cache[T]`）、
-  redisx ≥ v0.8.0（RedisCache.MGet 管道化 + distlock Semaphore 信号量）
+- `github.com/oekit/data` ≥ **v0.15.0**（本指南语义面；当前 latest v0.28.0——v0.9.0 起
+  `cache`/`cachetest` 回归纯 re-export 门面，原生实现只剩 cached/twolevel 两个子包；
+  上文 v0.28.0 标注的新特性需 ≥ v0.28.0）
+- 配套：pkg ≥ v0.74.1（BatchGetter + cachetest 契约时钟注入 `RunWithClock`；
+  LocalCache 可选形状——`NoBackgroundSweep`/`CloneOnRead`/`EvictPolicy` LRU/`GetEx` 命中标志；
+  v0.72.0 起 keyed 共享回源 `GetOrLoadWithSourceTTLKeyedEntry` + `cache.KeyedEntry`
+  按 `(cacheKey, mergeKey)` 隔离）、
+  redisx ≥ v0.20.0（RedisCache.MGet 500 键分批 + Ring 降级逐键 GET、
+  `Pipeline.Del/Exists` 分片排队期校验 `ErrCrossSlotKeys`、distlock Semaphore 信号量）
 
 安装一律 `go get github.com/oekit/data@latest`；版本矩阵见站点
 [versions.json](/versions.json)。

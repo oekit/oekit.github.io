@@ -95,9 +95,16 @@ title: AI Agent 使用指南
   - **升级 lint 版本 / 加门禁步骤：只改 `oekit/.github`，merge 即全 org 生效**——
     不要在各模块仓的 ci.yml 里复制规则（那是迁移前的旧模式）。
   - 各仓 ci.yml 只携带按仓参数：`go-version`（跟仓库 go.mod 主次版本）、
-    `coverage-threshold`（默认 30，0 关闭）、`test-script`、`additional-script`。
-  - 已知特例：`bootstrap`、`logx` 用 `additional-script` 补测嵌套子模块；`kitex-examples`
-    只 build 不测试（`test-script: go build ./...` + 关闭覆盖率门禁）。
+    `coverage-threshold`（默认 30，0 关闭）、`test-script`、`additional-script`、
+    `test-nested`（默认 true——共享 workflow 自动发现嵌套 go.mod 子模块并
+    build + test -race，嵌套模块测试由它接管，不需要各仓另配脚本补测）。
+  - 已知特例：`bootstrap`、`logx` 的嵌套子模块（nacos/obs、hlog/hertzlog/kitexlog/sink）
+    由 `test-nested` 自动接管；`kitex-examples` 只 build 不测试
+    （`test-script: go build ./...` + 关闭覆盖率门禁）。
+  - **安全扫描（Go CodeQL）**：共享 reusable workflow `codeql-go.yml@main`
+    （默认 `security-extended` 查询套件，manual 模式构建根模块 + 全部嵌套子模块）——
+    仅 schedule（每周一）+ 手动触发，**绝不挂 PR/push 门禁**，静态安全发现不阻塞合并；
+    首批接入 4 个安全敏感仓：`pkg`、`authx`、`logx`、`httpx`。
   - 新仓接入：拷 `.github` README 里的接入模板，或跑其 `scripts/sync-callers.sh`
     从旧版完整 ci.yml 自动生成。
   - caller 引用 `@main` 即时生效；要锁定稳定性可改为 tag 引用（如 `@v1`）。

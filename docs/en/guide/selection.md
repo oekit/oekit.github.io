@@ -9,7 +9,7 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 
 ## Workflow
 
-1. Locate the module/subpackage in the scenario table below; for basic utilities see the [pkg subpackage quick reference](#pkg-subpackage-quick-reference-38-in-1-zero-third-party-deps)
+1. Locate the module/subpackage in the scenario table below; for basic utilities see the [pkg subpackage quick reference](#pkg-subpackage-quick-reference-39-in-1-zero-third-party-deps)
 2. `go doc github.com/oekit/<pkg>` or read the package `doc.go` for exact signatures
 3. Check against the [hard rules](#hard-rules-at-a-glance-applies-to-the-whole-matrix)
 4. Go deeper: that repo's AGENTS.md / the relevant guide ([Logging](/en/guide/logging.html) · [Errors](/en/guide/errors.html) ·
@@ -121,7 +121,7 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 - Log backend bridging / file rotation: `go get github.com/oekit/logx`
 - Service registry & discovery / Nacos config: `go get github.com/oekit/registry github.com/oekit/nns`
 
-## pkg subpackage quick reference (38-in-1, zero third-party deps)
+## pkg subpackage quick reference (39-in-1, zero third-party deps)
 
 | What you want to do | Subpackage | Notes |
 |---|---|---|
@@ -158,7 +158,7 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 ### Layering & dependencies
 - Dependencies strictly bottom-up; reverse dependencies are forbidden; this repo's intra-matrix dependencies are in the README "Matrix Overview" table
 - Micro utilities live uniformly in `github.com/oekit/pkg`; before adding a basic utility to this repo, confirm pkg doesn't already have it
-- `pkg` is a **zero-third-party-dependency repo** (zero requires in go.mod, stdlib only, enforced by CI) — basic utilities needing third-party capabilities go into a separate repo (precedent: kitx)
+- `pkg` is a **zero-third-party-dependency repo** (zero requires in go.mod, stdlib only, enforced by CI) — basic utilities needing third-party capabilities go into a separate repo (precedent: authx, formerly kitx)
 
 ### Error handling
 - Business errors (needing the BizCode/HTTPCode dual track, judgeable via As/Is) uniformly use
@@ -260,7 +260,7 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 
 | Module | One-liner | Details |
 |---|---|---|
-| [pkg](https://github.com/oekit/pkg) | Micro utility set, 38-in-1 (errors/bloomx/contextx/ctxscope/container/distlock/stringx/slicex/enumx… | `pkg/AGENTS.md` |
+| [pkg](https://github.com/oekit/pkg) | Micro utility set, 39-in-1 (errors/bloomx/contextx/ctxscope/container/distlock/stringx/slicex/enumx… | `pkg/AGENTS.md` |
 | [concurrency](https://github.com/oekit/concurrency) | Concurrency & flow-control primitives (async/gopool/group/singleflight/progress/syncx/ratelimit/retry) + window sliding window… | `concurrency/AGENTS.md` |
 | [logx](https://github.com/oekit/logx) | Unified logging facade (swappable multi-backend + caller attribution; Sink moved to the nested module logx/sink, root package is pure stdlib) | `logx/AGENTS.md` |
 | [core](https://github.com/oekit/core) | Application infrastructure — governance schema, config loading (LoadBootstrap/LoadDotEnv/Get* family, default/env… | `core/AGENTS.md` |

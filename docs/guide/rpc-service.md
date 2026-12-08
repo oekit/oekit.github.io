@@ -75,12 +75,18 @@ cli, _ := echo.NewClient("server-svc",
     client.WithSuite(suite))
 ```
 
+> kitex v0.11.2 起自定义 extractor 的两条契约：**键全链路大小写敏感**（metainfo
+> 持久桶逐字节区分大小写，读端键名必须与写端逐字一致）；extractor 返回**空键或空值**
+> （如用户未登录）时注入是 no-op，每个 extractor 只记**一次** Warn（不逐请求刷屏）。
+
 ## 6. 跨协议中间件：chainmw.ToKitex
 
 middleware 的 `chainmw`（Recovery/AccessLog/MetadataPropagate，transport 无关内核）
 一份逻辑两端跑：kitex 侧经 `kitex/chainmw.ToKitex(mw chain.Middleware)` 桥接，
 与 Hertz 服务共享同一实现（`chainmw.Recovery` 的监控上报钩子已做 panic 隔离，
-第三方 SDK panic 不影响业务 panic 语义）：
+第三方 SDK panic 不影响业务 panic 语义；middleware v0.30.0 起上报钩子带**时间预算**
+——缺省 1s，`WithRecoveryReporterBudget` 调整，慢 reporter 超预算即放弃并记日志，
+不拖住请求路径）：
 
 ```go
 import (
@@ -105,6 +111,12 @@ factory := endpoint.NewHTTPEndpointFactory(nnsc.ServiceClient())
 ep, err := factory.MakeEndpoint("payment-svc")
 // ep 背后：服务发现 + per-service 熔断 + 5xx/网络错误换实例重试 + 弹性指标
 ```
+
+> nns-endpoint v0.5.7 起两条上界：HTTP 换实例重试次数钳制在 **10 次**以内（对齐
+> `WithRetryConfig` 的 maxRetryAttempts=10，超出记 Warn）；`Retry-After` 建议退避
+> 截断在 **30s** 以内（服务端返回小时级 Retry-After 时不再把单次等待拉长到小时级，
+> 截断记 Warn）。gRPC 池的 LRU 淘汰带 **1s 最小年龄保护窗**（v0.5.7）——刚经 `Get`
+> 借出、在途的连接不再被满池淘汰误杀。
 
 ## 8. 治理配置模板
 

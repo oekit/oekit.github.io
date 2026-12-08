@@ -34,6 +34,14 @@ cfg, err := local.GetOrLoad(ctx, "tenant:acme")
 
 - `GetOrLoad` falls back to source on miss and backfills; a `(nil, nil)` from Source caches a null marker (guards against penetration)
 - Wrapping the backend with `cache.NewSingleFlightCache(backend)` guards against breakdown (concurrent requests for the same key hit the source only once)
+- When multiple keys share one source loader, use the keyed variant (`GetOrLoadWithSourceTTLKeyedEntry` + `cache.KeyedEntry`,
+  since pkg v0.72.0) — source-loading merges no longer mix values across keys; the null marker and TTL are isolated per `(cacheKey, mergeKey)`
+- `RedisCache.MGet` (since redisx v0.20.0) batches round-trips at **500 keys per batch**;
+  sharded clients (Cluster/**Ring**) automatically degrade to **per-key GETs** (under Ring a raw MGET
+  routes by the first key only and silently misses other shards' keys), warning once per instance
+- `Pipeline.Del/Exists` validates multi-key batches **at enqueue time** on sharded clients —
+  cross-slot/shard keys fail fast with `ErrCrossSlotKeys` (detectable via `errors.Is`) instead of a
+  CROSSSLOT error at Exec; standalone/sentinel/master-replica setups are unaffected
 
 ## Cache CRUD in Three Lines: cached
 
@@ -97,6 +105,9 @@ cached.WithBloomFilter[User](bf) // ask the bloom filter before hitting the sour
 
 Prerequisites: **all writes go through this decorator** (Create Adds automatically, and it takes effect after transaction commit too) + preheating of existing IDs +
 monotonically increasing IDs. Violations open a "data disappears" window (bounded by the null marker TTL). Read failures are fail-open.
+Batch reads (`GetByIDs`) support the optional `BloomMExister` interface (since data v0.28.0) —
+once `redisx.BloomFilter` implements it, the whole key batch is checked in a **single round-trip**
+instead of key-by-key probing.
 
 ## Multi-instance Two-Level Cache: twolevel
 
@@ -121,6 +132,10 @@ defer tlc.Close(ctx)
 - Del goes **remote first, then local** (the reverse order lets a stale local value outlive the entire L1 TTL); SetWithTTL's explicit TTL
   applies to both layers at once; null-marker protection against penetration is delegated entirely to the L2 marker
 - Only invalidation is broadcast, never backfills; publishing is best-effort (remote instances fall back to TTL)
+- **Hard close-order contract** (since data v0.28.0): call `TwoLevelCache.Close(ctx)` before closing the
+  underlying redis client — the reverse order leaves a zombie subscription ("parent client closed, subscription
+  loop still reconnecting in the background"; PubSub reconnects are bound to fail); the accompanying subscription
+  health probe (periodic PING of the underlying client) surfaces that shape early
 
 ## Semantic Boundaries You Must Know
 
@@ -140,13 +155,15 @@ defer tlc.Close(ctx)
 
 ## Dependency Versions
 
-- `github.com/oekit/data` ≥ **v0.15.0** (the semantic surface of this guide; current latest v0.15.0 — since v0.9.0
-  `cache`/`cachetest` are back to pure re-export facades, and native implementations remain only in the cached/twolevel subpackages)
-- Companions: pkg ≥ v0.16.0 (BatchGetter + cachetest contract clock injection `RunWithClock`;
-  from v0.16.0 LocalCache optional shapes — `NoBackgroundSweep` no background sweep goroutine +
-  `CloneOnRead` returns a copy on hit + `EvictPolicy` optional LRU + `GetEx` hit flag;
-  new capabilities are exposed as optional interfaces `Sweeper`/`HitGetter` rather than added to `Cache[T]`),
-  redisx ≥ v0.8.0 (pipelined RedisCache.MGet + distlock Semaphore)
+- `github.com/oekit/data` ≥ **v0.15.0** (the semantic surface of this guide; current latest v0.28.0 — since v0.9.0
+  `cache`/`cachetest` are back to pure re-export facades, and native implementations remain only in the cached/twolevel subpackages;
+  the v0.28.0-tagged features above require ≥ v0.28.0)
+- Companions: pkg ≥ v0.74.1 (BatchGetter + cachetest contract clock injection `RunWithClock`;
+  LocalCache optional shapes — `NoBackgroundSweep`/`CloneOnRead`/`EvictPolicy` LRU/`GetEx` hit flag;
+  since v0.72.0 keyed shared source loading via `GetOrLoadWithSourceTTLKeyedEntry` + `cache.KeyedEntry`
+  isolated per `(cacheKey, mergeKey)`),
+  redisx ≥ v0.20.0 (RedisCache.MGet 500-key batching + Ring degradation to per-key GETs,
+  `Pipeline.Del/Exists` sharded enqueue-time validation `ErrCrossSlotKeys`, distlock Semaphore)
 
 Install with `go get github.com/oekit/data@latest` in all cases; see the site's
 [versions.json](/versions.json) for the version matrix.
