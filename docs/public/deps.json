@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T18:02:30Z",
+  "generatedAt": "2026-12-08T11:53:16Z",
   "org": "oekit",
   "units": [
     {
@@ -2939,7 +2939,7 @@
       "unit": "core/transport/hertzbridge",
       "module": "github.com/oekit/core/transport/hertzbridge",
       "ok": true,
-      "consumerModules": 30,
+      "consumerModules": 31,
       "thirdParty": 27,
       "thirdPartyList": [
         "github.com/bytedance/gopkg",
@@ -2973,6 +2973,7 @@
       "ownModules": [
         "github.com/oekit/core",
         "github.com/oekit/core/transport/hertzbridge",
+        "github.com/oekit/logx",
         "github.com/oekit/pkg"
       ]
     },
