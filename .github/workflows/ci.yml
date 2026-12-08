@@ -86,3 +86,8 @@ jobs:
 
       - name: 站点文案口径 + llms.txt 模块覆盖
         run: python3 "$RUNNER_TEMP/matrix-tools/scripts/verify_site_copy.py" --site .
+
+      - name: 发版单元三段式口径校验（根模块 + 嵌套模块 + BOM）
+        run: |
+          python3 scripts/verify_release_unit_copy.py --site .
+          python3 -m unittest discover -s scripts -p '*_test.py' -v

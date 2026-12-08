@@ -3,7 +3,7 @@ layout: home
 hero:
   name: "oekit"
   text: "Open Easy Kit"
-  tagline: "Open · Easy · Toolkit — 23 independently released Go modules (root modules) plus 15 nested modules, 39 release units in total: micro utilities, identity & validation, logging/tracing/metrics facades, service registry & discovery, HTTP/Kitex ecosystem, application bootstrap"
+  tagline: "Open · Easy · Toolkit — 23 independently released root modules + 23 nested modules + 1 BOM umbrella repo = 47 release units: micro utilities, identity & validation, logging/tracing/metrics facades, service registry & discovery, HTTP/Kitex ecosystem, application bootstrap"
   actions:
     - theme: brand
       text: Get Started
