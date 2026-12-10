@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T17:28:20Z",
+  "generatedAt": "2026-12-10T02:55:45Z",
   "org": "oekit",
   "modules": [
     {
@@ -190,7 +190,7 @@
     },
     {
       "module": "logx",
-      "latest": "v0.15.0",
+      "latest": "v0.15.1",
       "nested": [
         {
           "path": "hertzlog",
@@ -264,7 +264,7 @@
     },
     {
       "module": "core",
-      "latest": "v0.23.0",
+      "latest": "v0.23.1",
       "nested": [
         {
           "path": "transport/hertzbridge",
@@ -302,7 +302,7 @@
     },
     {
       "module": "authx",
-      "latest": "v0.17.1",
+      "latest": "v0.17.2",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -349,7 +349,7 @@
     },
     {
       "module": "metrics",
-      "latest": "v0.4.3",
+      "latest": "v0.4.4",
       "nested": [],
       "matrixDeps": [
         "core"
@@ -371,19 +371,19 @@
     },
     {
       "module": "tracing",
-      "latest": "v0.6.0",
+      "latest": "v0.6.1",
       "nested": [
         {
           "path": "gormotel",
-          "latest": "v0.1.0",
+          "latest": "v0.1.1",
           "breakingIndex": [],
-          "hostVersion": "v0.5.0"
+          "hostVersion": "v0.6.1"
         },
         {
           "path": "redisotel",
-          "latest": "v0.1.0",
+          "latest": "v0.1.1",
           "breakingIndex": [],
-          "hostVersion": "v0.5.0"
+          "hostVersion": "v0.6.1"
         }
       ],
       "matrixDeps": [
@@ -419,11 +419,11 @@
     },
     {
       "module": "registry",
-      "latest": "v0.11.4",
+      "latest": "v0.11.5",
       "nested": [
         {
           "path": "nacos",
-          "latest": "v0.4.1",
+          "latest": "v0.4.2",
           "breakingIndex": [
             {
               "version": "nacos/v0.4.0",
@@ -434,18 +434,18 @@
               "line": "fix(nacos): Group 空值统一回填 `DEFAULT_GROUP` + Listen/Watch 失败可感知（[#51](https://github.com/oekit/registry/issues/51)、[#53](https://github.com/oekit/registry/issues/53)）——文档与 yaml 注释宣称的 Group 默认值此前从未被应用：G…"
             }
           ],
-          "hostVersion": "v0.11.4"
+          "hostVersion": "v0.11.5"
         },
         {
           "path": "nacosimpl",
-          "latest": "v0.3.3",
+          "latest": "v0.3.4",
           "breakingIndex": [
             {
               "version": "nacosimpl/v0.2.0",
               "line": "**BREAKING**（nacosimpl v0.2.0，0.x minor）删 nacosimpl.GetPodIP 纯转发零调用导出（registry#139）——全仓零引用，注册地址改走 registry.ParseAddr / registry.InfoFrom（回环/非法地址 fail-closed），nacos/doc.go 注册示例同步改写"
             }
           ],
-          "hostVersion": "v0.11.4"
+          "hostVersion": "v0.11.5"
         }
       ],
       "matrixDeps": [
@@ -499,7 +499,7 @@
     },
     {
       "module": "gormx",
-      "latest": "v0.17.0",
+      "latest": "v0.17.1",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -562,7 +562,7 @@
     },
     {
       "module": "redisx",
-      "latest": "v0.20.0",
+      "latest": "v0.20.2",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -630,7 +630,7 @@
     },
     {
       "module": "etcdx",
-      "latest": "v0.4.3",
+      "latest": "v0.4.4",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -651,7 +651,7 @@
     },
     {
       "module": "data",
-      "latest": "v0.28.0",
+      "latest": "v0.28.1",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -749,7 +749,7 @@
     },
     {
       "module": "httpx",
-      "latest": "v0.16.2",
+      "latest": "v0.16.3",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -812,7 +812,7 @@
     },
     {
       "module": "network",
-      "latest": "v0.15.0",
+      "latest": "v0.16.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -821,6 +821,10 @@
         "tracing"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.16.0",
+          "line": "**BREAKING**: streamx Source/Sink 接口 Close 迁移 Close(ctx) error（滚动升级需同步调用方）; feat(api-lifecycle): 接入 API 生命周期清单与门禁（--check-compat-doc）（#333）; fix(wsutil): 广播写 panic 就地转错误走失败出口——计数+Warn+注销（审计 P3-2 收口，#…"
+        },
         {
           "version": "v0.14.0",
           "line": "**BREAKING**（refactor）：wsutil 两处 Close 对齐「Close(ctx) error + sync.Once」仓规（matrix-tools code_pattern_gate B1，2026-11-28 治理波存量燃尽，oekit#262 台账项）——`Broadcaster.Close` / `Outbox.Close` 从 `Close()` 改为 `Clo…"
@@ -853,13 +857,13 @@
     },
     {
       "module": "timertask",
-      "latest": "v0.6.3",
+      "latest": "v0.6.4",
       "nested": [
         {
           "path": "redis",
-          "latest": "v0.5.0",
+          "latest": "v0.5.1",
           "breakingIndex": [],
-          "hostVersion": "v0.6.3"
+          "hostVersion": "v0.6.4"
         }
       ],
       "matrixDeps": [
@@ -890,7 +894,7 @@
     },
     {
       "module": "middleware",
-      "latest": "v0.30.0",
+      "latest": "v0.30.1",
       "nested": [],
       "matrixDeps": [
         "authx",
@@ -935,7 +939,7 @@
     },
     {
       "module": "k8s",
-      "latest": "v0.3.5",
+      "latest": "v0.3.6",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -954,13 +958,13 @@
     },
     {
       "module": "nns",
-      "latest": "v0.14.1",
+      "latest": "v0.14.2",
       "nested": [
         {
           "path": "nacos",
-          "latest": "v0.2.0",
+          "latest": "v0.2.1",
           "breakingIndex": [],
-          "hostVersion": "v0.14.0"
+          "hostVersion": "v0.14.2"
         }
       ],
       "matrixDeps": [
@@ -1023,7 +1027,7 @@
     },
     {
       "module": "nns-endpoint",
-      "latest": "v0.5.7",
+      "latest": "v0.5.8",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1079,7 +1083,7 @@
     },
     {
       "module": "bootstrap",
-      "latest": "v0.9.1",
+      "latest": "v0.9.2",
       "nested": [
         {
           "path": "nacos",
@@ -1106,9 +1110,9 @@
         },
         {
           "path": "obs",
-          "latest": "v0.2.28",
+          "latest": "v0.2.29",
           "breakingIndex": [],
-          "hostVersion": "v0.8.0"
+          "hostVersion": "v0.9.2"
         }
       ],
       "matrixDeps": [
@@ -1154,43 +1158,43 @@
     },
     {
       "module": "hertz",
-      "latest": "v0.19.2",
+      "latest": "v0.19.3",
       "nested": [
         {
           "path": "crudh",
-          "latest": "v0.1.2",
+          "latest": "v0.1.3",
           "breakingIndex": [],
-          "hostVersion": "v0.19.1"
+          "hostVersion": "v0.19.3"
         },
         {
           "path": "health/redischeck",
-          "latest": "v0.1.1",
+          "latest": "v0.1.2",
           "breakingIndex": [],
-          "hostVersion": "v0.16.0"
+          "hostVersion": "v0.19.3"
         },
         {
           "path": "hertzotel",
-          "latest": "v0.1.2",
+          "latest": "v0.1.3",
           "breakingIndex": [],
-          "hostVersion": "v0.19.0"
+          "hostVersion": "v0.19.3"
         },
         {
           "path": "hertztracer",
-          "latest": "v0.1.2",
+          "latest": "v0.1.3",
           "breakingIndex": [],
-          "hostVersion": "v0.19.0"
+          "hostVersion": "v0.19.3"
         },
         {
           "path": "render",
-          "latest": "v0.1.2",
+          "latest": "v0.1.3",
           "breakingIndex": [],
-          "hostVersion": "v0.19.0"
+          "hostVersion": "v0.19.3"
         },
         {
           "path": "validatorh",
-          "latest": "v0.1.1",
+          "latest": "v0.1.2",
           "breakingIndex": [],
-          "hostVersion": "v0.16.0"
+          "hostVersion": "v0.19.3"
         }
       ],
       "matrixDeps": [
@@ -1290,7 +1294,7 @@
     },
     {
       "module": "kitex",
-      "latest": "v0.11.2",
+      "latest": "v0.11.3",
       "nested": [
         {
           "path": "cmd/thrift2openapi",
@@ -1300,26 +1304,26 @@
         },
         {
           "path": "istio",
-          "latest": "v0.7.0",
+          "latest": "v0.7.1",
           "breakingIndex": [],
-          "hostVersion": "v0.7.0"
+          "hostVersion": "v0.11.3"
         },
         {
           "path": "nacosgov",
-          "latest": "v0.2.1",
+          "latest": "v0.2.2",
           "breakingIndex": [
             {
               "version": "nacosgov/v0.2.0",
               "line": "refactor(nacosgov)!: ClientSuite.Close 收敛 Close(ctx) 契约（kitex#390，2026-12-01 审计 R1 生命周期签名违规；BREAKING——调用方 suite.Close() → suite.Close(ctx)，编译期暴露；ctx 语义：OrBackground 兜底 + 取消预检，内部 closer 链同步内存面不下传）+ 补齐…"
             }
           ],
-          "hostVersion": "v0.11.1"
+          "hostVersion": "v0.11.3"
         },
         {
           "path": "observability/tracing/instrumentation/kitexotel",
-          "latest": "v0.7.18",
+          "latest": "v0.7.19",
           "breakingIndex": [],
-          "hostVersion": "v0.11.2"
+          "hostVersion": "v0.11.3"
         }
       ],
       "matrixDeps": [
@@ -1358,7 +1362,7 @@
     },
     {
       "module": "workflow",
-      "latest": "v0.11.6",
+      "latest": "v0.11.7",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1387,13 +1391,13 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.12.18",
+      "tag": "v0.12.19",
       "modules": {
         "github.com/oekit/authx": "v0.17.1",
         "github.com/oekit/bootstrap": "v0.9.1",
         "github.com/oekit/bootstrap/nacos": "v0.3.28",
         "github.com/oekit/bootstrap/obs": "v0.2.28",
-        "github.com/oekit/concurrency": "v0.44.1",
+        "github.com/oekit/concurrency": "v0.45.0",
         "github.com/oekit/core": "v0.23.0",
         "github.com/oekit/core/transport/hertzbridge": "v0.1.2",
         "github.com/oekit/data": "v0.28.0",
@@ -1407,7 +1411,7 @@
         "github.com/oekit/hertz/render": "v0.1.2",
         "github.com/oekit/hertz/validatorh": "v0.1.1",
         "github.com/oekit/httpx": "v0.16.2",
-        "github.com/oekit/k8s": "v0.3.4",
+        "github.com/oekit/k8s": "v0.3.5",
         "github.com/oekit/kitex": "v0.11.2",
         "github.com/oekit/kitex/cmd/thrift2openapi": "v0.1.1",
         "github.com/oekit/kitex/istio": "v0.7.0",
@@ -1424,14 +1428,14 @@
         "github.com/oekit/nns": "v0.14.1",
         "github.com/oekit/nns-endpoint": "v0.5.7",
         "github.com/oekit/nns/nacos": "v0.2.0",
-        "github.com/oekit/pkg": "v0.74.1",
+        "github.com/oekit/pkg": "v0.76.0",
         "github.com/oekit/redisx": "v0.20.0",
         "github.com/oekit/registry": "v0.11.4",
         "github.com/oekit/registry/nacos": "v0.4.1",
         "github.com/oekit/registry/nacosimpl": "v0.3.3",
         "github.com/oekit/timertask": "v0.6.3",
         "github.com/oekit/timertask/redis": "v0.5.0",
-        "github.com/oekit/tracing": "v0.5.1",
+        "github.com/oekit/tracing": "v0.6.0",
         "github.com/oekit/tracing/gormotel": "v0.1.0",
         "github.com/oekit/tracing/redisotel": "v0.1.0",
         "github.com/oekit/workflow": "v0.11.6"
