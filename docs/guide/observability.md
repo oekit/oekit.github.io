@@ -20,6 +20,8 @@ hertzmetrics.InitAndRegister("my-service", h)
 
 弹性指标族（`metrics/resilience`）覆盖 httpx / nns-endpoint / kitex 三路的
 熔断状态/迁移/拒绝与重试计数，labels 统一带 `service` 与 `kind`。
+v0.4.3 起可选 `caller` 标签标识调用面（`InitService` 预置序列自动打上；
+自行注册的调用面经 `MetricsOption` 传入）。
 
 ## OpenTelemetry 追踪（oekit/tracing）
 
