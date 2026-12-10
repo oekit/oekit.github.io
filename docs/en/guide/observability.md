@@ -20,6 +20,8 @@ hertzmetrics.InitAndRegister("my-service", h)
 
 The resilience metrics family (`metrics/resilience`) covers breaker state/transitions/rejections and retry counts
 across the httpx / nns-endpoint / kitex paths; labels uniformly carry `service` and `kind`.
+Since v0.4.3 an optional `caller` label identifies the calling face (`InitService`
+prebuilt series set it automatically; custom faces pass it via `MetricsOption`).
 
 ## OpenTelemetry Tracing (oekit/tracing)
 
