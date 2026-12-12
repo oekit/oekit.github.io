@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T03:04:55Z",
+  "generatedAt": "2026-12-12T05:30:12Z",
   "org": "oekit",
   "units": [
     {
@@ -14,20 +14,6 @@
       ]
     },
     {
-      "unit": "concurrency",
-      "module": "github.com/oekit/concurrency",
-      "ok": true,
-      "consumerModules": 3,
-      "thirdParty": 1,
-      "thirdPartyList": [
-        "golang.org/x/time"
-      ],
-      "ownModules": [
-        "github.com/oekit/concurrency",
-        "github.com/oekit/pkg"
-      ]
-    },
-    {
       "unit": "logx",
       "module": "github.com/oekit/logx",
       "ok": true,
@@ -36,6 +22,21 @@
       "thirdPartyList": [],
       "ownModules": [
         "github.com/oekit/logx"
+      ]
+    },
+    {
+      "unit": "concurrency",
+      "module": "github.com/oekit/concurrency",
+      "ok": true,
+      "consumerModules": 4,
+      "thirdParty": 1,
+      "thirdPartyList": [
+        "golang.org/x/time"
+      ],
+      "ownModules": [
+        "github.com/oekit/concurrency",
+        "github.com/oekit/logx",
+        "github.com/oekit/pkg"
       ]
     },
     {
@@ -580,8 +581,8 @@
       "unit": "middleware",
       "module": "github.com/oekit/middleware",
       "ok": true,
-      "consumerModules": 155,
-      "thirdParty": 145,
+      "consumerModules": 157,
+      "thirdParty": 147,
       "thirdPartyList": [
         "github.com/KyleBanks/depth",
         "github.com/StackExchange/wmi",
@@ -593,7 +594,7 @@
         "github.com/bytedance/gopkg",
         "github.com/bytedance/sonic",
         "github.com/bytedance/sonic/loader",
-        "github.com/cenkalti/backoff/v5",
+        "github.com/cenkalti/backoff/v7",
         "github.com/cespare/xxhash/v2",
         "github.com/chenzhuoyu/base64x",
         "github.com/cloudwego/base64x",
@@ -702,10 +703,12 @@
         "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
         "go.opentelemetry.io/otel/log",
         "go.opentelemetry.io/otel/metric",
+        "go.opentelemetry.io/otel/metric/x",
         "go.opentelemetry.io/otel/sdk",
         "go.opentelemetry.io/otel/sdk/metric",
         "go.opentelemetry.io/otel/trace",
         "go.opentelemetry.io/proto/otlp",
+        "go.opentelemetry.io/proto/slim/otlp",
         "go.uber.org/goleak",
         "go.uber.org/multierr",
         "go.yaml.in/yaml/v2",
