@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T19:51:45Z",
+  "generatedAt": "2026-12-12T04:44:16Z",
   "org": "oekit",
   "modules": [
     {
@@ -218,13 +218,21 @@
     },
     {
       "module": "concurrency",
-      "latest": "v0.48.0",
+      "latest": "v0.49.0",
       "nested": [],
       "matrixDeps": [
         "logx",
         "pkg"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.49.0",
+          "line": "BREAKING：async.PanicError.Error() 文本补 panic 值类型段（panic: <类型>: <值>；Labeled 变体 task=<Task>: panic: <类型>: <值>）——与 org 单源 pkg/errors.PanicError 逐字一致，类型段取自 ValueType()，本仓不自研第二份 %T 规则（concurrency#470）"
+        },
+        {
+          "version": "v0.49.0",
+          "line": "async 包 since 由 v0.44.0 抬到 v0.49.0（本版已公告 BREAKING，自此版起 v0.49.x 线内只允许 additive）；共享契约套件声明 TextIncludesType，类型段被改回 %v 即逐条捕获路径转红"
+        },
         {
           "version": "v0.42.0",
           "line": "**BREAKING**（refactor）：ratelimit 三处 Close 对齐「Close(ctx) error + sync.Once」仓规（matrix-tools code_pattern_gate B1，2026-11-28 治理波存量燃尽，oekit#262 台账项）——`KeyedLimiterOf.Close` / `KeyedLimiter.Close` / `Lock…"
