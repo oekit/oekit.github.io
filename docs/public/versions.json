@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-12T22:57:40Z",
+  "generatedAt": "2026-12-15T22:28:07Z",
   "org": "oekit",
   "modules": [
     {
       "module": "pkg",
-      "latest": "v0.82.0",
+      "latest": "v0.83.0",
       "nested": [],
       "matrixDeps": [],
       "breakingIndex": [
@@ -1412,13 +1412,13 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.15.6",
+      "tag": "v0.15.7",
       "modules": {
         "github.com/oekit/authx": "v0.19.1",
         "github.com/oekit/bootstrap": "v0.9.2",
         "github.com/oekit/bootstrap/nacos": "v0.3.28",
         "github.com/oekit/bootstrap/obs": "v0.2.29",
-        "github.com/oekit/concurrency": "v0.50.0",
+        "github.com/oekit/concurrency": "v0.51.0",
         "github.com/oekit/core": "v0.23.1",
         "github.com/oekit/core/transport/hertzbridge": "v0.1.2",
         "github.com/oekit/data": "v0.28.1",
