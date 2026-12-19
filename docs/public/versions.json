@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T22:28:07Z",
+  "generatedAt": "2026-12-19T17:02:29Z",
   "org": "oekit",
   "modules": [
     {
       "module": "pkg",
-      "latest": "v0.83.0",
+      "latest": "v0.84.0",
       "nested": [],
       "matrixDeps": [],
       "breakingIndex": [
@@ -319,7 +319,7 @@
     },
     {
       "module": "authx",
-      "latest": "v0.19.1",
+      "latest": "v0.20.0",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -520,7 +520,7 @@
     },
     {
       "module": "gormx",
-      "latest": "v0.17.1",
+      "latest": "v0.18.0",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -583,7 +583,7 @@
     },
     {
       "module": "redisx",
-      "latest": "v0.20.2",
+      "latest": "v0.21.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1315,7 +1315,7 @@
     },
     {
       "module": "kitex",
-      "latest": "v0.11.3",
+      "latest": "v0.12.0",
       "nested": [
         {
           "path": "cmd/thrift2openapi",
