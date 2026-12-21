@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T14:25:41Z",
+  "generatedAt": "2026-12-21T16:24:53Z",
   "org": "oekit",
   "modules": [
     {
@@ -319,7 +319,7 @@
     },
     {
       "module": "authx",
-      "latest": "v0.20.0",
+      "latest": "v0.21.0",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -1056,7 +1056,7 @@
     },
     {
       "module": "nns-endpoint",
-      "latest": "v0.5.8",
+      "latest": "v0.5.9",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1068,6 +1068,10 @@
         "registry"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.5.9",
+          "line": "build: nns 地板抬至 v0.15.0 + nns/nacos v0.3.0（ProviderFunc BREAKING 三返回契约对齐，修复已发布 v0.5.8 与 nns v0.15.0 组合编译失败；PR #354）"
+        },
         {
           "version": "v0.5.4",
           "line": "**BREAKING**（refactor）：三处 Close 对齐「Close(ctx) error + sync.Once」仓规（matrix-tools code_pattern_gate B1，oekit#262 台账项，2026-11-28 治理波存量燃尽）——`GRPCEndpointFactory.Close` / `HTTPEndpointFactory.Close` / `GR…"
