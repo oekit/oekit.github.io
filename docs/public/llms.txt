@@ -147,7 +147,7 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [kitex/nacosgov](https://github.com/oekit/kitex/tree/main/nacosgov): Kitex 治理配置客户端（GovernanceConfig/NewClientSuite/NewServerSuite 全族，retry/rpc_timeout/circuit_breaker/limiter 四策略订阅）——nacos-sdk-go 重依赖隔离在此，kitex 框架仓根零 Nacos 依赖（2026-12-02 治理拆分，kitex#376；全矩阵零外部消费方，BREAKING 迁移=改 import 路径）
   - 安装：`go get github.com/oekit/kitex/nacosgov@latest`
-  - 版本：`v0.2.3` · 对应父仓 `kitex v0.13.0`
+  - 版本：`v0.2.4` · 对应父仓 `kitex v0.13.0`
 
 ## 场景安装行（复制即用）
 
