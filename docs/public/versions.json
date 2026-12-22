@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
   "generatedAt": "2026-12-22T01:31:01Z",
+=======
+  "generatedAt": "2026-12-21T16:32:54Z",
+>>>>>>> origin/main
   "org": "oekit",
   "modules": [
     {
@@ -344,7 +348,11 @@
     },
     {
       "module": "authx",
+<<<<<<< HEAD
       "latest": "v0.22.0",
+=======
+      "latest": "v0.21.0",
+>>>>>>> origin/main
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -1129,7 +1137,11 @@
     },
     {
       "module": "nns-endpoint",
+<<<<<<< HEAD
       "latest": "v0.6.0",
+=======
+      "latest": "v0.5.9",
+>>>>>>> origin/main
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1142,10 +1154,13 @@
       ],
       "breakingIndex": [
         {
+<<<<<<< HEAD
           "version": "v0.6.0",
           "line": "BREAKING: WithBreakerOptions 删除 legacy 槽位说明（concurrency v0.53.0 删除旧回调，工厂占用状态迁移事件槽位）；NewGRPCPool 改非变长参数（maxSize <= 0 构造期 panic，对齐 WithPoolMaxSize）；loadbalance 选点改用规范策略名（NormalizeSelectorName 别名删除）；Ret…"
         },
         {
+=======
+>>>>>>> origin/main
           "version": "v0.5.9",
           "line": "build: nns 地板抬至 v0.15.0 + nns/nacos v0.3.0（ProviderFunc BREAKING 三返回契约对齐，修复已发布 v0.5.8 与 nns v0.15.0 组合编译失败；PR #354）"
         },
@@ -1268,7 +1283,11 @@
     },
     {
       "module": "hertz",
+<<<<<<< HEAD
       "latest": "v0.21.0",
+=======
+      "latest": "v0.20.0",
+>>>>>>> origin/main
       "nested": [
         {
           "path": "crudh",
@@ -1524,6 +1543,7 @@
       ]
     }
   ],
+<<<<<<< HEAD
   "verifiedCombos": [
     {
       "tag": "v0.15.13",
@@ -1577,4 +1597,7 @@
       }
     }
   ]
+=======
+  "verifiedCombos": []
+>>>>>>> origin/main
 }
