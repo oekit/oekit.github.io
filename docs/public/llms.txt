@@ -71,7 +71,7 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [logx/hlog](https://github.com/oekit/logx/tree/main/hlog): 基于 Hertz hlog 的 logx.Logger 实现（结构化 kv 降级为字符串拼接，输出格式与 Hertz hlog 对齐）
   - 安装：`go get github.com/oekit/logx/hlog@latest`
-  - 版本：`v0.1.14` · 对应父仓 `logx v0.15.0`
+  - 版本：`v0.3.0` · 对应父仓 `logx v0.18.0`
 
 - [logx/hertzlog](https://github.com/oekit/logx/tree/main/hertzlog): Hertz 日志后端桥接——logrus/zap/zerolog/slog 四后端各自实现 hlog.FullLogger（依赖隔离，logx 根包不引三方日志库）
   - 安装：`go get github.com/oekit/logx/hertzlog@latest`
@@ -123,7 +123,7 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [hertz/crudh](https://github.com/oekit/hertz/tree/main/crudh): 框架无关 CRUD Service 的 hertz HTTP handler 适配（gormx/crud 消费）——gorm/gormx 重依赖隔离在此，hertz 框架仓根零数据层依赖（2026-11-29 治理拆分，hertz#401）
   - 安装：`go get github.com/oekit/hertz/crudh@latest`
-  - 版本：`v0.1.3` · 对应父仓 `hertz v0.19.3`
+  - 版本：`v0.2.0` · 对应父仓 `hertz v0.21.0`
 
 - [hertz/validatorh](https://github.com/oekit/hertz/tree/main/validatorh): hertz 请求校验 handler（底层 authx/validator）——authx 身份层重依赖隔离在此，hertz 框架仓根零身份层依赖（2026-11-29 治理拆分，hertz#401）
   - 安装：`go get github.com/oekit/hertz/validatorh@latest`
