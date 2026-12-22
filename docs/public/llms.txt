@@ -59,7 +59,7 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [bootstrap/nacos](https://github.com/oekit/bootstrap/tree/main/nacos): bootstrap 的 Nacos/NNS 服务治理接入——以 BootstrapperOption 注入，父仓保持零 Nacos 依赖（v0.3.0 起注册延迟到 App.Ready 之后）
   - 安装：`go get github.com/oekit/bootstrap/nacos@latest`
-  - 版本：`v0.3.28` · 对应父仓 `bootstrap v0.9.1`
+  - 版本：`v0.3.29` · 对应父仓 `bootstrap v0.9.2`
 
 - [bootstrap/obs](https://github.com/oekit/bootstrap/tree/main/obs): bootstrap 的可观测性接入——以 BootstrapperOption 注入 Prometheus 指标（oekit/metrics）与 OpenTelemetry 追踪（oekit/tracing），父仓保持零 prometheus/otel 依赖
   - 安装：`go get github.com/oekit/bootstrap/obs@latest`
@@ -83,7 +83,7 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [timertask/redis](https://github.com/oekit/timertask/tree/main/redis): timertask 的 Redis 后端——RedisBackend/ShardManager 与可靠投递，go-redis 隔离在此，根包零 redis 依赖（v0.2.0 起）
   - 安装：`go get github.com/oekit/timertask/redis@latest`
-  - 版本：`v0.5.1` · 对应父仓 `timertask v0.6.4`
+  - 版本：`v0.5.2` · 对应父仓 `timertask v0.6.6`
 
 - [nns/nacos](https://github.com/oekit/nns/tree/main/nacos): nns 的 Nacos 门面构造——nnsnacos.New（自 nns v0.12.0 迁入的焊点：Nacos 焊死的门面构造，签名与行为逐字迁移），nacos-sdk-go v2 + alibaba 全树隔离在此，nns 根保持零第三方（nns#289，治理审计 §1.2）
   - 安装：`go get github.com/oekit/nns/nacos@latest`
@@ -91,7 +91,7 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [registry/nacosimpl](https://github.com/oekit/registry/tree/main/nacosimpl): Nacos SPI 实现——Discoverer/ConfigStore/Registrar 基于 nacos-sdk-go v2（nacos-sdk 重依赖隔离在此，registry 根仓零 nacos-sdk）
   - 安装：`go get github.com/oekit/registry/nacosimpl@latest`
-  - 版本：`v0.3.4` · 对应父仓 `registry v0.11.5`
+  - 版本：`v0.3.5` · 对应父仓 `registry v0.12.1`
 
 - [registry/nacos](https://github.com/oekit/registry/tree/main/nacos): Nacos 客户端门面——Bootstrap 配置、client 工厂与 config 加载（实现 core/config.ConfigSource，配 ConfigWatcher 热更新）
   - 安装：`go get github.com/oekit/registry/nacos@latest`
@@ -147,7 +147,7 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [kitex/nacosgov](https://github.com/oekit/kitex/tree/main/nacosgov): Kitex 治理配置客户端（GovernanceConfig/NewClientSuite/NewServerSuite 全族，retry/rpc_timeout/circuit_breaker/limiter 四策略订阅）——nacos-sdk-go 重依赖隔离在此，kitex 框架仓根零 Nacos 依赖（2026-12-02 治理拆分，kitex#376；全矩阵零外部消费方，BREAKING 迁移=改 import 路径）
   - 安装：`go get github.com/oekit/kitex/nacosgov@latest`
-  - 版本：`v0.2.2` · 对应父仓 `kitex v0.11.3`
+  - 版本：`v0.2.3` · 对应父仓 `kitex v0.13.0`
 
 ## 场景安装行（复制即用）
 
