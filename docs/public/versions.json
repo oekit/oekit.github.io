@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T18:43:02Z",
+  "generatedAt": "2026-12-24T18:58:42Z",
   "org": "oekit",
   "modules": [
     {
@@ -1488,9 +1488,9 @@
         },
         {
           "path": "observability/tracing/instrumentation/kitexotel",
-          "latest": "v0.7.19",
+          "latest": "v0.7.20",
           "breakingIndex": [],
-          "hostVersion": "v0.11.3"
+          "hostVersion": "v0.14.1"
         }
       ],
       "matrixDeps": [
@@ -1574,7 +1574,7 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.16.21",
+      "tag": "v0.18.2",
       "modules": {
         "github.com/oekit/authx": "v0.24.0",
         "github.com/oekit/bootstrap": "v0.9.2",
@@ -1599,7 +1599,7 @@
         "github.com/oekit/kitex/cmd/thrift2openapi": "v0.1.1",
         "github.com/oekit/kitex/istio": "v0.7.1",
         "github.com/oekit/kitex/nacosgov": "v0.2.5",
-        "github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel": "v0.7.19",
+        "github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel": "v0.7.20",
         "github.com/oekit/logx": "v0.19.0",
         "github.com/oekit/logx/hertzlog": "v0.2.1",
         "github.com/oekit/logx/hlog": "v0.3.0",
