@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-24T07:54:26Z",
+  "generatedAt": "2026-12-24T17:39:24Z",
   "org": "oekit",
   "modules": [
     {
       "module": "pkg",
-      "latest": "v0.89.1",
+      "latest": "v0.90.0",
       "nested": [],
       "matrixDeps": [],
       "breakingIndex": [
@@ -761,7 +761,7 @@
     },
     {
       "module": "data",
-      "latest": "v0.31.1",
+      "latest": "v0.32.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1351,9 +1351,9 @@
         },
         {
           "path": "validatorh",
-          "latest": "v0.1.2",
+          "latest": "v0.2.0",
           "breakingIndex": [],
-          "hostVersion": "v0.19.3"
+          "hostVersion": "v0.22.3"
         }
       ],
       "matrixDeps": [
@@ -1477,14 +1477,14 @@
         },
         {
           "path": "nacosgov",
-          "latest": "v0.2.4",
+          "latest": "v0.2.5",
           "breakingIndex": [
             {
               "version": "nacosgov/v0.2.0",
               "line": "refactor(nacosgov)!: ClientSuite.Close 收敛 Close(ctx) 契约（kitex#390，2026-12-01 审计 R1 生命周期签名违规；BREAKING——调用方 suite.Close() → suite.Close(ctx)，编译期暴露；ctx 语义：OrBackground 兜底 + 取消预检，内部 closer 链同步内存面不下传）+ 补齐…"
             }
           ],
-          "hostVersion": "v0.13.0"
+          "hostVersion": "v0.14.0"
         },
         {
           "path": "observability/tracing/instrumentation/kitexotel",
@@ -1574,7 +1574,7 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.16.16",
+      "tag": "v0.16.20",
       "modules": {
         "github.com/oekit/authx": "v0.24.0",
         "github.com/oekit/bootstrap": "v0.9.2",
@@ -1583,7 +1583,7 @@
         "github.com/oekit/concurrency": "v0.55.0",
         "github.com/oekit/core": "v0.25.0",
         "github.com/oekit/core/transport/hertzbridge": "v0.1.2",
-        "github.com/oekit/data": "v0.31.1",
+        "github.com/oekit/data": "v0.32.0",
         "github.com/oekit/etcdx": "v0.7.2",
         "github.com/oekit/gormx": "v0.22.0",
         "github.com/oekit/hertz": "v0.22.3",
@@ -1598,7 +1598,7 @@
         "github.com/oekit/kitex": "v0.14.0",
         "github.com/oekit/kitex/cmd/thrift2openapi": "v0.1.1",
         "github.com/oekit/kitex/istio": "v0.7.1",
-        "github.com/oekit/kitex/nacosgov": "v0.2.4",
+        "github.com/oekit/kitex/nacosgov": "v0.2.5",
         "github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel": "v0.7.19",
         "github.com/oekit/logx": "v0.19.0",
         "github.com/oekit/logx/hertzlog": "v0.2.1",
@@ -1611,7 +1611,7 @@
         "github.com/oekit/nns": "v0.18.0",
         "github.com/oekit/nns-endpoint": "v0.7.0",
         "github.com/oekit/nns/nacos": "v0.3.0",
-        "github.com/oekit/pkg": "v0.89.1",
+        "github.com/oekit/pkg": "v0.90.0",
         "github.com/oekit/redisx": "v0.27.1",
         "github.com/oekit/registry": "v0.12.1",
         "github.com/oekit/registry/nacos": "v0.4.2",
