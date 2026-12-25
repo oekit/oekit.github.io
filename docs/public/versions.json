@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T11:45:01Z",
+  "generatedAt": "2026-12-25T11:57:31Z",
   "org": "oekit",
   "modules": [
     {
@@ -1338,9 +1338,9 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.18.2",
+      "tag": "v0.18.3",
       "modules": {
-        "github.com/oekit/authx": "v0.24.0",
+        "github.com/oekit/authx": "v0.25.0",
         "github.com/oekit/bootstrap": "v0.9.2",
         "github.com/oekit/bootstrap/nacos": "v0.3.29",
         "github.com/oekit/bootstrap/obs": "v0.2.29",
