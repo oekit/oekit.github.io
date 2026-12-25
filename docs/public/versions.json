@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T20:08:30Z",
+  "generatedAt": "2026-12-25T11:45:01Z",
   "org": "oekit",
   "modules": [
     {
@@ -8,22 +8,6 @@
       "nested": [],
       "matrixDeps": [],
       "breakingIndex": [
-        {
-          "version": "v0.87.0",
-          "line": "BREAKING(pagination): Walk/WalkEach 统一分页内核（ctx 检查/错误包装/无进展检测/页快照/页预算/短页终止单源）；WalkEach 首空短页行为收敛修复并补回归"
-        },
-        {
-          "version": "v0.86.0",
-          "line": "BREAKING(slicex): 删除兼容脚枪 First（谓词在前 + 裸零值返回）→ 统一用 Find(s, fn) (E, bool)"
-        },
-        {
-          "version": "v0.71.0",
-          "line": "**BREAKING**：删除 slicex.Chunk（→ slices.Chunk + slices.Collect，Go 1.23+）；api-lifecycle 退役符号清零（期限机制与结构保留）。"
-        },
-        {
-          "version": "v0.70.0",
-          "line": "**BREAKING**（api-lifecycle remove 期限履约）：删除 `slicex.Contains`/`slicex.Index`（迁 `slices.Contains`/`slices.Index`，stdlib 同形）与 `contextx.ValueOnlyFrom`（迁 `context.WithoutCancel`，Value 透传/Done·Err·Deadlin…"
-        },
         {
           "version": "v0.65.0",
           "line": "**BREAKING**（refactor）：删除 pkg/config 包残壳（治理审计「配置双轨」项终裁收尾，pkg#629；core#270 摘除最后消费方后整包退役）——v0.64.0 已裁 Load/Redact/LoadOption 死面（#629/#632）；本版随 core#270（标量解析 setFromString/durationType 下沉 core/config 包内…"
@@ -157,27 +141,13 @@
         {
           "path": "hertzlog",
           "latest": "v0.2.1",
-          "breakingIndex": [
-            {
-              "version": "hertzlog/v0.2.0",
-              "line": "**BREAKING**：删除 aliases.go 四个 identity 适配函数 `AsHlogLoggerLogrus` / `AsHlogLoggerZap` / `AsHlogLoggerZerolog` / `AsHlogLoggerSlog`（#249）——后端类型（LogrusLogger/ZapLogger/ZerologLogger/SlogLogger）自身已实现 hlo…"
-            }
-          ],
+          "breakingIndex": [],
           "hostVersion": "v0.15.0"
         },
         {
           "path": "hlog",
           "latest": "v0.3.0",
-          "breakingIndex": [
-            {
-              "version": "hlog/v0.3.0",
-              "line": "BREAKING: WithFilter(FilterKey...) 在基座不实现 AttrKeyMasker 时构造期 panic（fail-closed，杜绝持久属性静默绕过脱敏）；仅 FilterFunc 时任意基座可用"
-            },
-            {
-              "version": "hlog/v0.2.0",
-              "line": "BREAKING(std): NewStdLogger 统一为 (service, opts ...StdOption)——删除 NewStdLoggerWith 与变长 level ...Level 兼容形态；更新点用 WithStdLevel"
-            }
-          ],
+          "breakingIndex": [],
           "hostVersion": "v0.18.0"
         },
         {
@@ -195,30 +165,6 @@
       ],
       "matrixDeps": [],
       "breakingIndex": [
-        {
-          "version": "v0.19.0",
-          "line": "BREAKING(filter): filterLogger/auditLogger/Delegating 的 AttrKeyMasker 不支持时 fail-loud，嵌套 WithFilter 不再绕过脱敏"
-        },
-        {
-          "version": "hlog/v0.3.0",
-          "line": "BREAKING: WithFilter(FilterKey...) 在基座不实现 AttrKeyMasker 时构造期 panic（fail-closed，杜绝持久属性静默绕过脱敏）；仅 FilterFunc 时任意基座可用"
-        },
-        {
-          "version": "v0.18.0",
-          "line": "BREAKING: WithFilter(FilterKey...) 在基座不实现 AttrKeyMasker 时构造期 panic（fail-closed，杜绝持久属性静默绕过脱敏）；仅 FilterFunc 时任意基座可用"
-        },
-        {
-          "version": "hlog/v0.2.0",
-          "line": "BREAKING(std): NewStdLogger 统一为 (service, opts ...StdOption)——删除 NewStdLoggerWith 与变长 level ...Level 兼容形态；更新点用 WithStdLevel"
-        },
-        {
-          "version": "v0.17.0",
-          "line": "BREAKING(std): NewStdLogger 统一为 (service, opts ...StdOption)——删除 NewStdLoggerWith 与变长 level ...Level 兼容形态；更新点用 WithStdLevel"
-        },
-        {
-          "version": "hertzlog/v0.2.0",
-          "line": "**BREAKING**：删除 aliases.go 四个 identity 适配函数 `AsHlogLoggerLogrus` / `AsHlogLoggerZap` / `AsHlogLoggerZerolog` / `AsHlogLoggerSlog`（#249）——后端类型（LogrusLogger/ZapLogger/ZerologLogger/SlogLogger）自身已实现 hlo…"
-        },
         {
           "version": "v0.11.0",
           "line": "日志门面契约批：组挂载序契约（WithAttrs 先于 WithGroup 属性归位 #192）、序列化降级补 time 字段与组前缀（#193）、FilterKey 对 WithFilter 前 base 属性生效 + AttrKeyMasker 键集下沉三后端（#194）、JSON 时间戳 AppendFormat 直写移除中间串分配（#195）；kv 热路径 string 直取零分配（#1…"
@@ -258,34 +204,9 @@
       "latest": "v0.55.0",
       "nested": [],
       "matrixDeps": [
-        "logx",
         "pkg"
       ],
       "breakingIndex": [
-        {
-          "version": "v0.55.0",
-          "line": "BREAKING(gopool): Go/CtxGo(nil) 返回 ErrNilTask，不再泄漏 WaitGroup 计数导致 Close 挂死；内部 wake 标志独立、nil ctx 归一"
-        },
-        {
-          "version": "v0.53.0",
-          "line": "BREAKING(breaker): 删除旧回调 WithBreakerRejectHandler/WithBreakerStateChangeHandler 与双路分发，只保留结构化事件 WithBreakerRejectEvent/WithBreakerStateChangeEvent"
-        },
-        {
-          "version": "v0.51.0",
-          "line": "BREAKING：删除 async.PanicError.ErrorLegacy()——v0.49.0 公告的旧文案形态兼容期出口（api-lifecycle.yaml 的 symbols 段登记 since v0.49.0 / remove v0.50.0）到期未删，v0.51.0 按门禁契约「删符号 + 删登记」完成退出；影响面：矩阵内外逐仓扫 *.go 引用零调用，async 包消费面 2…"
-        },
-        {
-          "version": "v0.51.0",
-          "line": "async 包 since 由 v0.49.0 抬到 v0.51.0（口径书 §二单一复算公式：breaking 版即当前最新已发布 tag 时 since 记为该新版本号），reason 同步记本次退出；自此版起 v0.51.x 线内只允许 additive（concurrency#504）"
-        },
-        {
-          "version": "v0.49.0",
-          "line": "BREAKING：async.PanicError.Error() 文本补 panic 值类型段（panic: <类型>: <值>；Labeled 变体 task=<Task>: panic: <类型>: <值>）——与 org 单源 pkg/errors.PanicError 逐字一致，类型段取自 ValueType()，本仓不自研第二份 %T 规则（concurrency#470）"
-        },
-        {
-          "version": "v0.49.0",
-          "line": "async 包 since 由 v0.44.0 抬到 v0.49.0（本版已公告 BREAKING，自此版起 v0.49.x 线内只允许 additive）；共享契约套件声明 TextIncludesType，类型段被改回 %v 即逐条捕获路径转红"
-        },
         {
           "version": "v0.42.0",
           "line": "**BREAKING**（refactor）：ratelimit 三处 Close 对齐「Close(ctx) error + sync.Once」仓规（matrix-tools code_pattern_gate B1，2026-11-28 治理波存量燃尽，oekit#262 台账项）——`KeyedLimiterOf.Close` / `KeyedLimiter.Close` / `Lock…"
@@ -341,14 +262,6 @@
       ],
       "breakingIndex": [
         {
-          "version": "v0.24.0",
-          "line": "BREAKING(lifecycle): AddResourceTimeout 并入 App 接口，删除 ResourceAdderWithTimeout 与 AddResourceWithTimeout 兼容回退（回退静默忽略逐资源预算）"
-        },
-        {
-          "version": "v0.23.0",
-          "line": "docs(api-lifecycle): config 的 since 对齐承诺起点口径（最后 breaking 的下一发布版）（#310）"
-        },
-        {
           "version": "v0.19.0",
           "line": "refactor(core)!: transport/hertzbridge 拆为嵌套模块——cloudwego/hertz 出基础层根 go.mod（#257）。#37 重依赖嵌套纪律：core 是基础层（13 仓 require），hertz 却平铺根 go.mod（唯一生产消费点是 hertzbridge 一个子包）——框架版本选择权交给基础层、DESC「transport 仅标准库」承诺…"
         },
@@ -368,7 +281,7 @@
     },
     {
       "module": "authx",
-      "latest": "v0.24.0",
+      "latest": "v0.25.0",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -426,10 +339,6 @@
       ],
       "breakingIndex": [
         {
-          "version": "v0.6.0",
-          "line": "BREAKING(resilience): InitService/ObserveBreakerStateTyped/ObserveTransitionTyped/ObserveRejected/ObserveRetry 的 caller 由变长兼容尾参改为显式 string 参数（空串 = 未标识），删除 callerOf"
-        },
-        {
           "version": "v0.4.0",
           "line": "**BREAKING**：删除 resilience 历史 int 入口五件套——常量 StateClosed/StateHalfOpen/StateOpen、CircuitStateFromInt、StateName、(*Metrics).ObserveBreakerState、(*Metrics).ObserveTransition。下游迁移：State* 常量→CircuitState* …"
         },
@@ -466,14 +375,6 @@
       ],
       "breakingIndex": [
         {
-          "version": "v0.9.0",
-          "line": "BREAKING: 删除 Config.OpenTracing 过渡兼容开关与 go.opentelemetry.io/contrib/propagators/ot 依赖——默认传播器组合固定为 B3 + W3C Baggage + W3C TraceContext"
-        },
-        {
-          "version": "v0.7.0",
-          "line": "**BREAKING**: 缺省传播器组合摘除 OpenTracing 互操作项——上游 go.opentelemetry.io/contrib/propagators/ot 已宣告弃用（v1.48.0 为终版）；缺省组合收敛为 B3 + W3C Baggage + W3C TraceContext，仍与 OpenTracing 格式上游对接的服务置 Config.OpenTracing=tru…"
-        },
-        {
           "version": "v0.5.0",
           "line": "refactor(tracing)!: gormotel/redisotel 拆为嵌套模块——gorm/sqlite/go-redis 重依赖出根模块（#215）。#37 重依赖嵌套纪律：两包此前平铺根 go.mod，只要 trace_id 真相源的消费方（middleware/httpx/network）也被连带拖进数据层模块图。根 go.mod/go.sum 的 gorm/sqlite/go…"
         },
@@ -508,10 +409,6 @@
           "latest": "v0.4.2",
           "breakingIndex": [
             {
-              "version": "nacos/v0.4.0",
-              "line": "**BREAKING**：`LoadAndMerge` 增加 `ctx context.Context` 首参（registry#319）——配置**首读**退避重试（首读失败不再永久回落本地配置），重试/取消跟随调用方 ctx；同步收窄：ConfigSource.Read 恢复单次读（退避只在加载面）。调用方迁移：传入启动 ctx（`nacos.LoadAndMerge(ctx, client…"
-            },
-            {
               "version": "nacos/v0.1.7",
               "line": "fix(nacos): Group 空值统一回填 `DEFAULT_GROUP` + Listen/Watch 失败可感知（[#51](https://github.com/oekit/registry/issues/51)、[#53](https://github.com/oekit/registry/issues/53)）——文档与 yaml 注释宣称的 Group 默认值此前从未被应用：G…"
             }
@@ -537,14 +434,6 @@
         "pkg"
       ],
       "breakingIndex": [
-        {
-          "version": "v0.12.0",
-          "line": "BREAKING(netutil): ParseAddr 的 GetPodIP 兜底改为错误传播（core v0.24.0 GetPodIP 改 (string, error) 且不再回退 127.0.0.1），取不到本机 IP 时 fail-closed 返回错误"
-        },
-        {
-          "version": "nacos/v0.4.0",
-          "line": "**BREAKING**：`LoadAndMerge` 增加 `ctx context.Context` 首参（registry#319）——配置**首读**退避重试（首读失败不再永久回落本地配置），重试/取消跟随调用方 ctx；同步收窄：ConfigSource.Read 恢复单次读（退避只在加载面）。调用方迁移：传入启动 ctx（`nacos.LoadAndMerge(ctx, client…"
-        },
         {
           "version": "v0.9.0",
           "line": "refactor(nacos)!: 删除 Deprecated 兼容入口 Listen[T]（#280）——与 ListenCtx 同参同返回，0 生产调用方（7 处测试已迁 ListenCtx），doc.go 示例同步。BREAKING 迁移：Listen[T](...) → ListenCtx[T](...)（ctx 显式化，语义不变）。"
@@ -592,18 +481,6 @@
         "pkg"
       ],
       "breakingIndex": [
-        {
-          "version": "v0.22.0",
-          "line": "BREAKING(tenant): Schema nil 或显式 Table 与模型 schema 不一致时除非 WithoutScope 返回 ErrNoTenant（堵跨租户 fail-open）；注册失败回滚清理"
-        },
-        {
-          "version": "v0.21.0",
-          "line": "BREAKING: NewDefaultLogger/Open 默认日志级别 Info→Warn（缺省不再打印含完整绑定值的全量 SQL；需要 Info 显式 LogMode(logger.Info) 并建议 WithRedactColumns）"
-        },
-        {
-          "version": "v0.20.0",
-          "line": "BREAKING(crud): 删除旧非事务钩子 SetBeforeUpdate/SetAfterUpdate/SetBeforeDelete/SetAfterDelete 与 WithNotFoundErr（仅保留事务感知 Tx 钩子与 WithErrMapper 唯一错误映射入口）"
-        },
         {
           "version": "v0.16.0",
           "line": "refactor(migrate)!: 删除无 ctx 兼容入口 Run(d, opts)（#303）——0 生产调用方（5 处测试已迁 RunContext）。BREAKING 迁移：Run(d, ...) → RunContext(ctx, d, ...)。"
@@ -669,22 +546,6 @@
       ],
       "breakingIndex": [
         {
-          "version": "v0.25.0",
-          "line": "BREAKING(cache): 删除 #258 旧版 JSON \"null\" 升级兼容路径（isLegacyJSONNull/defaultJSON）——内置 JSON 解码回归标准 json.Unmarshal 语义"
-        },
-        {
-          "version": "v0.18.0",
-          "line": "**BREAKING**（Cluster/Ring 行为收口，深度对抗复审 P1-1）：多键原子路径的「同 slot」从字符串构造承诺改为运行期实算（CRC16-XMODEM % 16384 + hash-tag 语义复刻，`internal/redisslot`）。不可镜像形态（空 tag `{}`、含 `}` 无有效 tag、空 key）在分片部署下：`distlock.Semaphore`…"
-        },
-        {
-          "version": "v0.17.0",
-          "line": "**BREAKING**（0.x minor 窗口）：`GetDelCompat`（Redis < 6.2 的 Lua 回退）全链删除——根包命令面自此假定 Redis >= 6.2（GETDEL 等 6.2+ 命令）；矩阵内外零消费方，老服务端请升级 Redis 或停留 v0.16.x（README/doc.go/Pipeline 文档已标注版本要求）。"
-        },
-        {
-          "version": "v0.17.0",
-          "line": "**BREAKING**（0.x minor 窗口）：Semaphore 会话纪元（深度审计 P1-3）——每次成功 Acquire 生成随机会话 token（crypto/rand 128 bit → 32 hex），由旁路 hash 按 identifier 绑定（键构造保证与主 ZSET 同 Cluster slot）；acquire/renew/release/cleanup Lua 全…"
-        },
-        {
           "version": "v0.16.0",
           "line": "**BREAKING**：删除 Batch/NewBatch 旧类型（redisx#161 终局）——Batch 是 Pipeline 的功能子集旧类型（12 方法全为单行委托），前缀管道抽象收敛为 Pipeline/TxPipeline 单套。下游迁移：client.NewBatch() → client.Pipeline()（方法同构）。地板随迁 pkg v0.48.0 / logx v0.…"
         },
@@ -742,14 +603,6 @@
       ],
       "breakingIndex": [
         {
-          "version": "v0.7.0",
-          "line": "BREAKING(distlock): NewEtcdLocker 对显式 WithPrefix(\"\") / 纯斜杠前缀构造期 fail-fast（不再静默回落 /oekit/distlock 默认前缀）"
-        },
-        {
-          "version": "v0.6.0",
-          "line": "BREAKING(distlock): 删除 ErrNotOwner 历史别名——Unlock 等非持有者/终态路径直接返回规范哨兵 pkgdistlock.ErrLockNotHeld（errors.Is 判定不变）"
-        },
-        {
           "version": "v0.3.0",
           "line": "refactor(distlock)【BREAKING】: distlock 契约单源落地（etcdx#123，消费 github.com/oekit/pkg v0.45.0 的 distlock 后端中立契约）——Locker 改为 pkg/distlock.Locker 类型别名，EtcdLocker 直接满足契约；哨兵改 pkg 同值别名（ErrLockNotAcquired/ErrLoc…"
         },
@@ -771,10 +624,6 @@
         "redisx"
       ],
       "breakingIndex": [
-        {
-          "version": "v0.30.0",
-          "line": "BREAKING(cached): 构造期强制要求可解析实体 ID 访问器（WithID / GetID() / ID 字段），缺失 panic，删除写路径仅 bump 版本、点读一致性退化为 TTL 兜底的静默降级"
-        },
         {
           "version": "v0.26.0",
           "line": "**BREAKING**（refactor）：cached.BloomChecker.Add 签名改 (bool, error)（2026-12-01 数据族审计条目 1，data#353）——对齐 redisx.BloomFilter.Add（BF.ADD）逐字同形：此前单 error 签名使「redisx.BloomFilter 天然满足」声明为假、README 装配示例编译不过；bool=…"
@@ -875,10 +724,6 @@
       ],
       "breakingIndex": [
         {
-          "version": "v0.18.0",
-          "line": "BREAKING(loadbalance): 删除 NormalizeSelectorName 历史别名归一（round_robin/weighted_round_robin/weighted_random），策略名只认规范名；删除 DoneInfo 死字段 BytesSent/BytesReceived"
-        },
-        {
           "version": "v0.16.0",
           "line": "**BREAKING**（refactor）：`Client.Close` 签名从 `Close()` 改为 `Close(ctx context.Context) error`——对齐 org 生命周期硬规则「组件 Close 统一 `Close(ctx) error` 签名 + sync.Once 幂等」（matrix-tools code_pattern_gate B1，2026-11-2…"
         },
@@ -939,18 +784,6 @@
         "tracing"
       ],
       "breakingIndex": [
-        {
-          "version": "v0.18.0",
-          "line": "BREAKING(conn): Manager.Write 对 SetWriteDeadline 失败改为 fail-closed（返回错误并经 Put(err) 触发重连），删除无 deadline 直写降级"
-        },
-        {
-          "version": "v0.17.0",
-          "line": "BREAKING: conn 构造期 nil-dialer fail-fast（原 nil dialer 到首次使用才炸，现在构造即报错）+ Write 写超时契约（默认 10s，可用 WithWriteTimeout 调）（#371）；feat(wsutil): Broadcaster 广播旋钮；feat(nats): 连接超时/探活旋钮；fix(streamx): Close 幂等守卫 + …"
-        },
-        {
-          "version": "v0.16.0",
-          "line": "**BREAKING**: streamx Source/Sink 接口 Close 迁移 Close(ctx) error（滚动升级需同步调用方）; feat(api-lifecycle): 接入 API 生命周期清单与门禁（--check-compat-doc）（#333）; fix(wsutil): 广播写 panic 就地转错误走失败出口——计数+Warn+注销（审计 P3-2 收口，#…"
-        },
         {
           "version": "v0.14.0",
           "line": "**BREAKING**（refactor）：wsutil 两处 Close 对齐「Close(ctx) error + sync.Once」仓规（matrix-tools code_pattern_gate B1，2026-11-28 治理波存量燃尽，oekit#262 台账项）——`Broadcaster.Close` / `Outbox.Close` 从 `Close()` 改为 `Clo…"
@@ -1034,14 +867,6 @@
       ],
       "breakingIndex": [
         {
-          "version": "v0.34.0",
-          "line": "BREAKING(response): ResponseMiddleware 删除顶层 \"code\" 字段 JSON 嗅探——改为显式已包装标记（SuccessResp/SuccessRespMsg/ErrorResp/Fail 自动置位；原样响应显式 SkipResponseWrap 或 WithSkipPaths/WithSkipPrefixes）；裸业务 JSON 即使顶层含 code 也…"
-        },
-        {
-          "version": "v0.33.0",
-          "line": "BREAKING: SmartRBAC 删除裸 Authorized 头旧行为兼容档（TrustAuthorizedHeader/AuthorizedHeader 及选项）；GatewayTrust.TrustLoopback 由 *bool 改为 bool（零值 false，fail-closed，回环须显式 true）；SkipResponseWrap 删除 X-Oekit-No-Wrap …"
-        },
-        {
           "version": "v0.18.0",
           "line": "**BREAKING**（#179）：删 legacySkipResponseWrapHeader 废弃兼容路径——旧包装豁免响应头 X-Zeus-No-Wrap 的兼容读取按承诺到期移除，SkipResponseWrap 只写 RequestContext kv + X-Oekit-No-Wrap；消费方如仍依赖旧头需改用 X-Oekit-No-Wrap 口径。"
         },
@@ -1110,22 +935,6 @@
       ],
       "breakingIndex": [
         {
-          "version": "v0.17.0",
-          "line": "BREAKING(client): 删除零消费本地元数据 API GetLocalColor/SetLocalServiceMeta/GetLocalRegion（及内部 localServiceMeta；灰度路由未实现）"
-        },
-        {
-          "version": "v0.16.0",
-          "line": "BREAKING: 删除 WithLocalConfigOptional 兼容开关与配置软降级分支（LocalServiceInit 严格模式唯一）；client buildInstance 适配 core v0.24.0 GetPodIP (string, error)（失败上抛，不再依赖 127.0.0.1 回退）"
-        },
-        {
-          "version": "v0.15.0",
-          "line": "BREAKING(registry): ProviderFunc 契约升格第三返回值 *ProviderStatus（全矩阵实现方仅 nns/nacos，同 PR 迁移；声明对齐 v0.14.0 #321 同款先例）；feat: 门面新增 Degraded()/ProviderErr() 降级可查询面（照 registry/nacos ConfigSource.Err() 先例，appendNa…"
-        },
-        {
-          "version": "v0.14.0",
-          "line": "refactor(registry)!: RegisterCore 下探接口形态——构造入参放宽为 ereg.Registrar 接口 + 可选钩子，收编 hertz/kitex 直连 Registry 孪生（**BREAKING**，0.x minor 允许 breaking；治理审计 Lane-3 中#4，nns#296 续篇，nns#320）——#296 首发时构造签名硬绑 *nnscli…"
-        },
-        {
           "version": "v0.12.0",
           "line": "**BREAKING**（治理审计 §1.2，0.x minor 允许 breaking）：`nns.New(cfg, opts...)`（Nacos 焊死的门面构造）迁入嵌套模块 **nns/nacos**（`github.com/oekit/nns/nacos`，`nnsnacos.New`）——签名与行为逐字迁移（mock 门控、group 灌入、#210 naming/config 独立…"
         },
@@ -1185,14 +994,6 @@
         "registry"
       ],
       "breakingIndex": [
-        {
-          "version": "v0.6.0",
-          "line": "BREAKING: WithBreakerOptions 删除 legacy 槽位说明（concurrency v0.53.0 删除旧回调，工厂占用状态迁移事件槽位）；NewGRPCPool 改非变长参数（maxSize <= 0 构造期 panic，对齐 WithPoolMaxSize）；loadbalance 选点改用规范策略名（NormalizeSelectorName 别名删除）；Ret…"
-        },
-        {
-          "version": "v0.5.9",
-          "line": "build: nns 地板抬至 v0.15.0 + nns/nacos v0.3.0（ProviderFunc BREAKING 三返回契约对齐，修复已发布 v0.5.8 与 nns v0.15.0 组合编译失败；PR #354）"
-        },
         {
           "version": "v0.5.4",
           "line": "**BREAKING**（refactor）：三处 Close 对齐「Close(ctx) error + sync.Once」仓规（matrix-tools code_pattern_gate B1，oekit#262 台账项，2026-11-28 治理波存量燃尽）——`GRPCEndpointFactory.Close` / `HTTPEndpointFactory.Close` / `GR…"
@@ -1281,10 +1082,6 @@
           "line": "**BREAKING**（refactor）：`WorkerManager.Close` 签名从 `Close()` 改为 `Close(ctx context.Context) error`——对齐 org 生命周期硬规则「组件 Close 统一 `Close(ctx) error` 签名 + sync.Once 幂等」（matrix-tools code_pattern_gate B1，20…"
         },
         {
-          "version": "v0.6.15",
-          "line": "**BREAKING** fix(app): 关停错误上抛——资源关闭失败时退出码不再为 0（[#80](https://github.com/oekit/bootstrap/issues/80)）——`closeAll` 对 closer 错误只 `logger.Error` 后继续，错误进不了 lifecycle.Manager 的 shutdownErrs；`Run` 只返回 runErr…"
-        },
-        {
           "version": "nacos/v0.3.0",
           "line": "**feat!**：`WithNNS` 注册延迟到 `App.Ready()` 之后——修复「注册先于 server 监听、反注册后于 server 关闭」双序错误，关停序 nns-deregister → server.Shutdown 对齐 kratos Stop"
         },
@@ -1317,12 +1114,7 @@
         {
           "path": "crudh",
           "latest": "v0.2.0",
-          "breakingIndex": [
-            {
-              "version": "crudh/v0.2.0",
-              "line": "BREAKING(crudh): 删除旧行为兼容开关 WithSortValidation(false)/WithPageNormalization(false)/WithListParams(false)——排序白名单校验与分页归一恒开（自定义绑定走 WithQueryBinder）"
-            }
-          ],
+          "breakingIndex": [],
           "hostVersion": "v0.21.0"
         },
         {
@@ -1369,14 +1161,6 @@
         "tracing"
       ],
       "breakingIndex": [
-        {
-          "version": "crudh/v0.2.0",
-          "line": "BREAKING(crudh): 删除旧行为兼容开关 WithSortValidation(false)/WithPageNormalization(false)/WithListParams(false)——排序白名单校验与分页归一恒开（自定义绑定走 WithQueryBinder）"
-        },
-        {
-          "version": "v0.21.0",
-          "line": "BREAKING(crudh): 删除旧行为兼容开关 WithSortValidation(false)/WithPageNormalization(false)/WithListParams(false)——排序白名单校验与分页归一恒开（自定义绑定走 WithQueryBinder）"
-        },
         {
           "version": "v0.19.0",
           "line": "refactor!: 根模块嵌套化瘦身——render/hertztracer/hertzotel 三嵌套 + nns/tests 测试配套模块（2026-12-01 审计 R3 架构面，hertz#430，hertz#442；三嵌套 v0.1.0 同 train）——根 go.mod 114→54 行：摘 msgpack/opentracing/hertz-contrib/tracer/obs…"
@@ -1506,10 +1290,6 @@
       ],
       "breakingIndex": [
         {
-          "version": "v0.13.0",
-          "line": "BREAKING(chainmw): ToKitex/ServerContext 返回 endpoint.Middleware 并使用 endpoint.Endpoint（修复文档示例无法通过类型检查；删除未导出别名类型）"
-        },
-        {
           "version": "nacosgov/v0.2.0",
           "line": "refactor(nacosgov)!: ClientSuite.Close 收敛 Close(ctx) 契约（kitex#390，2026-12-01 审计 R1 生命周期签名违规；BREAKING——调用方 suite.Close() → suite.Close(ctx)，编译期暴露；ctx 语义：OrBackground 兜底 + 取消预检，内部 closer 链同步内存面不下传）+ 补齐…"
         },
@@ -1542,28 +1322,12 @@
       ],
       "breakingIndex": [
         {
-          "version": "v0.14.0",
-          "line": "BREAKING: Hook.After 返回 error、HookManager.After 返回聚合 error（After 失败/panic 不再静默丢弃）；safeRun 将 After 错误与任务错误 join（不截断后续 hook）；全仓 Hook 实现/测试/文档同步"
-        },
-        {
-          "version": "v0.13.0",
-          "line": "BREAKING: UnboundedConcurrency 由 0 改为显式非零哨兵 -1；NewAsync/NewParallel 对 maxProcs=0 或其他负值构造期 panic（零值不再隐式无界）"
-        },
-        {
-          "version": "v0.12.0",
-          "line": "BREAKING: Switch 构造期拒 nil（原 panic 形态改为 error 返回，构造失败不再中断进程）（#243）；feat(async): 无界并发档首跑 WARN + 显式 UnboundedConcurrency=0 常量，误用无界档不再静默；feat: 取消收尾宽限提为流程级 option WithCancelDrainGrace（#243）"
-        },
-        {
           "version": "v0.4.0",
           "line": "fix(async): 取消类错误豁免判据改测调用方 ctx——兄弟失败砍掉的任务不再记 Error:nil，报 context.Canceled 与「确实跑完」可区分；任务自身的超时错误不再被兄弟失败连带吞掉（#82）——此前四处判据测的是框架派生、会被框架在任务失败时 cancel 的 childCtx，退化成「此刻有没有兄弟失败过」，doc「绝不吞错」形态被吞；行为变更：RunAsyncW…"
         },
         {
           "version": "v0.4.0",
           "line": "**BREAKING** fix(hook): After 改按逆注册序执行——AOP 洋葱配对恢复，span/事务类嵌套 hook 不再交叉关闭（#84）——此前 Before 正序、After 也正序，外层 hook 的收尾先于内层执行（TracingHook 先关 span 导致 AuditHook 事件丢失/挂错 parent，事务型 hook 的 COMMIT 先于内层收尾）；文档原明…"
-        },
-        {
-          "version": "v0.3.7",
-          "line": "**BREAKING** fix(async): `RunAsync` 补取消兜底——外部 cancel/超时后 `Future.Wait` 不再假成功（[#35](https://github.com/oekit/workflow/issues/35)）——`Run` 完成路径有取消兜底（全部任务走 skip/豁免 ⇒ firstErr 为 nil ⇒ 返回 ctx.Err()，「假成功」已修…"
         },
         {
           "version": "v0.3.0",
