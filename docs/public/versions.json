@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-27T09:26:19Z",
+  "generatedAt": "2026-12-27T15:42:54Z",
   "org": "oekit",
   "modules": [
     {
       "module": "pkg",
-      "latest": "v0.93.0",
+      "latest": "v0.93.1",
       "nested": [],
       "matrixDeps": [],
       "breakingIndex": [
@@ -152,7 +152,7 @@
     },
     {
       "module": "logx",
-      "latest": "v0.19.1",
+      "latest": "v0.19.2",
       "nested": [
         {
           "path": "hertzlog",
@@ -255,7 +255,7 @@
     },
     {
       "module": "concurrency",
-      "latest": "v0.55.2",
+      "latest": "v0.55.3",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -326,7 +326,7 @@
     },
     {
       "module": "core",
-      "latest": "v0.25.2",
+      "latest": "v0.25.3",
       "nested": [
         {
           "path": "transport/hertzbridge",
@@ -445,7 +445,7 @@
     },
     {
       "module": "tracing",
-      "latest": "v0.11.1",
+      "latest": "v0.11.2",
       "nested": [
         {
           "path": "gormotel",
@@ -585,7 +585,7 @@
     },
     {
       "module": "gormx",
-      "latest": "v0.22.2",
+      "latest": "v0.22.4",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -761,7 +761,7 @@
     },
     {
       "module": "data",
-      "latest": "v0.32.1",
+      "latest": "v0.33.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -863,7 +863,7 @@
     },
     {
       "module": "httpx",
-      "latest": "v0.19.2",
+      "latest": "v0.20.1",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -987,7 +987,7 @@
       "nested": [
         {
           "path": "redis",
-          "latest": "v0.5.4",
+          "latest": "v0.5.5",
           "breakingIndex": [],
           "hostVersion": "v0.6.7"
         }
@@ -1461,7 +1461,7 @@
     },
     {
       "module": "kitex",
-      "latest": "v0.14.2",
+      "latest": "v0.15.0",
       "nested": [
         {
           "path": "cmd/thrift2openapi",
@@ -1574,7 +1574,7 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.18.6",
+      "tag": "v0.18.7",
       "modules": {
         "github.com/oekit/authx": "v0.25.1",
         "github.com/oekit/bootstrap": "v0.9.4",
@@ -1611,7 +1611,7 @@
         "github.com/oekit/nns": "v0.18.1",
         "github.com/oekit/nns-endpoint": "v0.7.0",
         "github.com/oekit/nns/nacos": "v0.3.0",
-        "github.com/oekit/pkg": "v0.92.0",
+        "github.com/oekit/pkg": "v0.93.0",
         "github.com/oekit/redisx": "v0.27.2",
         "github.com/oekit/registry": "v0.12.2",
         "github.com/oekit/registry/nacos": "v0.4.2",
