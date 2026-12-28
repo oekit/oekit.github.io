@@ -71,7 +71,7 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [logx/hlog](https://github.com/oekit/logx/tree/main/hlog): 基于 Hertz hlog 的 logx.Logger 实现（结构化 kv 降级为字符串拼接，输出格式与 Hertz hlog 对齐）
   - 安装：`go get github.com/oekit/logx/hlog@latest`
-  - 版本：`v0.3.1` · 对应父仓 `logx v0.19.1`
+  - 版本：`v0.3.2` · 对应父仓 `logx v0.20.0`
 
 - [logx/hertzlog](https://github.com/oekit/logx/tree/main/hertzlog): Hertz 日志后端桥接——logrus/zap/zerolog/slog 四后端各自实现 hlog.FullLogger（依赖隔离，logx 根包不引三方日志库）
   - 安装：`go get github.com/oekit/logx/hertzlog@latest`
@@ -147,7 +147,7 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [kitex/nacosgov](https://github.com/oekit/kitex/tree/main/nacosgov): Kitex 治理配置客户端（GovernanceConfig/NewClientSuite/NewServerSuite 全族，retry/rpc_timeout/circuit_breaker/limiter 四策略订阅）——nacos-sdk-go 重依赖隔离在此，kitex 框架仓根零 Nacos 依赖（2026-12-02 治理拆分，kitex#376；全矩阵零外部消费方，BREAKING 迁移=改 import 路径）
   - 安装：`go get github.com/oekit/kitex/nacosgov@latest`
-  - 版本：`v0.2.6` · 对应父仓 `kitex v0.15.1`
+  - 版本：`v0.2.7` · 对应父仓 `kitex v0.15.2`
 
 ## 场景安装行（复制即用）
 
