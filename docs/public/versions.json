@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-27T19:50:07Z",
+  "generatedAt": "2026-12-28T05:41:38Z",
   "org": "oekit",
   "modules": [
     {
       "module": "pkg",
-      "latest": "v0.93.2",
+      "latest": "v0.94.0",
       "nested": [],
       "matrixDeps": [],
       "breakingIndex": [
@@ -152,7 +152,7 @@
     },
     {
       "module": "logx",
-      "latest": "v0.19.3",
+      "latest": "v0.20.0",
       "nested": [
         {
           "path": "hertzlog",
@@ -167,7 +167,7 @@
         },
         {
           "path": "hlog",
-          "latest": "v0.3.1",
+          "latest": "v0.3.2",
           "breakingIndex": [
             {
               "version": "hlog/v0.3.0",
@@ -178,7 +178,7 @@
               "line": "BREAKING(std): NewStdLogger 统一为 (service, opts ...StdOption)——删除 NewStdLoggerWith 与变长 level ...Level 兼容形态；更新点用 WithStdLevel"
             }
           ],
-          "hostVersion": "v0.19.1"
+          "hostVersion": "v0.20.0"
         },
         {
           "path": "kitexlog",
@@ -255,7 +255,7 @@
     },
     {
       "module": "concurrency",
-      "latest": "v0.55.4",
+      "latest": "v0.55.5",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -326,7 +326,7 @@
     },
     {
       "module": "core",
-      "latest": "v0.25.4",
+      "latest": "v0.25.5",
       "nested": [
         {
           "path": "transport/hertzbridge",
@@ -368,7 +368,7 @@
     },
     {
       "module": "authx",
-      "latest": "v0.25.1",
+      "latest": "v0.26.0",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -419,7 +419,7 @@
     },
     {
       "module": "metrics",
-      "latest": "v0.8.2",
+      "latest": "v0.8.3",
       "nested": [],
       "matrixDeps": [
         "core"
@@ -585,7 +585,7 @@
     },
     {
       "module": "gormx",
-      "latest": "v0.22.6",
+      "latest": "v0.23.0",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -660,7 +660,7 @@
     },
     {
       "module": "redisx",
-      "latest": "v0.27.3",
+      "latest": "v0.27.4",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -863,7 +863,7 @@
     },
     {
       "module": "httpx",
-      "latest": "v0.20.2",
+      "latest": "v0.21.0",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1020,7 +1020,7 @@
     },
     {
       "module": "middleware",
-      "latest": "v0.34.4",
+      "latest": "v0.34.5",
       "nested": [],
       "matrixDeps": [
         "authx",
@@ -1092,7 +1092,7 @@
     },
     {
       "module": "nns",
-      "latest": "v0.18.2",
+      "latest": "v0.19.0",
       "nested": [
         {
           "path": "nacos",
@@ -1312,7 +1312,7 @@
     },
     {
       "module": "hertz",
-      "latest": "v0.22.6",
+      "latest": "v0.22.7",
       "nested": [
         {
           "path": "crudh",
@@ -1461,7 +1461,7 @@
     },
     {
       "module": "kitex",
-      "latest": "v0.15.1",
+      "latest": "v0.15.2",
       "nested": [
         {
           "path": "cmd/thrift2openapi",
@@ -1477,14 +1477,14 @@
         },
         {
           "path": "nacosgov",
-          "latest": "v0.2.6",
+          "latest": "v0.2.7",
           "breakingIndex": [
             {
               "version": "nacosgov/v0.2.0",
               "line": "refactor(nacosgov)!: ClientSuite.Close 收敛 Close(ctx) 契约（kitex#390，2026-12-01 审计 R1 生命周期签名违规；BREAKING——调用方 suite.Close() → suite.Close(ctx)，编译期暴露；ctx 语义：OrBackground 兜底 + 取消预检，内部 closer 链同步内存面不下传）+ 补齐…"
             }
           ],
-          "hostVersion": "v0.15.1"
+          "hostVersion": "v0.15.2"
         },
         {
           "path": "observability/tracing/instrumentation/kitexotel",
@@ -1533,7 +1533,7 @@
     },
     {
       "module": "workflow",
-      "latest": "v0.14.2",
+      "latest": "v0.14.3",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1574,54 +1574,54 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.18.9",
+      "tag": "v0.18.10",
       "modules": {
         "github.com/oekit/authx": "v0.25.1",
-        "github.com/oekit/bootstrap": "v0.9.4",
+        "github.com/oekit/bootstrap": "v0.9.5",
         "github.com/oekit/bootstrap/nacos": "v0.3.29",
         "github.com/oekit/bootstrap/obs": "v0.2.29",
-        "github.com/oekit/concurrency": "v0.55.3",
-        "github.com/oekit/core": "v0.25.3",
+        "github.com/oekit/concurrency": "v0.55.4",
+        "github.com/oekit/core": "v0.25.4",
         "github.com/oekit/core/transport/hertzbridge": "v0.1.2",
-        "github.com/oekit/data": "v0.33.0",
-        "github.com/oekit/etcdx": "v0.7.3",
-        "github.com/oekit/gormx": "v0.22.5",
-        "github.com/oekit/hertz": "v0.22.5",
+        "github.com/oekit/data": "v0.33.1",
+        "github.com/oekit/etcdx": "v0.7.4",
+        "github.com/oekit/gormx": "v0.22.6",
+        "github.com/oekit/hertz": "v0.22.6",
         "github.com/oekit/hertz/crudh": "v0.2.0",
         "github.com/oekit/hertz/health/redischeck": "v0.1.2",
         "github.com/oekit/hertz/hertzotel": "v0.1.4",
         "github.com/oekit/hertz/hertztracer": "v0.1.3",
         "github.com/oekit/hertz/render": "v0.1.3",
         "github.com/oekit/hertz/validatorh": "v0.2.0",
-        "github.com/oekit/httpx": "v0.20.1",
+        "github.com/oekit/httpx": "v0.20.2",
         "github.com/oekit/k8s": "v0.3.9",
         "github.com/oekit/kitex": "v0.15.1",
         "github.com/oekit/kitex/cmd/thrift2openapi": "v0.1.2",
         "github.com/oekit/kitex/istio": "v0.7.2",
         "github.com/oekit/kitex/nacosgov": "v0.2.6",
         "github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel": "v0.7.20",
-        "github.com/oekit/logx": "v0.19.2",
+        "github.com/oekit/logx": "v0.19.3",
         "github.com/oekit/logx/hertzlog": "v0.2.1",
         "github.com/oekit/logx/hlog": "v0.3.1",
         "github.com/oekit/logx/kitexlog": "v0.1.14",
         "github.com/oekit/logx/sink": "v0.1.4",
         "github.com/oekit/metrics": "v0.8.2",
-        "github.com/oekit/middleware": "v0.34.3",
-        "github.com/oekit/network": "v0.19.2",
-        "github.com/oekit/nns": "v0.18.1",
+        "github.com/oekit/middleware": "v0.34.4",
+        "github.com/oekit/network": "v0.19.3",
+        "github.com/oekit/nns": "v0.18.2",
         "github.com/oekit/nns-endpoint": "v0.7.0",
         "github.com/oekit/nns/nacos": "v0.3.0",
-        "github.com/oekit/pkg": "v0.93.1",
-        "github.com/oekit/redisx": "v0.27.2",
+        "github.com/oekit/pkg": "v0.93.2",
+        "github.com/oekit/redisx": "v0.27.3",
         "github.com/oekit/registry": "v0.12.2",
         "github.com/oekit/registry/nacos": "v0.4.2",
         "github.com/oekit/registry/nacosimpl": "v0.3.6",
-        "github.com/oekit/timertask": "v0.6.7",
-        "github.com/oekit/timertask/redis": "v0.5.5",
+        "github.com/oekit/timertask": "v0.6.8",
+        "github.com/oekit/timertask/redis": "v0.5.6",
         "github.com/oekit/tracing": "v0.11.2",
         "github.com/oekit/tracing/gormotel": "v0.1.1",
         "github.com/oekit/tracing/redisotel": "v0.1.1",
-        "github.com/oekit/workflow": "v0.14.1"
+        "github.com/oekit/workflow": "v0.14.2"
       }
     }
   ]
