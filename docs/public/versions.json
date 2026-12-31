@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-30T06:19:00Z",
+  "generatedAt": "2026-12-31T05:11:30Z",
   "org": "oekit",
   "modules": [
     {
       "module": "pkg",
-      "latest": "v0.94.3",
+      "latest": "v0.94.4",
       "nested": [],
       "matrixDeps": [],
       "breakingIndex": [
@@ -152,7 +152,7 @@
     },
     {
       "module": "logx",
-      "latest": "v0.20.1",
+      "latest": "v0.20.2",
       "nested": [
         {
           "path": "hertzlog",
@@ -167,7 +167,7 @@
         },
         {
           "path": "hlog",
-          "latest": "v0.3.2",
+          "latest": "v0.3.3",
           "breakingIndex": [
             {
               "version": "hlog/v0.3.0",
@@ -178,7 +178,7 @@
               "line": "BREAKING(std): NewStdLogger 统一为 (service, opts ...StdOption)——删除 NewStdLoggerWith 与变长 level ...Level 兼容形态；更新点用 WithStdLevel"
             }
           ],
-          "hostVersion": "v0.20.0"
+          "hostVersion": "v0.20.2"
         },
         {
           "path": "kitexlog",
@@ -255,7 +255,7 @@
     },
     {
       "module": "concurrency",
-      "latest": "v0.55.7",
+      "latest": "v0.55.8",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -326,7 +326,7 @@
     },
     {
       "module": "core",
-      "latest": "v0.25.5",
+      "latest": "v0.25.6",
       "nested": [
         {
           "path": "transport/hertzbridge",
@@ -368,7 +368,7 @@
     },
     {
       "module": "authx",
-      "latest": "v0.26.2",
+      "latest": "v0.26.3",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -501,7 +501,7 @@
     },
     {
       "module": "registry",
-      "latest": "v0.12.3",
+      "latest": "v0.12.4",
       "nested": [
         {
           "path": "nacos",
@@ -520,14 +520,14 @@
         },
         {
           "path": "nacosimpl",
-          "latest": "v0.3.7",
+          "latest": "v0.3.8",
           "breakingIndex": [
             {
               "version": "nacosimpl/v0.2.0",
               "line": "**BREAKING**（nacosimpl v0.2.0，0.x minor）删 nacosimpl.GetPodIP 纯转发零调用导出（registry#139）——全仓零引用，注册地址改走 registry.ParseAddr / registry.InfoFrom（回环/非法地址 fail-closed），nacos/doc.go 注册示例同步改写"
             }
           ],
-          "hostVersion": "v0.12.3"
+          "hostVersion": "v0.12.4"
         }
       ],
       "matrixDeps": [
@@ -863,7 +863,7 @@
     },
     {
       "module": "httpx",
-      "latest": "v0.21.2",
+      "latest": "v0.21.3",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -983,13 +983,13 @@
     },
     {
       "module": "timertask",
-      "latest": "v0.6.10",
+      "latest": "v0.6.11",
       "nested": [
         {
           "path": "redis",
-          "latest": "v0.5.7",
+          "latest": "v0.5.8",
           "breakingIndex": [],
-          "hostVersion": "v0.6.9"
+          "hostVersion": "v0.6.11"
         }
       ],
       "matrixDeps": [
@@ -1312,7 +1312,7 @@
     },
     {
       "module": "hertz",
-      "latest": "v0.22.8",
+      "latest": "v0.22.9",
       "nested": [
         {
           "path": "crudh",
@@ -1574,7 +1574,7 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.18.14",
+      "tag": "v0.18.15",
       "modules": {
         "github.com/oekit/authx": "v0.26.2",
         "github.com/oekit/bootstrap": "v0.9.6",
@@ -1593,7 +1593,7 @@
         "github.com/oekit/hertz/hertztracer": "v0.1.3",
         "github.com/oekit/hertz/render": "v0.1.3",
         "github.com/oekit/hertz/validatorh": "v0.2.0",
-        "github.com/oekit/httpx": "v0.21.1",
+        "github.com/oekit/httpx": "v0.21.2",
         "github.com/oekit/k8s": "v0.3.10",
         "github.com/oekit/kitex": "v0.15.3",
         "github.com/oekit/kitex/cmd/thrift2openapi": "v0.1.2",
@@ -1606,12 +1606,12 @@
         "github.com/oekit/logx/kitexlog": "v0.1.14",
         "github.com/oekit/logx/sink": "v0.1.4",
         "github.com/oekit/metrics": "v0.8.4",
-        "github.com/oekit/middleware": "v0.34.6",
+        "github.com/oekit/middleware": "v0.34.7",
         "github.com/oekit/network": "v0.19.4",
-        "github.com/oekit/nns": "v0.19.1",
+        "github.com/oekit/nns": "v0.19.2",
         "github.com/oekit/nns-endpoint": "v0.7.2",
         "github.com/oekit/nns/nacos": "v0.3.0",
-        "github.com/oekit/pkg": "v0.94.2",
+        "github.com/oekit/pkg": "v0.94.3",
         "github.com/oekit/redisx": "v0.27.6",
         "github.com/oekit/registry": "v0.12.3",
         "github.com/oekit/registry/nacos": "v0.4.2",
