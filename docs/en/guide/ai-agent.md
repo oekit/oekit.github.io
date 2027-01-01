@@ -20,7 +20,7 @@ Get humans and AI agents both using oekit correctly within 5 minutes: machine-re
 ```bash
 Need strings/slices/type conversion/time/IDs?
   └─ go get github.com/oekit/pkg     // foundation micro utilities (zero third-party dependencies; import on demand)
-  └─ go get github.com/oekit/authx   // identity & validation + non-cryptographic hashing (uidgen/validator/hash; formerly kitx)
+  └─ go get github.com/oekit/kitx   // identity & validation + non-cryptographic hashing (uidgen/validator/hash; reverted from authx on 2027-01-01)
 Error handling? For services use pkg/errors (BizError dual codes); for libraries use stdlib errors/%w + sentinels
 Need logging? ── github.com/oekit/logx      // WithService + Ctx* methods
 Sending HTTP requests?

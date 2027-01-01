@@ -41,7 +41,7 @@ Dependencies run strictly bottom-up — upper layers combine freely, lower layer
 | Data access | [gormx](https://github.com/oekit/gormx) · [redisx](https://github.com/oekit/redisx) · [etcdx](https://github.com/oekit/etcdx) · [data](https://github.com/oekit/data) · [timertask](https://github.com/oekit/timertask) |
 | Communication · Service governance | [httpx](https://github.com/oekit/httpx) · [nns-endpoint](https://github.com/oekit/nns-endpoint) · [network](https://github.com/oekit/network) · [nns](https://github.com/oekit/nns) · [registry](https://github.com/oekit/registry) |
 | Observability | [tracing](https://github.com/oekit/tracing) · [metrics](https://github.com/oekit/metrics) |
-| Foundation libraries | [pkg](https://github.com/oekit/pkg) (micro utilities) · [concurrency](https://github.com/oekit/concurrency) · [logx](https://github.com/oekit/logx) (unified logging facade) · [core](https://github.com/oekit/core) · [authx](https://github.com/oekit/authx) (identity & validation + hash, formerly kitx)|
+| Foundation libraries | [pkg](https://github.com/oekit/pkg) (micro utilities) · [concurrency](https://github.com/oekit/concurrency) · [logx](https://github.com/oekit/logx) (unified logging facade) · [core](https://github.com/oekit/core) · [kitx](https://github.com/oekit/kitx) (identity & validation + hash; reverted from authx on 2027-01-01)|
 
 Every module's GitHub README contains a copy-pasteable minimal example; inter-module dependencies are listed in each repo's "Matrix Overview" table.
 
@@ -52,7 +52,7 @@ Every module's GitHub README contains a copy-pasteable minimal example; inter-mo
 go get github.com/oekit/pkg@latest
 
 # Identity & validation
-go get github.com/oekit/authx@latest
+go get github.com/oekit/kitx@latest
 
 # Full HTTP stack
 go get github.com/oekit/middleware@latest github.com/oekit/hertz@latest
@@ -64,7 +64,7 @@ go get github.com/oekit/middleware@latest github.com/oekit/hertz@latest
 |---|---|
 | `git.enjoye.top/enjoydream/ekit/…` (monolith, frozen) | `github.com/oekit/…` |
 | `github.com/oekit/<micro>` (16 micro libraries) | `github.com/oekit/pkg/<micro>` |
-| `github.com/oekit/pkg/uidgen`, `github.com/oekit/pkg/validator` (split out in v0.10.0) | `github.com/oekit/authx/uidgen`, `github.com/oekit/authx/validator` |
+| `github.com/oekit/pkg/uidgen`, `github.com/oekit/pkg/validator` (split out in v0.10.0) | `github.com/oekit/kitx/uidgen`, `github.com/oekit/kitx/validator` |
 | `github.com/oekit/pkg/collectionx` (absorbed in pkg v0.9.0) | `github.com/oekit/pkg/container` |
 | `github.com/oekit/logx/shutdown` (alias, deprecated) | `github.com/oekit/core/lifecycle` |
 | `registry/registry`, `nns/nns`, `workflow/workflow`, `kitex/kitex`, `middleware/middleware`, `hertz/hertz` double-nested paths (flattened on 2026-10-17) | `github.com/oekit/<mod>` (module root) |

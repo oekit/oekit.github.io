@@ -79,7 +79,7 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 | Application configuration | `core/config` | `LoadBootstrap` (etc/ convention) / `LoadFile` (arbitrary path) / `Unmarshal` (byte source) share the same decoding pipeline; strict mode `WithStrict()` rejects unknown keys | `Unmarshal` is yaml-wins-over-env — call `ApplyEnvOverlay` for 12-factor semantics |
 | Zero-dependency embedded configuration | `pkg/config` | yaml subset parser + env override + required-field aggregate validation + sensitive-field Redact on dump | For full yaml/third-party capabilities choose core/config (pkg is the zero-dependency repo) |
 | Graceful shutdown | `core/lifecycle` (`bootstrap` composition root) | Manager: closer registration / Drain reference counting / per-job timeouts / panic isolation; shutdown order nns deregistration → server.Shutdown | Component Close uniformly `Close(ctx) error` + sync.Once idempotent |
-| ID generation / validation / hashing | `authx` (formerly kitx) | uidgen (Snowflake singleton + Extract metadata / RFC4122 v4); validator: failed validation Unwraps to BizError 400; hash is non-cryptographic, for cache keys | — |
+| ID generation / validation / hashing | `kitx` (renamed back from authx on 2027-01-01) | uidgen (Snowflake singleton + Extract metadata / RFC4122 v4); validator: failed validation Unwraps to BizError 400; hash is non-cryptographic, for cache keys | — |
 | Log backend bridging / file rotation | `logx/sink` · `logx/hlog` · `logx/hertzlog` · `logx/kitexlog` (nested modules, pull in as needed) | file/rotation/multi-target Sink; hlog bridges four backends logrus/zap/zerolog/slog; Kitex klog bridging | Guard against recursion: don't feed the hlog backend back into the framework bridge (kitexlog panic defense) |
 | Service registry & discovery / Nacos config | `registry` (+ nested `registry/nacos`·`registry/nacosimpl`), client facade `nns` | SPI-agnostic: Registrar/Discoverer/ConfigStore + registrymocks test doubles; heavy Nacos deps live in the nested modules | — |
 
@@ -117,7 +117,7 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 - Application configuration: `go get github.com/oekit/core`
 - Zero-dependency embedded configuration: `go get github.com/oekit/pkg github.com/oekit/core`
 - Graceful shutdown: `go get github.com/oekit/core github.com/oekit/bootstrap`
-- ID generation / validation / hashing: `go get github.com/oekit/authx`
+- ID generation / validation / hashing: `go get github.com/oekit/kitx`
 - Log backend bridging / file rotation: `go get github.com/oekit/logx`
 - Service registry & discovery / Nacos config: `go get github.com/oekit/registry github.com/oekit/nns`
 
@@ -158,7 +158,7 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 ### Layering & dependencies
 - Dependencies strictly bottom-up; reverse dependencies are forbidden; this repo's intra-matrix dependencies are in the README "Matrix Overview" table
 - Micro utilities live uniformly in `github.com/oekit/pkg`; before adding a basic utility to this repo, confirm pkg doesn't already have it
-- `pkg` is a **zero-third-party-dependency repo** (zero requires in go.mod, stdlib only, enforced by CI) — basic utilities needing third-party capabilities go into a separate repo (precedent: authx, formerly kitx)
+- `pkg` is a **zero-third-party-dependency repo** (zero requires in go.mod, stdlib only, enforced by CI) — basic utilities needing third-party capabilities go into a separate repo (precedent: kitx — renamed authx on 2026-11-23, renamed back to kitx on 2027-01-01)
 
 ### Error handling
 - Business errors (needing the BizCode/HTTPCode dual track, judgeable via As/Is) uniformly use
@@ -223,7 +223,7 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 | Module | One-liner | Details |
 |---|---|---|
 | [bootstrap](https://github.com/oekit/bootstrap) | Application lifecycle bootstrap — New(WithServiceName/WithShutdownTimeout/WithBeforeServe) + Run(fn) + healthz | `bootstrap/AGENTS.md` |
-| [hertz](https://github.com/oekit/hertz) | Hertz runtime integration (module root flattened) — log bridging, lifecycle, SSE/health/metrics, adapters, OTel, crudh/validatorh (based on authx… | `hertz/AGENTS.md` |
+| [hertz](https://github.com/oekit/hertz) | Hertz runtime integration (module root flattened) — log bridging, lifecycle, SSE/health/metrics, adapters, OTel, crudh/validatorh (based on kitx… | `hertz/AGENTS.md` |
 | [kitex](https://github.com/oekit/kitex) | Kitex ecosystem — log bridging, hot-reloaded governance, lifecycle, BizError bridging, kitexotel, istio (xDS dynamic circuit breaking, formerly the istio micro-repo, now folded in) | `kitex/AGENTS.md` |
 | [middleware](https://github.com/oekit/middleware) | Hertz standard middleware stack (module root mw, two-level directory flattened) + contrib bridges + hmw + SheddingMiddleware adaptive load shedding + chainmw… | `middleware/AGENTS.md` |
 | [workflow](https://github.com/oekit/workflow) | Composable workflow orchestration — serial/parallel/async/conditional branching + Hook AOP | `workflow/AGENTS.md` |
@@ -264,7 +264,7 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 | [concurrency](https://github.com/oekit/concurrency) | Concurrency & flow-control primitives (async/gopool/group/singleflight/progress/syncx/ratelimit/retry) + window sliding window… | `concurrency/AGENTS.md` |
 | [logx](https://github.com/oekit/logx) | Unified logging facade (swappable multi-backend + caller attribution; Sink moved to the nested module logx/sink, root package is pure stdlib) | `logx/AGENTS.md` |
 | [core](https://github.com/oekit/core) | Application infrastructure — governance schema, config loading (LoadBootstrap/LoadDotEnv/Get* family, default/env… | `core/AGENTS.md` |
-| [authx](https://github.com/oekit/authx) | Identity & validation (renamed from kitx on 2026-11-23 to eliminate the one-character-difference lookup confusion with the RPC framework repo kitex) — uidgen (Snowflake global singleton + Extract… | `authx/AGENTS.md` |
+| [kitx](https://github.com/oekit/kitx) | Identity & validation (renamed kitx → authx on 2026-11-23 to eliminate the one-character-difference lookup confusion with the RPC framework repo kitex; renamed back to kitx on 2027-01-01) — uidgen (Snowflake global singleton + Extract… | `kitx/AGENTS.md` |
 
 ### Nested modules (heavy-dependency isolation vehicles)
 

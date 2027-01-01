@@ -74,7 +74,7 @@ go get github.com/oekit/kitex github.com/oekit/nns github.com/oekit/nns-endpoint
 | 数据访问 | [gormx](https://github.com/oekit/gormx) · [redisx](https://github.com/oekit/redisx) · [etcdx](https://github.com/oekit/etcdx) · [data](https://github.com/oekit/data) · [timertask](https://github.com/oekit/timertask) | SQL/CRUD、Redis（锁续期/信号量/限流）、etcd（客户端/注册发现/分布式锁）、缓存编排 + 两级缓存、定时任务（可选可靠投递） |
 | 通信 · 服务治理 | [httpx](https://github.com/oekit/httpx) · [nns-endpoint](https://github.com/oekit/nns-endpoint) · [network](https://github.com/oekit/network) · [nns](https://github.com/oekit/nns) · [registry](https://github.com/oekit/registry) | HTTP 客户端（Selector 负载均衡含 p2c + codec 注册制 + 熔断重试 + net/http RoundTripper 桥接）、端点熔断、WS/NATS、服务治理、注册发现 + Nacos |
 | 可观测性 | [tracing](https://github.com/oekit/tracing) · [metrics](https://github.com/oekit/metrics) | OTel 链路、Prometheus 指标 |
-| 基础库 | [pkg](https://github.com/oekit/pkg) · [concurrency](https://github.com/oekit/concurrency) · [logx](https://github.com/oekit/logx) · [core](https://github.com/oekit/core) · [authx](https://github.com/oekit/authx)（原 kitx） | 微工具集（按需 import）、并发原语 + 三态熔断、统一日志门面（脱敏/slog 双向桥）、config/transport/chain/lifecycle 基建、标识与校验 + 非密码学哈希 |
+| 基础库 | [pkg](https://github.com/oekit/pkg) · [concurrency](https://github.com/oekit/concurrency) · [logx](https://github.com/oekit/logx) · [core](https://github.com/oekit/core) · [kitx](https://github.com/oekit/kitx)（2027-01-01 自 authx 改回 kitx） | 微工具集（按需 import）、并发原语 + 三态熔断、统一日志门面（脱敏/slog 双向桥）、config/transport/chain/lifecycle 基建、标识与校验 + 非密码学哈希 |
 
 > [!TIP] 提示
 > > **提示**：版本一律 `@latest`。每仓独立 SemVer，升级互不牵连。
@@ -106,7 +106,7 @@ go get github.com/oekit/kitex github.com/oekit/nns github.com/oekit/nns-endpoint
 | [`workflow`](https://github.com/oekit/workflow) | 5 | 1 | 轻 |
 | [`bootstrap`](https://github.com/oekit/bootstrap) | 7 | 2 | 轻 |
 | [`nns`](https://github.com/oekit/nns) | 8 | 2 | 轻 |
-| [`authx`](https://github.com/oekit/authx) | 12 | 9 | 中 |
+| [`kitx`](https://github.com/oekit/kitx) | 12 | 9 | 中 |
 | [`redisx`](https://github.com/oekit/redisx) | 17 | 13 | 中 |
 | [`timertask/redis`](https://github.com/oekit/timertask/redis) | 18 | 13 | 中 |
 | [`network`](https://github.com/oekit/network) | 20 | 15 | 中 |
