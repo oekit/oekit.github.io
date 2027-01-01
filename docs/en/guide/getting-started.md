@@ -74,7 +74,7 @@ Dependencies run strictly bottom-up — upper layers combine freely, lower layer
 | Data access | [gormx](https://github.com/oekit/gormx) · [redisx](https://github.com/oekit/redisx) · [etcdx](https://github.com/oekit/etcdx) · [data](https://github.com/oekit/data) · [timertask](https://github.com/oekit/timertask) | SQL/CRUD, Redis (lock renewal/semaphore/rate limiting), etcd (client/service registry & discovery/distributed lock), cache orchestration + two-level cache, scheduled tasks (optional reliable delivery) |
 | Communication · Service governance | [httpx](https://github.com/oekit/httpx) · [nns-endpoint](https://github.com/oekit/nns-endpoint) · [network](https://github.com/oekit/network) · [nns](https://github.com/oekit/nns) · [registry](https://github.com/oekit/registry) | HTTP client (Selector load balancing including p2c + registry-based codec + circuit breaker & retry + net/http RoundTripper bridging), endpoint circuit breaker, WS/NATS, service governance, service registry & discovery + Nacos |
 | Observability | [tracing](https://github.com/oekit/tracing) · [metrics](https://github.com/oekit/metrics) | OTel tracing, Prometheus metrics |
-| Foundation libraries | [pkg](https://github.com/oekit/pkg) · [concurrency](https://github.com/oekit/concurrency) · [logx](https://github.com/oekit/logx) · [core](https://github.com/oekit/core) · [authx](https://github.com/oekit/authx) (formerly kitx) | Micro utilities (import on demand), concurrency primitives + three-state circuit breaker, unified logging facade (redaction/two-way slog bridge), config/transport/chain/lifecycle building blocks, identity & validation + non-cryptographic hashing |
+| Foundation libraries | [pkg](https://github.com/oekit/pkg) · [concurrency](https://github.com/oekit/concurrency) · [logx](https://github.com/oekit/logx) · [core](https://github.com/oekit/core) · [kitx](https://github.com/oekit/kitx) (reverted from authx on 2027-01-01) | Micro utilities (import on demand), concurrency primitives + three-state circuit breaker, unified logging facade (redaction/two-way slog bridge), config/transport/chain/lifecycle building blocks, identity & validation + non-cryptographic hashing |
 
 > [!TIP] Tip
 > > **Tip**: always use `@latest` for versions. Each repo carries independent SemVer; upgrades are never coupled.
@@ -106,7 +106,7 @@ refreshed with the weekly matrix audit.
 | [`workflow`](https://github.com/oekit/workflow) | 5 | 1 | light |
 | [`bootstrap`](https://github.com/oekit/bootstrap) | 7 | 2 | light |
 | [`nns`](https://github.com/oekit/nns) | 8 | 2 | light |
-| [`authx`](https://github.com/oekit/authx) | 12 | 9 | medium |
+| [`kitx`](https://github.com/oekit/kitx) | 12 | 9 | medium |
 | [`redisx`](https://github.com/oekit/redisx) | 17 | 13 | medium |
 | [`timertask/redis`](https://github.com/oekit/timertask/redis) | 18 | 13 | medium |
 | [`network`](https://github.com/oekit/network) | 20 | 15 | medium |

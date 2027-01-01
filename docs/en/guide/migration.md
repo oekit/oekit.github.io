@@ -10,7 +10,8 @@ Migrating from the ekit monolith to oekit: path mapping, API changes, version co
 |---|---|---|
 | git.enjoye.top/enjoydream/ekit/ | `github.com/oekit/<module>` | Monolith frozen, security fixes only |
 | github.com/oekit/ (16 micro libs) | github.com/oekit/pkg/ | Micro-repos deleted; old versions still resolve via proxy cache |
-| github.com/oekit/pkg/uidgen · validator | github.com/oekit/authx/uidgen · validator | Split 2026-10-17 (pkg v0.10.0, BREAKING; split into kitx at the time, later renamed authx); package names and behavior contracts unchanged |
+| github.com/oekit/pkg/uidgen · validator | github.com/oekit/kitx/uidgen · validator | Split 2026-10-17 (pkg v0.10.0, BREAKING; split into kitx, renamed authx on 2026-11-23, renamed back to kitx on 2027-01-01); package names and behavior contracts unchanged |
+| github.com/oekit/authx (module) | github.com/oekit/kitx | Renamed back to kitx on 2027-01-01 (BREAKING since v0.27.0: change import prefix and bump require to v0.27.0; the old module path is frozen at v0.26.4) |
 | github.com/oekit/redis | github.com/oekit/redisx | Renamed 2026-10-16 (removes go-redis package name clash); legacy path redirect ≤ v0.4.0 |
 | github.com/oekit/gorm | github.com/oekit/gormx | Renamed 2026-10-16 (avoids confusion with gorm.io/gorm); legacy path redirect ≤ v0.2.1 |
 
@@ -194,7 +195,7 @@ changes when upgrading to recent versions:
 
 | Legacy (early oekit) | New | Version |
 |---|---|---|
-| `github.com/oekit/pkg/uidgen` · `pkg/validator` | `github.com/oekit/authx/uidgen` · `authx/validator` | pkg v0.10.0 (BREAKING, mechanical import replacement; split into kitx at the time, later renamed authx) |
+| `github.com/oekit/pkg/uidgen` · `pkg/validator` | `github.com/oekit/kitx/uidgen` · `kitx/validator` | pkg v0.10.0 (BREAKING, mechanical import replacement; split into kitx, renamed authx on 2026-11-23, renamed back to kitx on 2027-01-01) |
 | `github.com/oekit/pkg/collectionx` | `github.com/oekit/pkg/container` | pkg v0.9.0 (type names/signatures unchanged) |
 | `github.com/oekit/logx/shutdown` | `github.com/oekit/core/lifecycle` | logx v0.5.0 deprecated alias (the real Manager lives in core, zero external deps) |
 | `httpx.WithBalance(strategy)` / `loadbalance.Balancer` family | `httpx.WithSelector(sel)` / `loadbalance.NewSelector("roundrobin")`; `NewConsistentHashBalance` → `NewConsistentHashSelector`; `WeightedResolver` → `InstanceResolver` | httpx v0.4.0 (BREAKING, no compatibility path; since v0.5.0 Selector also has a p2c adaptive policy) |
@@ -225,7 +226,7 @@ changes when upgrading to recent versions:
 | pkg | v0.14.0 | registry | v0.4.1 |
 | concurrency | v0.16.0 | timertask | v0.1.9 |
 | logx | v0.7.0 | nns / nns-endpoint | v0.4.1 / v0.2.3 |
-| core / authx | v0.9.1 / v0.2.0 | middleware | v0.11.0 |
+| core / kitx | v0.9.1 / v0.2.0 | middleware | v0.11.0 |
 | metrics / tracing | v0.1.7 / v0.2.2 | gormx / redisx / data | v0.6.0 / v0.9.0 / v0.14.0 |
 | httpx | v0.6.1 | bootstrap | v0.6.2 |
 | hertz / kitex | v0.7.0 / v0.6.2 | workflow / kitex-examples | v0.3.1 / v0.1.17 |
@@ -240,4 +241,4 @@ machine-readable live matrix see [versions.json](/versions.json).
 
 - ekit monolith (git.enjoye.top) — frozen, full history and architecture docs (docs/PLATFORM_CONTRACT.md)
 - oekit/observability — dissolved in Round-2 (repo deleted): logx→oekit/logx, metrics→oekit/metrics, tracing→oekit/tracing
-- oekit/{errors,validator,stringx,slicex,enumx,convert,encoding,jsonrepair,httpjson,mathx,pathx,pagination,ptrx,timex,uidgen,cache} — Round-4 micro libs, folded into oekit/pkg (repos deleted; uidgen/validator were split out again to oekit/kitx in pkg v0.10.0, now oekit/authx)
+- oekit/{errors,validator,stringx,slicex,enumx,convert,encoding,jsonrepair,httpjson,mathx,pathx,pagination,ptrx,timex,uidgen,cache} — Round-4 micro libs, folded into oekit/pkg (repos deleted; uidgen/validator were split out again to oekit/kitx in pkg v0.10.0, renamed oekit/authx on 2026-11-23, renamed back to oekit/kitx on 2027-01-01)

@@ -105,7 +105,7 @@
   <text x="64" y="1143" font-size="15" font-weight="600" fill="#343A40">core</text>
   <text x="64" y="1166" font-size="11.5" fill="#6B7280">config · transport/chain · lifecycle</text>
   <rect x="316" y="1116" width="150" height="72" rx="8" fill="#FFFFFF" stroke="#CED4DA"/>
-  <text x="332" y="1143" font-size="15" font-weight="600" fill="#343A40">authx</text>
+  <text x="332" y="1143" font-size="15" font-weight="600" fill="#343A40">kitx</text>
   <text x="332" y="1166" font-size="11.5" fill="#6B7280">UUID/雪花 · 校验门面</text>
   <line x1="269" y1="348" x2="285" y2="348" stroke="#4C6EF5" stroke-width="1.5" marker-end="url(#arr-blue)"/>
   <path d="M 773 310 C 673 299, 492 299, 352 310" fill="none" stroke="#4C6EF5" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr-blue)"/>
