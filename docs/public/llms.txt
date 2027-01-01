@@ -119,11 +119,11 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 
 - [hertz/crudh](https://github.com/oekit/hertz/tree/main/crudh): 框架无关 CRUD Service 的 hertz HTTP handler 适配（gormx/crud 消费）——gorm/gormx 重依赖隔离在此，hertz 框架仓根零数据层依赖（2026-11-29 治理拆分，hertz#401）
   - 安装：`go get github.com/oekit/hertz/crudh@latest`
-  - 版本：`v0.2.1` · 对应父仓 `hertz v0.23.0`
+  - 版本：`v0.2.2` · 对应父仓 `hertz v0.24.0`
 
 - [hertz/health/redischeck](https://github.com/oekit/hertz/tree/main/health/redischeck): go-redis 健康检查器（Degraded 软依赖口径）——go-redis 重依赖隔离在此，hertz 框架仓根零 Redis 依赖（2026-11-29 治理拆分，hertz#401；包级隔离自 #216 起升级为模块级）
   - 安装：`go get github.com/oekit/hertz/health/redischeck@latest`
-  - 版本：`v0.1.3` · 对应父仓 `hertz v0.23.0`
+  - 版本：`v0.1.4` · 对应父仓 `hertz v0.24.0`
 
 - [hertz/render](https://github.com/oekit/hertz/tree/main/render): 业务 Render 实现（CSV/JSONRPC/MessagePack）——msgpack 序列化重依赖隔离在此，hertz 框架仓根零 msgpack 依赖（2026-12-02 治理拆分，hertz#430）
   - 安装：`go get github.com/oekit/hertz/render@latest`
