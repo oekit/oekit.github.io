@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T14:54:00Z",
+  "generatedAt": "2027-01-01T15:17:12Z",
   "org": "oekit",
   "modules": [
     {
@@ -1324,20 +1324,20 @@
       "nested": [
         {
           "path": "crudh",
-          "latest": "v0.2.1",
+          "latest": "v0.2.2",
           "breakingIndex": [
             {
               "version": "crudh/v0.2.0",
               "line": "BREAKING(crudh): 删除旧行为兼容开关 WithSortValidation(false)/WithPageNormalization(false)/WithListParams(false)——排序白名单校验与分页归一恒开（自定义绑定走 WithQueryBinder）"
             }
           ],
-          "hostVersion": "v0.23.0"
+          "hostVersion": "v0.24.0"
         },
         {
           "path": "health/redischeck",
-          "latest": "v0.1.3",
+          "latest": "v0.1.4",
           "breakingIndex": [],
-          "hostVersion": "v0.23.0"
+          "hostVersion": "v0.24.0"
         },
         {
           "path": "hertzotel",
@@ -1583,7 +1583,7 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.20.2",
+      "tag": "v0.20.3",
       "modules": {
         "github.com/oekit/bootstrap": "v0.9.7",
         "github.com/oekit/bootstrap/nacos": "v0.3.30",
@@ -1594,7 +1594,7 @@
         "github.com/oekit/data": "v0.33.2",
         "github.com/oekit/etcdx": "v0.7.5",
         "github.com/oekit/gormx": "v0.24.1",
-        "github.com/oekit/hertz": "v0.23.0",
+        "github.com/oekit/hertz": "v0.24.0",
         "github.com/oekit/hertz/crudh": "v0.2.1",
         "github.com/oekit/hertz/health/redischeck": "v0.1.3",
         "github.com/oekit/hertz/hertzotel": "v0.1.5",
@@ -1613,7 +1613,7 @@
         "github.com/oekit/logx/kitexlog": "v0.1.16",
         "github.com/oekit/logx/sink": "v0.1.5",
         "github.com/oekit/metrics": "v0.8.5",
-        "github.com/oekit/middleware": "v0.34.8",
+        "github.com/oekit/middleware": "v0.35.0",
         "github.com/oekit/network": "v0.19.5",
         "github.com/oekit/nns": "v0.19.3",
         "github.com/oekit/nns-endpoint": "v0.7.3",
