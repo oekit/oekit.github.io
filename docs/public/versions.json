@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2027-01-01T10:02:22Z",
+  "generatedAt": "2027-01-01T14:17:20Z",
   "org": "oekit",
   "modules": [
     {
       "module": "pkg",
-      "latest": "v0.94.4",
+      "latest": "v0.95.0",
       "nested": [],
       "matrixDeps": [],
       "breakingIndex": [
@@ -367,14 +367,18 @@
       ]
     },
     {
-      "module": "authx",
-      "latest": "v0.26.4",
+      "module": "kitx",
+      "latest": "v0.27.0",
       "nested": [],
       "matrixDeps": [
         "logx",
         "pkg"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.27.0",
+          "line": "BREAKING: 仓与 module 路径自 authx 改回 kitx（反向 2026-11-23 的 kitx→authx 改名）——go.mod module 与全部 import/文档同步；旧 module 路径 github.com/oekit/authx 冻结在 v0.26.4，消费方须改 import 前缀与 require 并抬到 v0.27.0"
+        },
         {
           "version": "v0.22.0",
           "line": "BREAKING(validator): 删除 VarValidatorWithName 可选接口回退——ValidateVarNamed 并入 Validator 必需接口（字段名退化为 \"value\" 的兼容路径删除）"
@@ -585,7 +589,7 @@
     },
     {
       "module": "gormx",
-      "latest": "v0.24.0",
+      "latest": "v0.24.1",
       "nested": [],
       "matrixDeps": [
         "logx",
@@ -1571,7 +1575,7 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.20.0",
+      "tag": "v0.20.1",
       "modules": {
         "github.com/oekit/authx": "v0.26.4",
         "github.com/oekit/bootstrap": "v0.9.7",
@@ -1582,7 +1586,7 @@
         "github.com/oekit/core/transport/hertzbridge": "v0.1.4",
         "github.com/oekit/data": "v0.33.2",
         "github.com/oekit/etcdx": "v0.7.5",
-        "github.com/oekit/gormx": "v0.23.3",
+        "github.com/oekit/gormx": "v0.24.0",
         "github.com/oekit/hertz": "v0.23.0",
         "github.com/oekit/hertz/crudh": "v0.2.1",
         "github.com/oekit/hertz/health/redischeck": "v0.1.3",
