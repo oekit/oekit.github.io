@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T09:32:11Z",
+  "generatedAt": "2027-01-01T09:51:10Z",
   "org": "oekit",
   "modules": [
     {
@@ -585,7 +585,7 @@
     },
     {
       "module": "gormx",
-      "latest": "v0.23.3",
+      "latest": "v0.24.0",
       "nested": [],
       "matrixDeps": [
         "logx",
