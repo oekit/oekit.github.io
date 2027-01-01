@@ -281,7 +281,6 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 | registry | `nacos` | Nacos client facade — Bootstrap config, client factory and config loading (implements core/config.ConfigSource; pairs with ConfigWatcher for hot reload) | `go get github.com/oekit/registry/nacos@latest` |
 | kitex | `observability/tracing/instrumentation/kitexotel` | Kitex OpenTelemetry tracing integration — client/server suite + metainfo passthrough (the heavy obs-opentelemetry dependency is isolated here; the kitex root repo returns to zero… | `go get github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel@latest` |
 | kitex | `istio` | Kitex xDS / Proxyless / Istio integration bridge — xDS resource manager + dynamic circuit breaking (the heavy kitex-contrib/xds dependency is isolated here; the kitex root repo returns to zero apache/thrift) | `go get github.com/oekit/kitex/istio@latest` |
-| kitex | `cmd/thrift2openapi` | thrift IDL (api.* annotation system) → OpenAPI 3.0 document generator (real thriftgo parser, ready to use after go install) — replaces hand-rolled regex per service… | `go get github.com/oekit/kitex/cmd/thrift2openapi@latest` |
 
 > Module source of truth: [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.py);
 > machine-readable index: [llms.txt](/llms.txt) · version matrix: [versions.json](/versions.json)

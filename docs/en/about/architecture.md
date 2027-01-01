@@ -4,7 +4,7 @@ title: Architecture Overview
 
 # Architecture Overview
 
-oekit consists of 23 independently released root modules + 23 nested modules + 1 BOM umbrella repo = 47 release units (independent SemVer + independent CI per repo). Dependencies run **strictly bottom-up**: upper layers combine freely, lower layers never depend upward, and the full matrix is acyclic.
+oekit consists of 23 independently released root modules + 21 nested modules + 1 BOM umbrella repo = 45 release units (independent SemVer + independent CI per repo). Dependencies run **strictly bottom-up**: upper layers combine freely, lower layers never depend upward, and the full matrix is acyclic.
 
 ![oekit module matrix · architecture overview](/architecture.svg)
 
