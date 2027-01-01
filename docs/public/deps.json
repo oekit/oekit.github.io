@@ -2466,28 +2466,6 @@
       ]
     },
     {
-      "unit": "kitex/cmd/thrift2openapi",
-      "module": "github.com/oekit/kitex/cmd/thrift2openapi",
-      "ok": true,
-      "consumerModules": 11,
-      "thirdParty": 9,
-      "thirdPartyList": [
-        "github.com/bytedance/gopkg",
-        "github.com/cloudwego/gopkg",
-        "github.com/cloudwego/thriftgo",
-        "github.com/dlclark/regexp2",
-        "golang.org/x/sync",
-        "golang.org/x/sys",
-        "golang.org/x/text",
-        "gopkg.in/check.v1",
-        "gopkg.in/yaml.v3"
-      ],
-      "ownModules": [
-        "github.com/oekit/kitex/cmd/thrift2openapi",
-        "github.com/oekit/pkg"
-      ]
-    },
-    {
       "unit": "tracing/gormotel",
       "module": "github.com/oekit/tracing/gormotel",
       "ok": true,
@@ -2814,61 +2792,6 @@
         "github.com/oekit/pkg",
         "github.com/oekit/registry",
         "github.com/oekit/tracing"
-      ]
-    },
-    {
-      "unit": "hertz/validatorh",
-      "module": "github.com/oekit/hertz/validatorh",
-      "ok": true,
-      "consumerModules": 44,
-      "thirdParty": 40,
-      "thirdPartyList": [
-        "github.com/bytedance/gopkg",
-        "github.com/bytedance/sonic",
-        "github.com/bytedance/sonic/loader",
-        "github.com/cloudwego/base64x",
-        "github.com/cloudwego/gopkg",
-        "github.com/cloudwego/hertz",
-        "github.com/cloudwego/netpoll",
-        "github.com/davecgh/go-spew",
-        "github.com/fsnotify/fsnotify",
-        "github.com/gabriel-vasile/mimetype",
-        "github.com/go-playground/assert/v2",
-        "github.com/go-playground/locales",
-        "github.com/go-playground/universal-translator",
-        "github.com/go-playground/validator/v10",
-        "github.com/golang-jwt/jwt/v5",
-        "github.com/golang/protobuf",
-        "github.com/google/go-cmp",
-        "github.com/klauspost/cpuid/v2",
-        "github.com/ledongthuc/pdf",
-        "github.com/leodido/go-urn",
-        "github.com/pmezard/go-difflib",
-        "github.com/stretchr/objx",
-        "github.com/stretchr/testify",
-        "github.com/tidwall/gjson",
-        "github.com/tidwall/match",
-        "github.com/tidwall/pretty",
-        "github.com/twitchyliquid64/golang-asm",
-        "golang.org/x/arch",
-        "golang.org/x/crypto",
-        "golang.org/x/mod",
-        "golang.org/x/net",
-        "golang.org/x/sync",
-        "golang.org/x/sys",
-        "golang.org/x/term",
-        "golang.org/x/text",
-        "golang.org/x/tools",
-        "google.golang.org/protobuf",
-        "gopkg.in/check.v1",
-        "gopkg.in/yaml.v3",
-        "rsc.io/pdf"
-      ],
-      "ownModules": [
-        "github.com/oekit/authx",
-        "github.com/oekit/hertz/validatorh",
-        "github.com/oekit/logx",
-        "github.com/oekit/pkg"
       ]
     },
     {

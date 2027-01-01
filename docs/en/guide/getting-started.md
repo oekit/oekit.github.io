@@ -107,7 +107,6 @@ refreshed with the weekly matrix audit.
 | [`bootstrap`](https://github.com/oekit/bootstrap) | 7 | 2 | light |
 | [`nns`](https://github.com/oekit/nns) | 8 | 2 | light |
 | [`authx`](https://github.com/oekit/authx) | 12 | 9 | medium |
-| [`kitex/cmd/thrift2openapi`](https://github.com/oekit/kitex/cmd/thrift2openapi) | 11 | 9 | medium |
 | [`redisx`](https://github.com/oekit/redisx) | 17 | 13 | medium |
 | [`timertask/redis`](https://github.com/oekit/timertask/redis) | 18 | 13 | medium |
 | [`network`](https://github.com/oekit/network) | 20 | 15 | medium |
@@ -119,7 +118,6 @@ refreshed with the weekly matrix audit.
 | [`gormx`](https://github.com/oekit/gormx) | 34 | 31 | heavy |
 | [`hertz/hertztracer`](https://github.com/oekit/hertz/hertztracer) | 37 | 35 | heavy |
 | [`tracing/gormotel`](https://github.com/oekit/tracing/gormotel) | 40 | 38 | heavy |
-| [`hertz/validatorh`](https://github.com/oekit/hertz/validatorh) | 44 | 40 | heavy |
 | [`logx/kitexlog`](https://github.com/oekit/logx/kitexlog) | 44 | 42 | heavy |
 | [`logx/hertzlog`](https://github.com/oekit/logx/hertzlog) | 45 | 44 | heavy |
 | [`metrics`](https://github.com/oekit/metrics) | 53 | 50 | heavy |

@@ -50,12 +50,14 @@ Migrating from the ekit monolith to oekit: path mapping, API changes, version co
 > etc. are **standalone nested modules** (with their own tags), not leftovers of two-level
 > directories.
 >
-> **The full matrix has 15 nested modules** (each released independently; the import path is the
+> **The full matrix has 21 nested modules** (each released independently; the import path is the
 > module path): `bootstrap/nacos`, `bootstrap/obs`, `logx/sink`, `logx/hlog`, `logx/hertzlog`,
 > `logx/kitexlog`, `timertask/redis`, `registry/nacosimpl`, `registry/nacos`,
 > `kitex/observability/tracing/instrumentation/kitexotel`, `kitex/istio`,
-> `kitex/cmd/thrift2openapi`, `tracing/gormotel`, `tracing/redisotel`,
-> `core/transport/hertzbridge` (the last three from the 2026-11-28 governance split). They are
+> `tracing/gormotel`, `tracing/redisotel`, `core/transport/hertzbridge`,
+> `hertz/crudh`, `hertz/health/redischeck`.
+> (`kitex/cmd/thrift2openapi` and `hertz/validatorh` were folded back into their root modules in
+> 2027-01 — merge adds 0 dependency modules and import paths stay unchanged.) They are
 > the vehicle for **dependency isolation** —
 > a consumer that only imports the root module is not pulled into these heavy dependencies
 > (`logx/sink` isolates lumberjack, `bootstrap/nacos` isolates ~50 Alibaba Cloud SDKs,
