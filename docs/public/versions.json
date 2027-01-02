@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T11:41:22Z",
+  "generatedAt": "2027-01-02T14:19:40Z",
   "org": "oekit",
   "modules": [
     {
@@ -255,13 +255,24 @@
     },
     {
       "module": "concurrency",
-      "latest": "v0.55.9",
-      "nested": [],
+      "latest": "v0.56.0",
+      "nested": [
+        {
+          "path": "timertask/redis",
+          "latest": "v0.1.0",
+          "breakingIndex": [],
+          "hostVersion": "v0.56.0"
+        }
+      ],
       "matrixDeps": [
         "logx",
         "pkg"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.56.0",
+          "line": "BREAKING：`timertask` 并回 `concurrency`——作为 `concurrency/timertask` 子包（`timertask/cron`、`timertask/local`、`timertask/internal/*` 同迁，import 前缀 `github.com/oekit/timertask` → `github.com/oekit/concurrenc…"
+        },
         {
           "version": "v0.55.0",
           "line": "BREAKING(gopool): Go/CtxGo(nil) 返回 ErrNilTask，不再泄漏 WaitGroup 计数导致 Close 挂死；内部 wake 标志独立、nil ctx 归一"
@@ -326,7 +337,7 @@
     },
     {
       "module": "core",
-      "latest": "v0.25.7",
+      "latest": "v0.26.0",
       "nested": [
         {
           "path": "transport/hertzbridge",
@@ -336,10 +347,15 @@
         }
       ],
       "matrixDeps": [
+        "concurrency",
         "logx",
         "pkg"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.26.0",
+          "line": "**BREAKING**：workflow 并回 core——github.com/oekit/workflow → github.com/oekit/core/workflow（API/行为逐字不变，仅 import 前缀变化；旧顶层模块冻结在 v0.14.4，不再发版）；core 新增第一方依赖 concurrency（core#425）"
+        },
         {
           "version": "v0.24.0",
           "line": "BREAKING(lifecycle): AddResourceTimeout 并入 App 接口，删除 ResourceAdderWithTimeout 与 AddResourceWithTimeout 兼容回退（回退静默忽略逐资源预算）"
@@ -509,8 +525,12 @@
       "nested": [
         {
           "path": "nacos",
-          "latest": "v0.4.3",
+          "latest": "v0.5.0",
           "breakingIndex": [
+            {
+              "version": "nacos/v0.5.0",
+              "line": "BREAKING：registry/nacosimpl 并回 registry/nacos——作为 registry/nacos/nacosimpl 子包（import 路径改为 github.com/oekit/registry/nacos/nacosimpl，包名仍为 nacos，API 与行为逐字不变；旧嵌套模块 registry/nacosimpl 冻结在 v0.3.10 不再发版）（#…"
+            },
             {
               "version": "nacos/v0.4.0",
               "line": "**BREAKING**：`LoadAndMerge` 增加 `ctx context.Context` 首参（registry#319）——配置**首读**退避重试（首读失败不再永久回落本地配置），重试/取消跟随调用方 ctx；同步收窄：ConfigSource.Read 恢复单次读（退避只在加载面）。调用方迁移：传入启动 ctx（`nacos.LoadAndMerge(ctx, client…"
@@ -518,17 +538,6 @@
             {
               "version": "nacos/v0.1.7",
               "line": "fix(nacos): Group 空值统一回填 `DEFAULT_GROUP` + Listen/Watch 失败可感知（[#51](https://github.com/oekit/registry/issues/51)、[#53](https://github.com/oekit/registry/issues/53)）——文档与 yaml 注释宣称的 Group 默认值此前从未被应用：G…"
-            }
-          ],
-          "hostVersion": "v0.12.4"
-        },
-        {
-          "path": "nacosimpl",
-          "latest": "v0.3.10",
-          "breakingIndex": [
-            {
-              "version": "nacosimpl/v0.2.0",
-              "line": "**BREAKING**（nacosimpl v0.2.0，0.x minor）删 nacosimpl.GetPodIP 纯转发零调用导出（registry#139）——全仓零引用，注册地址改走 registry.ParseAddr / registry.InfoFrom（回环/非法地址 fail-closed），nacos/doc.go 注册示例同步改写"
             }
           ],
           "hostVersion": "v0.12.4"
@@ -541,6 +550,10 @@
         "pkg"
       ],
       "breakingIndex": [
+        {
+          "version": "nacos/v0.5.0",
+          "line": "BREAKING：registry/nacosimpl 并回 registry/nacos——作为 registry/nacos/nacosimpl 子包（import 路径改为 github.com/oekit/registry/nacos/nacosimpl，包名仍为 nacos，API 与行为逐字不变；旧嵌套模块 registry/nacosimpl 冻结在 v0.3.10 不再发版）（#…"
+        },
         {
           "version": "v0.12.0",
           "line": "BREAKING(netutil): ParseAddr 的 GetPodIP 兜底改为错误传播（core v0.24.0 GetPodIP 改 (string, error) 且不再回退 127.0.0.1），取不到本机 IP 时 fail-closed 返回错误"
@@ -558,8 +571,16 @@
           "line": "**BREAKING**（nacosimpl v0.2.0，0.x minor）删 nacosimpl.GetPodIP 纯转发零调用导出（registry#139）——全仓零引用，注册地址改走 registry.ParseAddr / registry.InfoFrom（回环/非法地址 fail-closed），nacos/doc.go 注册示例同步改写"
         },
         {
+          "version": "v0.5.15",
+          "line": "**BREAKING**（nacosimpl v0.2.0，0.x minor）删 nacosimpl.GetPodIP 纯转发零调用导出（registry#139）——全仓零引用，注册地址改走 registry.ParseAddr / registry.InfoFrom（回环/非法地址 fail-closed），nacos/doc.go 注册示例同步改写"
+        },
+        {
           "version": "nacos/v0.1.7",
           "line": "fix(nacos): Group 空值统一回填 `DEFAULT_GROUP` + Listen/Watch 失败可感知（[#51](https://github.com/oekit/registry/issues/51)、[#53](https://github.com/oekit/registry/issues/53)）——文档与 yaml 注释宣称的 Group 默认值此前从未被应用：G…"
+        },
+        {
+          "version": "v0.5.0",
+          "line": "Nacos 实现拆成嵌套模块 registry/nacosimpl 与 registry/nacos——根仓回归零第三方依赖（实测 nacos-sdk-go/v2 单独引入即拖 63 个第三方模块，不隔离时只要 SPI 接口的消费方也被连带拖入）；import 路径不变，消费方需在 go.mod 里补 go get github.com/oekit/registry/nacosimpl"
         },
         {
           "version": "v0.4.0",
@@ -982,43 +1003,6 @@
         {
           "version": "v0.7.11",
           "line": "fix(nats): RequestJSON 的 ctx 移至首参——与 Request 及 Go 惯例一致（BREAKING，PR #91）（#88）"
-        }
-      ]
-    },
-    {
-      "module": "timertask",
-      "latest": "v0.6.11",
-      "nested": [
-        {
-          "path": "redis",
-          "latest": "v0.5.9",
-          "breakingIndex": [],
-          "hostVersion": "v0.6.11"
-        }
-      ],
-      "matrixDeps": [
-        "pkg"
-      ],
-      "breakingIndex": [
-        {
-          "version": "v0.6.0",
-          "line": "**BREAKING**（refactor）：`local.Clock` 归一为 `timex.Clock`（**类型别名**）——测试债 foundation 第三拍（pkg#635 迁移计划「local.Clock 归一 BREAKING」兑现）：Clock 接口获得 Since/NewTicker 全集；`local.Timer` **接口删除**（改 `*timex.Timer` 具体类…"
-        },
-        {
-          "version": "v0.5.0",
-          "line": "chore: Go 地板 1.24.0 → 1.26.0（根与 ci.yml/lint 配置；嵌套 redis 已就位）；pkg 依赖 v0.44.0 → v0.45.0（panic 收编单源 errors.Recovered）。**BREAKING**：local.Clock 接口新增 NewTimer(d time.Duration) Timer 方法——外部自定义 Clock 实现需补该方…"
-        },
-        {
-          "version": "v0.2.1",
-          "line": "v0.2.0 的 Breaking 段写「改用 `github.com/oekit/timertask/redis`（import 路径替换即可，API 不变）」 ——**这句是错的**：`timertask/redis` 不是根包下的子目录，它是**独立的 Go module** （有自己的 go.mod、自己的 tag `redis/v0.2.0`）。消费方只改 import 路径、**不新…"
-        },
-        {
-          "version": "v0.2.0",
-          "line": "**Redis 后端迁至嵌套模块**（#14）：`RedisBackend`/`NewRedisBackend`/`ShardManager`/`NewShardManager` 从根包移除，改用 `github.com/oekit/timertask/redis`（**API 不变，但 import 路径与 go.mod require 两处都要改**——`timertask/redis` 是…"
-        },
-        {
-          "version": "v0.2.0",
-          "line": "**根包不再依赖 `github.com/oekit/logx`**：日志改用标准库 `log/slog`（消费方经 `slog.SetDefault` 汇流）；同时剥离 `github.com/oekit/concurrency`（`async.GoSafe` 改为包内等价实现）"
         }
       ]
     },
@@ -1553,46 +1537,6 @@
         {
           "version": "v0.6.0",
           "line": "**主包提升至模块根**：`github.com/oekit/kitex/kitex` → `github.com/oekit/kitex`、 `.../kitex/kitex/kitexmeta` → `.../kitex/kitexmeta`（仅移动目录与导入路径，零逻辑变化）"
-        }
-      ]
-    },
-    {
-      "module": "workflow",
-      "latest": "v0.14.4",
-      "nested": [],
-      "matrixDeps": [
-        "concurrency",
-        "logx",
-        "pkg"
-      ],
-      "breakingIndex": [
-        {
-          "version": "v0.14.0",
-          "line": "BREAKING: Hook.After 返回 error、HookManager.After 返回聚合 error（After 失败/panic 不再静默丢弃）；safeRun 将 After 错误与任务错误 join（不截断后续 hook）；全仓 Hook 实现/测试/文档同步"
-        },
-        {
-          "version": "v0.13.0",
-          "line": "BREAKING: UnboundedConcurrency 由 0 改为显式非零哨兵 -1；NewAsync/NewParallel 对 maxProcs=0 或其他负值构造期 panic（零值不再隐式无界）"
-        },
-        {
-          "version": "v0.12.0",
-          "line": "BREAKING: Switch 构造期拒 nil（原 panic 形态改为 error 返回，构造失败不再中断进程）（#243）；feat(async): 无界并发档首跑 WARN + 显式 UnboundedConcurrency=0 常量，误用无界档不再静默；feat: 取消收尾宽限提为流程级 option WithCancelDrainGrace（#243）"
-        },
-        {
-          "version": "v0.4.0",
-          "line": "fix(async): 取消类错误豁免判据改测调用方 ctx——兄弟失败砍掉的任务不再记 Error:nil，报 context.Canceled 与「确实跑完」可区分；任务自身的超时错误不再被兄弟失败连带吞掉（#82）——此前四处判据测的是框架派生、会被框架在任务失败时 cancel 的 childCtx，退化成「此刻有没有兄弟失败过」，doc「绝不吞错」形态被吞；行为变更：RunAsyncW…"
-        },
-        {
-          "version": "v0.4.0",
-          "line": "**BREAKING** fix(hook): After 改按逆注册序执行——AOP 洋葱配对恢复，span/事务类嵌套 hook 不再交叉关闭（#84）——此前 Before 正序、After 也正序，外层 hook 的收尾先于内层执行（TracingHook 先关 span 导致 AuditHook 事件丢失/挂错 parent，事务型 hook 的 COMMIT 先于内层收尾）；文档原明…"
-        },
-        {
-          "version": "v0.3.7",
-          "line": "**BREAKING** fix(async): `RunAsync` 补取消兜底——外部 cancel/超时后 `Future.Wait` 不再假成功（[#35](https://github.com/oekit/workflow/issues/35)）——`Run` 完成路径有取消兜底（全部任务走 skip/豁免 ⇒ firstErr 为 nil ⇒ 返回 ctx.Err()，「假成功」已修…"
-        },
-        {
-          "version": "v0.3.0",
-          "line": "**包提升至模块根**：`github.com/oekit/workflow/workflow` → `github.com/oekit/workflow` （仅移动目录与导入路径，代码零逻辑变化；矩阵内无消费方）"
         }
       ]
     }

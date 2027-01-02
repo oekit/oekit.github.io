@@ -6,7 +6,7 @@ title: 快速开始
 
 > [!IMPORTANT] Go 版本前置
 > 各模块的最低 Go 版本由**它自己的 `go.mod`** 决定（唯一权威）：
-> 轻量模块（pkg / logx / core / concurrency / registry / timertask / workflow 等）要求 **Go ≥ 1.24**；
+> 轻量模块（pkg / logx / core / concurrency / registry 等）要求 **Go ≥ 1.24**；
 > 框架生态那几个（hertz / kitex / httpx / middleware / tracing / k8s / etcdx / network / nns-endpoint）
 > 要求 **Go ≥ 1.26**。
 > 「一次拉齐」的伞仓快照（`go get github.com/oekit/oekit@latest`）统一要求 **Go ≥ 1.26.0**，
@@ -70,8 +70,8 @@ go get github.com/oekit/kitex github.com/oekit/nns github.com/oekit/nns-endpoint
 
 | 能力层 | 模块 | 说明 |
 |---|---|---|
-| 应用引导 · 框架生态 | [bootstrap](https://github.com/oekit/bootstrap) · [hertz](https://github.com/oekit/hertz) · [kitex](https://github.com/oekit/kitex) · [middleware](https://github.com/oekit/middleware) · [workflow](https://github.com/oekit/workflow) · [k8s](https://github.com/oekit/k8s) | 组合根与就绪门、Hertz/Kitex 运行时（`RunServer WithOnReady` TCP 探活 + transportx/chainmw 桥接；含 CRUD handler 与 xDS 熔断子包）、中间件栈 + chainmw 框架无关内核、流程编排、K8s 客户端与 Lease 选主 |
-| 数据访问 | [gormx](https://github.com/oekit/gormx) · [redisx](https://github.com/oekit/redisx) · [etcdx](https://github.com/oekit/etcdx) · [data](https://github.com/oekit/data) · [timertask](https://github.com/oekit/timertask) | SQL/CRUD、Redis（锁续期/信号量/限流）、etcd（客户端/注册发现/分布式锁）、缓存编排 + 两级缓存、定时任务（可选可靠投递） |
+| 应用引导 · 框架生态 | [bootstrap](https://github.com/oekit/bootstrap) · [hertz](https://github.com/oekit/hertz) · [kitex](https://github.com/oekit/kitex) · [middleware](https://github.com/oekit/middleware) · [k8s](https://github.com/oekit/k8s) | 组合根与就绪门、Hertz/Kitex 运行时（`RunServer WithOnReady` TCP 探活 + transportx/chainmw 桥接；含 CRUD handler 与 xDS 熔断子包）、中间件栈 + chainmw 框架无关内核、K8s 客户端与 Lease 选主；流程编排并回 core/workflow |
+| 数据访问 | [gormx](https://github.com/oekit/gormx) · [redisx](https://github.com/oekit/redisx) · [etcdx](https://github.com/oekit/etcdx) · [data](https://github.com/oekit/data) | SQL/CRUD、Redis（锁续期/信号量/限流）、etcd（客户端/注册发现/分布式锁）、缓存编排 + 两级缓存；定时任务并回 concurrency/timertask（可选可靠投递） |
 | 通信 · 服务治理 | [httpx](https://github.com/oekit/httpx) · [nns-endpoint](https://github.com/oekit/nns-endpoint) · [network](https://github.com/oekit/network) · [nns](https://github.com/oekit/nns) · [registry](https://github.com/oekit/registry) | HTTP 客户端（Selector 负载均衡含 p2c + codec 注册制 + 熔断重试 + net/http RoundTripper 桥接）、端点熔断、WS/NATS、服务治理、注册发现 + Nacos |
 | 可观测性 | [tracing](https://github.com/oekit/tracing) · [metrics](https://github.com/oekit/metrics) | OTel 链路、Prometheus 指标 |
 | 基础库 | [pkg](https://github.com/oekit/pkg) · [concurrency](https://github.com/oekit/concurrency) · [logx](https://github.com/oekit/logx) · [core](https://github.com/oekit/core) · [kitx](https://github.com/oekit/kitx)（2027-01-01 自 authx 改回 kitx） | 微工具集（按需 import）、并发原语 + 三态熔断、统一日志门面（脱敏/slog 双向桥）、config/transport/chain/lifecycle 基建、标识与校验 + 非密码学哈希 |
@@ -98,17 +98,15 @@ go get github.com/oekit/kitex github.com/oekit/nns github.com/oekit/nns-endpoint
 | [`logx`](https://github.com/oekit/logx) | 1 | 0 | 零第三方 |
 | [`oekit`](https://github.com/oekit/oekit) | 45 | 0 | 零第三方 |
 | [`pkg`](https://github.com/oekit/pkg) | 1 | 0 | 零第三方 |
-| [`timertask`](https://github.com/oekit/timertask) | 2 | 0 | 零第三方 |
 | [`concurrency`](https://github.com/oekit/concurrency) | 4 | 1 | 轻 |
-| [`core`](https://github.com/oekit/core) | 4 | 1 | 轻 |
+| [`core`](https://github.com/oekit/core) | 5 | 1 | 轻 |
 | [`logx/sink`](https://github.com/oekit/logx/sink) | 2 | 1 | 轻 |
 | [`registry`](https://github.com/oekit/registry) | 6 | 1 | 轻 |
-| [`workflow`](https://github.com/oekit/workflow) | 5 | 1 | 轻 |
 | [`bootstrap`](https://github.com/oekit/bootstrap) | 7 | 2 | 轻 |
 | [`nns`](https://github.com/oekit/nns) | 8 | 2 | 轻 |
 | [`kitx`](https://github.com/oekit/kitx) | 12 | 9 | 中 |
+| [`concurrency/timertask/redis`](https://github.com/oekit/concurrency/timertask/redis) | 17 | 13 | 中 |
 | [`redisx`](https://github.com/oekit/redisx) | 17 | 13 | 中 |
-| [`timertask/redis`](https://github.com/oekit/timertask/redis) | 18 | 13 | 中 |
 | [`network`](https://github.com/oekit/network) | 20 | 15 | 中 |
 | [`logx/hlog`](https://github.com/oekit/logx/hlog) | 24 | 22 | 重 |
 | [`tracing/redisotel`](https://github.com/oekit/tracing/redisotel) | 25 | 24 | 重 |
@@ -123,10 +121,10 @@ go get github.com/oekit/kitex github.com/oekit/nns github.com/oekit/nns-endpoint
 | [`logx/hertzlog`](https://github.com/oekit/logx/hertzlog) | 45 | 44 | 重 |
 | [`tracing`](https://github.com/oekit/tracing) | 62 | 59 | 重 |
 | [`hertz/hertzotel`](https://github.com/oekit/hertz/hertzotel) | 62 | 60 | 重 |
-| [`httpx`](https://github.com/oekit/httpx) | 72 | 64 | 重 |
 | [`hertz`](https://github.com/oekit/hertz) | 86 | 72 | 重 |
 | [`k8s`](https://github.com/oekit/k8s) | 82 | 79 | 重 |
 | [`bootstrap/obs`](https://github.com/oekit/bootstrap/obs) | 89 | 81 | 重 |
+| [`httpx`](https://github.com/oekit/httpx) | 90 | 82 | 重 |
 | [`etcdx`](https://github.com/oekit/etcdx) | 96 | 90 | 重 |
 | [`kitex/observability/tracing/instrumentation/kitexotel`](https://github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel) | 101 | 95 | 重 |
 | [`kitex`](https://github.com/oekit/kitex) | 110 | 100 | 重 |
@@ -135,7 +133,6 @@ go get github.com/oekit/kitex github.com/oekit/nns github.com/oekit/nns-endpoint
 | [`bootstrap/nacos`](https://github.com/oekit/bootstrap/nacos) | 159 | 148 | 重 |
 | [`nns/nacos`](https://github.com/oekit/nns/nacos) | 157 | 148 | 重 |
 | [`registry/nacos`](https://github.com/oekit/registry/nacos) | 154 | 148 | 重 |
-| [`registry/nacosimpl`](https://github.com/oekit/registry/nacosimpl) | 155 | 148 | 重 |
 | [`middleware`](https://github.com/oekit/middleware) | 162 | 152 | 重 |
 | [`hertz/health/redischeck`](https://github.com/oekit/hertz/health/redischeck) | 173 | 158 | 重 |
 | [`hertz/crudh`](https://github.com/oekit/hertz/crudh) | 193 | 177 | 重 |

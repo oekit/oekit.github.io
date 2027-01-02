@@ -9,7 +9,7 @@ Get humans and AI agents both using oekit correctly within 5 minutes: machine-re
   
 | Entry point | Address | Purpose |
 |---|---|---|
-| llms.txt | [oekit.github.io/llms.txt](https://oekit.github.io/llms.txt) | Machine-readable index of the whole matrix: one-line descriptions of 23 independently released root modules + 21 nested modules + 1 BOM umbrella repo `oekit` = 45 release units + all documentation links — one fetch builds a global picture |
+| llms.txt | [oekit.github.io/llms.txt](https://oekit.github.io/llms.txt) | Machine-readable index of the whole matrix: one-line descriptions of 21 independently released root modules + 20 nested modules + 1 BOM umbrella repo `oekit` = 42 release units + all documentation links — one fetch builds a global picture |
 | AGENTS.md | repository root of each repo | That repo's authoritative development rules: hard rules for error handling/logging/concurrency + this repo's package list. Must be read before changing code |
 | go doc | `go doc github.com/oekit/` | Interface signatures follow the source; every repo ships tests — for suspicious usage go straight to the _test.go files |
 
@@ -106,7 +106,7 @@ Rate limiting / circuit breaking / load shedding?
   - **Security scanning (Go CodeQL)**: the shared reusable workflow `codeql-go.yml@main`
     (default `security-extended` query suite, manual build mode covering the root module + all nested
     submodules) — schedule-only (weekly staggered on Mondays) + manual dispatch, **never a PR/push gate**; static
-    security findings do not block merges. Rolled out across all **23/23 Go module repos**.
+    security findings do not block merges. Rolled out across all **21/21 Go module repos**.
   - Onboarding a new repo: copy the template from the `.github` README, or run its `scripts/sync-callers.sh`
     to generate one from a full legacy ci.yml.
   - A caller referencing `@main` takes effect immediately; for stability pin to a tag instead (e.g. `@v1`).

@@ -3,7 +3,7 @@ layout: home
 hero:
   name: "oekit"
   text: "Open Easy Kit"
-  tagline: "Open · Easy · Toolkit — 23 independently released root modules + 21 nested modules + 1 BOM umbrella repo = 45 release units: micro utilities, identity & validation, logging/tracing/metrics facades, service registry & discovery, HTTP/Kitex ecosystem, application bootstrap"
+  tagline: "Open · Easy · Toolkit — 21 independently released root modules + 20 nested modules + 1 BOM umbrella repo = 42 release units: micro utilities, identity & validation, logging/tracing/metrics facades, service registry & discovery, HTTP/Kitex ecosystem, application bootstrap"
   actions:
     - theme: brand
       text: Get Started
@@ -37,8 +37,8 @@ Dependencies run strictly bottom-up — upper layers combine freely, lower layer
 
 | Capability layer | Modules |
 |---|---|
-| Application bootstrap · Framework ecosystem | [bootstrap](https://github.com/oekit/bootstrap) · [hertz](https://github.com/oekit/hertz) · [kitex](https://github.com/oekit/kitex) · [middleware](https://github.com/oekit/middleware) · [workflow](https://github.com/oekit/workflow) · [k8s](https://github.com/oekit/k8s) |
-| Data access | [gormx](https://github.com/oekit/gormx) · [redisx](https://github.com/oekit/redisx) · [etcdx](https://github.com/oekit/etcdx) · [data](https://github.com/oekit/data) · [timertask](https://github.com/oekit/timertask) |
+| Application bootstrap · Framework ecosystem | [bootstrap](https://github.com/oekit/bootstrap) · [hertz](https://github.com/oekit/hertz) · [kitex](https://github.com/oekit/kitex) · [middleware](https://github.com/oekit/middleware) · [k8s](https://github.com/oekit/k8s) |
+| Data access | [gormx](https://github.com/oekit/gormx) · [redisx](https://github.com/oekit/redisx) · [etcdx](https://github.com/oekit/etcdx) · [data](https://github.com/oekit/data) |
 | Communication · Service governance | [httpx](https://github.com/oekit/httpx) · [nns-endpoint](https://github.com/oekit/nns-endpoint) · [network](https://github.com/oekit/network) · [nns](https://github.com/oekit/nns) · [registry](https://github.com/oekit/registry) |
 | Observability | [tracing](https://github.com/oekit/tracing) · [metrics](https://github.com/oekit/metrics) |
 | Foundation libraries | [pkg](https://github.com/oekit/pkg) (micro utilities) · [concurrency](https://github.com/oekit/concurrency) · [logx](https://github.com/oekit/logx) (unified logging facade) · [core](https://github.com/oekit/core) · [kitx](https://github.com/oekit/kitx) (identity & validation + hash; reverted from authx on 2027-01-01)|

@@ -27,7 +27,7 @@ title: 选型速查（场景 → 包）
 | 响应体自管的服务 | `middleware` | `StackConfig{DisableResponseWrap: true}` 一键（TraceID→Recovery→AccessLog）或 `MinimalMiddleware` 手拼 | Recovery 仍硬性要求（Hertz 无默认 PanicHandler） |
 | 健康检查 / K8s 就绪 | `bootstrap/healthz` + `hertz` | liveness/readiness 多 check 并发、panic 隔离；业务健康门过了再 `app.Ready()` | TCP 探活只证端口可建连，不证业务健康 |
 | K8s 客户端 / Lease 选主 | `k8s`（+`k8s/leaderelection`） | kubeconfig→KUBECONFIG→in-cluster 逐级回退；主备单活 OnStarted/StoppedLeading 回调 | 失权与 ctx 取消并存时失权优先上抛 ErrLostLeadership |
-| 组合式流程编排 | `workflow` | 串行/并行/异步/条件分支 + Hook AOP | — |
+| 组合式流程编排 | `core/workflow` | 串行/并行/异步/条件分支 + Hook AOP（2027-01-02 自独立仓 workflow 并回 core，子包路径 core/workflow） | — |
 | 实时消息通道（WebSocket 房间广播 / NATS） | `network/wsutil`（广播原语）+ `network/nats`（JetStream）；轻量连接与 MQ 抽象 `network/conn` `network/mq` | wsutil 房间广播背压安全（慢连接超时跳过，不拖死循环）+ 单连接有界 `Outbox`（唯一写者，慢消费者不阻塞发送方）；NATS 客户端嵌入式测试友好 | 只要轻量通信就用 network，别拉 httpx 的发现/熔断重语义；`Outbox` 满了**只报告不处置**——背压策略由调用方定 |
 
 ### 出站调用与弹性
@@ -50,7 +50,7 @@ title: 选型速查（场景 → 包）
 | 分布式缓存 | `data/rediscache` / `redisx` | CacheAside 的 Redis 实现，管道化 MGet | `redis.Nil` 是未命中不是错误 |
 | 分布式锁 / 信号量 | `redisx/distlock` 或 `etcdx/distlock`（接口契约单源 `pkg/distlock`） | Locker/哨兵集/WithLock 定义在 `pkg/distlock` 一次（后端中立，errors.Is 跨包正确分类）；自动续期 `WithAutoRenew`；Semaphore ZSET 槽位 | `Renew` 返回 false = 锁丢失；Semaphore 无 Redis fail-fast 不降级 |
 | 泛型 CRUD / 防丢更新 | `gormx/crud`（HTTP 层 `hertz/crudh`） | `NewBaseService[T, ID, Req]`；repo 实现 `TxRepository` 则 Update 自动事务 + FOR UPDATE 行锁读 | afterUpdate 钩子失败整体回滚 |
-| 分片定时任务 | `timertask`（分布式加嵌套 `timertask/redis`） | 单机 `Scheduler`（cron 表达式复用 pkg/timex/cron，FakeClock 确定性断言）；分布式 RedisBackend + 可靠投递 | 可靠投递要接入生命周期才真正生效 |
+| 分片定时任务 | `concurrency/timertask`（分布式加嵌套 `concurrency/timertask/redis`） | 单机 `Scheduler`（cron 表达式复用 pkg/timex/cron，FakeClock 确定性断言）；分布式 RedisBackend + 可靠投递 | 可靠投递要接入生命周期才真正生效 |
 
 ### 流控与防护
 
@@ -90,7 +90,7 @@ title: 选型速查（场景 → 包）
 - 响应体自管的服务：`go get github.com/oekit/middleware`
 - 健康检查 / K8s 就绪：`go get github.com/oekit/bootstrap github.com/oekit/hertz`
 - K8s 客户端 / Lease 选主：`go get github.com/oekit/k8s`
-- 组合式流程编排：`go get github.com/oekit/workflow`
+- 组合式流程编排：`go get github.com/oekit/core`
 - 实时消息通道（WebSocket 房间广播 / NATS）：`go get github.com/oekit/network`
 - 内部服务 HTTP 调用（发现+熔断+重试+LB）：`go get github.com/oekit/httpx github.com/oekit/nns`
 - 出站 SSRF 防护：`go get github.com/oekit/pkg github.com/oekit/httpx`
@@ -103,7 +103,7 @@ title: 选型速查（场景 → 包）
 - 分布式缓存：`go get github.com/oekit/data github.com/oekit/redisx`
 - 分布式锁 / 信号量：`go get github.com/oekit/redisx github.com/oekit/etcdx github.com/oekit/pkg`
 - 泛型 CRUD / 防丢更新：`go get github.com/oekit/gormx github.com/oekit/hertz`
-- 分片定时任务：`go get github.com/oekit/timertask`
+- 分片定时任务：`go get github.com/oekit/concurrency`
 - 进程内限流 / 熔断 / 降载：`go get github.com/oekit/concurrency`
 - 分布式限流：`go get github.com/oekit/redisx`
 - HTTP 服务端过载保护：`go get github.com/oekit/middleware`
@@ -216,7 +216,6 @@ title: 选型速查（场景 → 包）
 | [hertz](https://github.com/oekit/hertz) | Hertz 运行时集成（模块根扁平化）——日志桥接、生命周期、SSE/health/metrics、适配器、OTel、crudh/validatorh（基于 kitx… | `hertz/AGENTS.md` |
 | [kitex](https://github.com/oekit/kitex) | Kitex 生态——日志桥接、治理热更、生命周期、BizError 桥接、kitexotel、istio（xDS 动态熔断，原 istio 微库收编） | `kitex/AGENTS.md` |
 | [middleware](https://github.com/oekit/middleware) | Hertz 标准中间件栈（模块根 mw，双层目录已收平）+ contrib 桥接 + hmw + SheddingMiddleware 自适应降载 + chainmw… | `middleware/AGENTS.md` |
-| [workflow](https://github.com/oekit/workflow) | 组合式流程编排——串行/并行/异步/条件分支 + Hook AOP | `workflow/AGENTS.md` |
 | [k8s](https://github.com/oekit/k8s) | Kubernetes 客户端封装——RESTConfig/Clientset/DynamicClient 构建（显式 kubeconfig → KUBECONFIG 显式意图… | `k8s/AGENTS.md` |
 
 ## 数据访问
@@ -227,7 +226,6 @@ title: 选型速查（场景 → 包）
 | [redisx](https://github.com/oekit/redisx) | Redis 全家——客户端封装（根包）、分布式缓存 cache/、分布式锁 distlock（Locker 同形可互换；Renew 手动续期（false=锁丢失，不进… | `redisx/AGENTS.md` |
 | [etcdx](https://github.com/oekit/etcdx) | etcd 全家——客户端封装（根包：生产默认值/Health 探活/Close(ctx) 幂等）、registry 注册发现实现（SPI 对接 registry… | `etcdx/AGENTS.md` |
 | [data](https://github.com/oekit/data) | 数据访问门面——复刻 ekit data/ 能力面：cache/rediscache/crud/datatypes/distlock/gormrepo/gormx/redisx… | `data/AGENTS.md` |
-| [timertask](https://github.com/oekit/timertask) | 分片定时任务（FNV-1a、心跳续约） | `timertask/AGENTS.md` |
 
 ## 通信 · 服务治理
 
@@ -266,10 +264,9 @@ title: 选型速查（场景 → 包）
 | logx | `hlog` | 基于 Hertz hlog 的 logx.Logger 实现（结构化 kv 降级为字符串拼接，输出格式与 Hertz hlog 对齐） | `go get github.com/oekit/logx/hlog@latest` |
 | logx | `hertzlog` | Hertz 日志后端桥接——logrus/zap/zerolog/slog 四后端各自实现 hlog.FullLogger（依赖隔离，logx 根包不引三方日志库） | `go get github.com/oekit/logx/hertzlog@latest` |
 | logx | `kitexlog` | Kitex 日志后端桥接——把 logx.Logger 适配为 Kitex klog.FullLogger（依赖隔离，logx 根包不引 kitex） | `go get github.com/oekit/logx/kitexlog@latest` |
-| timertask | `redis` | timertask 的 Redis 后端——RedisBackend/ShardManager 与可靠投递，go-redis 隔离在此，根包零 redis 依赖（v0.2.0 起） | `go get github.com/oekit/timertask/redis@latest` |
+| concurrency | `timertask/redis` | timertask 的 Redis 后端——RedisBackend/ShardManager 与可靠投递，go-redis 隔离在此（2027-01-02 timertask 并回 concurrency 后迁为… | `go get github.com/oekit/concurrency/timertask/redis@latest` |
 | nns | `nacos` | nns 的 Nacos 门面构造——nnsnacos.New（自 nns v0.12.0 迁入的焊点：Nacos 焊死的门面构造，签名与行为逐字迁移），nacos-sdk-go v2 + alibaba… | `go get github.com/oekit/nns/nacos@latest` |
-| registry | `nacosimpl` | Nacos SPI 实现——Discoverer/ConfigStore/Registrar 基于 nacos-sdk-go v2（nacos-sdk 重依赖隔离在此，registry 根仓零 nacos-sdk） | `go get github.com/oekit/registry/nacosimpl@latest` |
-| registry | `nacos` | Nacos 客户端门面——Bootstrap 配置、client 工厂与 config 加载（实现 core/config.ConfigSource，配 ConfigWatcher 热更新） | `go get github.com/oekit/registry/nacos@latest` |
+| registry | `nacos` | Nacos 客户端门面 + SPI 实现——Bootstrap 配置、client 工厂与 config 加载，以及 nacosimpl 子包（Discoverer/ConfigStore… | `go get github.com/oekit/registry/nacos@latest` |
 | kitex | `observability/tracing/instrumentation/kitexotel` | Kitex 的 OpenTelemetry tracing 接入——client/server suite + metainfo 透传（obs-opentelemetry 重依赖隔离在此，kitex 根仓回归零… | `go get github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel@latest` |
 | kitex | `istio` | Kitex 的 xDS / Proxyless / Istio 集成桥接——xDS 资源管理器 + 动态熔断（kitex-contrib/xds 重依赖隔离在此，kitex 根仓回归零 apache/thrift） | `go get github.com/oekit/kitex/istio@latest` |
 | tracing | `gormotel` | GORM 的 OpenTelemetry 追踪插件（db.Use 显式挂载）——gorm/sqlite 重依赖隔离在此，tracing 根模块零数据层依赖（2026-11-28 治理拆分，全矩阵零仓 import） | `go get github.com/oekit/tracing/gormotel@latest` |

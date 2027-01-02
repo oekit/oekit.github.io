@@ -1,6 +1,6 @@
 # oekit
 
-> Open Easy Kit — 开源 · 易用 · 工具集合。23 个独立发版的根模块 + 21 个嵌套模块 + 1 个 BOM 伞仓 `oekit` = 45 个发版单元：微工具库、日志/追踪/指标门面、注册发现、HTTP/Kitex 生态、应用引导。
+> Open Easy Kit — 开源 · 易用 · 工具集合。21 个独立发版的根模块 + 20 个嵌套模块 + 1 个 BOM 伞仓 `oekit` = 42 个发版单元：微工具库、日志/追踪/指标门面、注册发现、HTTP/Kitex 生态、应用引导。
 
 oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格自底向上，每仓独立 SemVer + 独立 CI。每个仓库根目录都有 AGENTS.md（面向 AI Agent 的规范与硬规则）。
 
@@ -24,7 +24,6 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 - [hertz](https://github.com/oekit/hertz): Hertz 运行时集成（日志桥接/生命周期/SSE/OTel）+ crudh/validatorh/versionh（泛型 CRUD Handler）——模块根扁平化（原 hertz/hertz 双层已收平）；`RunServer` 变参就绪门 `WithOnReady`（全部 HostPort TCP 探活可建连后回调，探活超时按启动失败优雅关机；`WithReadyProbeTimeout` 缺省 5s——探活目标是 server 自动取到的全部 HostPort，**无探活地址覆盖选项**（那是 kitex 侧才有的选项））+ transportx（hertz→core/transport 适配器）+ chainmw 桥接
 - [kitex](https://github.com/oekit/kitex): Kitex 生态（治理热更/BizError 桥接/kitexotel）+ istio（xDS 动态熔断）——模块根扁平化（原 kitex/kitex 双层已并入 v0.6.0）；`RunServer` 变参就绪门（WithOnReady/WithReadyAddr/WithReadyProbeTimeout）+ `chainmw.ToKitex`（core/chain.Middleware → kitex 中间件）+ transportx + kitexmeta 元信息透传（v0.11.2 起键大小写敏感契约；空键/空值注入 no-op 且每 extractor 一次性 Warn）
 - [middleware](https://github.com/oekit/middleware): Hertz 标准中间件栈（模块根包 mw，middleware/middleware 双层目录已收平）+ contrib 桥接 + hmw（模块根 `mw/...` 子包）+ chainmw 子包（transport 感知框架无关中间件，基于 core/chain+transport：Recovery 带 panic 隔离上报钩子/AccessLog skip+redact/MetadataPropagate——kitex 经 kitex/chainmw.ToKitex 复用，根包 Recovery/AccessLog 已薄壳化复用 chainmw 内核）；v0.11.0 起 WithAccessLogSink 落库 sink（AccessRecord 与日志同源、error/panic 隔离不影响主链路）+ StackConfig.DisableResponseWrap 响应自管一键形态 + AccessLogOptions 透传 + 适用边界文档（响应自管服务推荐组合）；v0.12.0 起 panic 恢复点产出访问记录（Panic 标记，status 按 Recovery 缺省 500）后按原值重抛；v0.29.0 起 ratelimit 按 key 动态配额 RateFunc（配额热更换桶生效），v0.30.0 补 RateFunc↔KeyFunc 稳定性不变量与换桶抖动观测 + WithRateLimitMaxEntries 容量护栏 + 非法配额 opt-in 拒绝（RateLimitInvalidRateReject）+ chainmw panic 上报钩子时间预算（缺省 1s，WithRecoveryReporterBudget 调整——慢 reporter 不拖住请求路径）
-- [workflow](https://github.com/oekit/workflow): 流程编排（Pipe/Parallel/Async/Switch + Hook）
 - [k8s](https://github.com/oekit/k8s): Kubernetes 客户端封装——RESTConfig/Clientset/DynamicClient 构建（显式 kubeconfig → in-cluster 自动 → KUBECONFIG/~/.kube/config 逐级回退，QPS/Burst 默认 50/100）+ leaderelection Lease 选主（OnStartedLeading/OnStoppedLeading 回调，主备单活）
 
 ### 数据访问
@@ -32,7 +31,6 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 - [redisx](https://github.com/oekit/redisx): Redis 客户端/缓存后端/分布式锁（Locker 同形可互换；Renew 手动续期 + WithAutoRenew 覆盖 TryLock 自动续期，v0.8.0 feat!）+ distlock.Semaphore ZSET 槽位信号量（v0.8.0：Acquire 幂等刷新 + 原子清过期槽、Renew 仅未过期槽可续、无 Redis 降级 fail-fast）；distlock Lockout 分布式防爆破锁（v0.9.0，Redis 侧 fail2ban：滑窗失败计数→锁定 Penalty→Reset，与 concurrency/ratelimit.Lockout 进程内孪生，多实例共享计数）/分布式限流 ratelimit（Lua 三态 + 故障本地兜底）；v0.20.0 起 RedisCache.MGet 按 500 键分批（Ring 分片自动降级逐键 GET）+ Pipeline.Del/Exists 分片客户端排队期校验（ErrCrossSlotKeys 哨兵）
 - [etcdx](https://github.com/oekit/etcdx): etcd 全家——客户端封装（根包）+ registry 注册发现实现（Lease KeepAlive 注册/丢约自动重注册/prefix Watch 订阅/ConfigStore 配置监听，SPI 与 registry/nacos 互换）+ distlock 分布式锁（Session+Mutex，接口与 redisx/distlock.Locker 同形可互换）
 - [data](https://github.com/oekit/data): 数据访问门面——cache/rediscache/crud/gormrepo/datatypes/distlock/gormx/redisx/cachetest 九子包（timertask 门面壳 v0.25.0 起拆除——零消费方的门面跟版税） re-export（复刻 ekit data/ 能力面，类型同一）+ cached 缓存读写编排（写后失效/事务提交后失效/查询缓存版本号失效/GetByIDs 批量点读 MGet 快路径/bloom 防穿透；v0.28.0 起批量点读 bloom 判定收编 BloomMExister 单次往返）+ twolevel 两级缓存与跨实例失效广播（v0.28.0 起关闭顺序硬契约：先关 twolevel 再关底层 redis client + 订阅健康探测）
-- [timertask](https://github.com/oekit/timertask): 分片定时任务（FNV-1a、心跳续约）+ 可选可靠投递 DeliveryAtLeastOnce（租约 + Ack + 可见性超时；过期租约回扫重投/死信，v0.1.7 起接入生命周期真正生效）；**v0.2.0 起 Redis 后端迁至嵌套模块 `timertask/redis`**（根包不再引 go-redis/logx/concurrency，require 仅 pkg——`import timertask` 与 `import timertask/local` 的模块依赖面均无 redis，纯 stdlib 嵌入式场景可用）+ **新增 local 子包 cron 调度器 Scheduler**（New/Schedule/Unschedule/Start/Stop，表达式复用 pkg/timex/cron 不另写一份；并发度/CatchUp 补跑/退出语义明确，FakeClock 假时钟驱动、触发点序列可确定性断言）
 
 ### 通信 · 服务治理
 - [httpx](https://github.com/oekit/httpx): HTTP 客户端（服务发现/熔断 ErrCircuitOpen/重试/指标/OTel 透传）+ loadbalance Selector 负载均衡（RoundRobin/Random/Weighted/一致性哈希权重感知虚拟副本/p2c 自适应——EWMA 经 DoneFunc 回写、WithFilter 元数据过滤；v0.4.0 起 Balancer 全家族删除无兼容路径）+ codec 注册制编解码器（json 内置 + form 表单，DoCodec）+ v0.6.0 起 net/http 桥接 NewRoundTripper/StdClient——存量标准库外呼一行 Transport 接入熔断/重试/指标/链路（重试缺省关 WithRetryConfig 显式开、非 2xx 非错误、hop-by-hop 隔离）
@@ -81,17 +79,12 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
   - 安装：`go get github.com/oekit/logx/kitexlog@latest`
   - 版本：`v0.1.16` · 对应父仓 `logx v0.20.2`
 
-- [timertask/redis](https://github.com/oekit/timertask/tree/main/redis): timertask 的 Redis 后端——RedisBackend/ShardManager 与可靠投递，go-redis 隔离在此，根包零 redis 依赖（v0.2.0 起）
-  - 安装：`go get github.com/oekit/timertask/redis@latest`
-  - 版本：`v0.5.9` · 对应父仓 `timertask v0.6.11`
-
+- [concurrency/timertask/redis](https://github.com/oekit/concurrency/tree/main/timertask/redis): timertask 的 Redis 后端——RedisBackend/ShardManager 与可靠投递，go-redis 隔离在此（2027-01-02 随 timertask 并回 concurrency 迁为 concurrency/timertask/redis，concurrency#608）
+  - 安装：`go get github.com/oekit/concurrency/timertask/redis@latest`
+  - 版本：`v0.1.0` · 对应父仓 `concurrency v0.56.0`
 - [nns/nacos](https://github.com/oekit/nns/tree/main/nacos): nns 的 Nacos 门面构造——nnsnacos.New（自 nns v0.12.0 迁入的焊点：Nacos 焊死的门面构造，签名与行为逐字迁移），nacos-sdk-go v2 + alibaba 全树隔离在此，nns 根保持零第三方（nns#289，治理审计 §1.2）
   - 安装：`go get github.com/oekit/nns/nacos@latest`
   - 版本：`v0.3.1` · 对应父仓 `nns v0.19.3`
-
-- [registry/nacosimpl](https://github.com/oekit/registry/tree/main/nacosimpl): Nacos SPI 实现——Discoverer/ConfigStore/Registrar 基于 nacos-sdk-go v2（nacos-sdk 重依赖隔离在此，registry 根仓零 nacos-sdk）
-  - 安装：`go get github.com/oekit/registry/nacosimpl@latest`
-  - 版本：`v0.3.10` · 对应父仓 `registry v0.12.4`
 
 - [registry/nacos](https://github.com/oekit/registry/tree/main/nacos): Nacos 客户端门面——Bootstrap 配置、client 工厂与 config 加载（实现 core/config.ConfigSource，配 ConfigWatcher 热更新）
   - 安装：`go get github.com/oekit/registry/nacos@latest`
@@ -151,7 +144,7 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 - 响应体自管的服务：`go get github.com/oekit/middleware`
 - 健康检查 / K8s 就绪：`go get github.com/oekit/bootstrap github.com/oekit/hertz`
 - K8s 客户端 / Lease 选主：`go get github.com/oekit/k8s`
-- 组合式流程编排：`go get github.com/oekit/workflow`
+- 组合式流程编排：`go get github.com/oekit/core`
 - 实时消息通道（WebSocket 房间广播 / NATS）：`go get github.com/oekit/network`
 - 内部服务 HTTP 调用（发现+熔断+重试+LB）：`go get github.com/oekit/httpx github.com/oekit/nns`
 - 出站 SSRF 防护：`go get github.com/oekit/pkg github.com/oekit/httpx`
@@ -164,7 +157,7 @@ oekit 是一套按"框架耦合分层"组织的 Go 模块矩阵。依赖严格�
 - 分布式缓存：`go get github.com/oekit/data github.com/oekit/redisx`
 - 分布式锁 / 信号量：`go get github.com/oekit/redisx github.com/oekit/etcdx github.com/oekit/pkg`
 - 泛型 CRUD / 防丢更新：`go get github.com/oekit/gormx github.com/oekit/hertz`
-- 分片定时任务：`go get github.com/oekit/timertask`
+- 分片定时任务：`go get github.com/oekit/concurrency`
 - 进程内限流 / 熔断 / 降载：`go get github.com/oekit/concurrency`
 - 分布式限流：`go get github.com/oekit/redisx`
 - HTTP 服务端过载保护：`go get github.com/oekit/middleware`
