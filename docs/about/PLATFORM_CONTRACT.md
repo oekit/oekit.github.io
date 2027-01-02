@@ -243,7 +243,7 @@ kitex 侧说明：kitex CBSuite 的状态回调是私有的，指标经轮询 Pa
 容器每次重试重新走 middleware 链并注入序号，middleware 读到即一次额外尝试）。
 
 方法级 RPC 视角（吞吐/时延按 `caller/callee/method/status/retry` 分维）经
-`observability/metrics/instrumentation/kitexprom` 桥接（kitex-contrib/
+`kitexprom` 桥接（kitex-contrib/
 monitor-prometheus）：指标注册进 ekit Registry 单端点暴露，禁用插件自带
 exporter（独立端口 + 启动失败 log.Fatal）；tracer 按 Registry 幂等缓存
 （插件 MustRegister 不去重）。
@@ -274,7 +274,7 @@ TraceID 必须在 Response 和 AccessLog 之前，确保 trace_id 可被后续�
 | `registry/nacos` | registry 的 Nacos 实现 | 将 Nacos SDK 适配为 registry 接口 |
 | kitex 仓 `kitex/registry` / hertz 仓 `hertz/registry` | registry 的框架薄适配 | Registry/Resolver 桥接 + 实例类型转换（`convert.go`） |
 | `nns` | 高级服务治理门面 | mock 模式、静态实例、缓存+singleflight、多级降级、服务配置热更新、端点工厂；`New(cfg)` 是 provider 选择点（Nacos 默认构造在此，SDK 客户端随 Close 释放） |
-| `nns/kitex` | NNS → Kitex 适配 | 继承 NNS 全部能力，桥接 Kitex resolver/registry |
+| kitex 仓 `kitex/nns` | NNS → Kitex 适配 | 继承 NNS 全部能力，桥接 Kitex resolver/registry（原 `nns/kitex`，2027-01 路径拍平） |
 | `nns/client` | 治理核心（v0.29.0 起 provider 无关） | 实例缓存/降级链/订阅/配置加载；provider 全部经 `With*` 注入，可 mock 可替换 |
 | `nns/hertz` | NNS → Hertz 适配 | Registry/Resolver 适配 + InstanceWatcher 健康检查轮询器 |
 
@@ -299,7 +299,7 @@ TraceID 必须在 Response 和 AccessLog 之前，确保 trace_id 可被后续�
 │   → 使用 nns
 │
 ├─ 使用 Kitex 框架
-│   → 使用 nns/kitex（继承 NNS 全部能力）
+│   → 使用 kitex 仓 nns（继承 NNS 全部能力）
 │
 └─ 使用 Hertz 框架
     → 使用 nns/hertz（InstanceWatcher 健康检查）
