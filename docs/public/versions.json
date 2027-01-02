@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T14:19:40Z",
+  "generatedAt": "2027-01-02T14:58:09Z",
   "org": "oekit",
   "modules": [
     {
@@ -1088,7 +1088,7 @@
       "nested": [
         {
           "path": "nacos",
-          "latest": "v0.3.1",
+          "latest": "v0.3.2",
           "breakingIndex": [],
           "hostVersion": "v0.19.3"
         }
@@ -1165,7 +1165,7 @@
     },
     {
       "module": "nns-endpoint",
-      "latest": "v0.7.3",
+      "latest": "v0.7.4",
       "nested": [],
       "matrixDeps": [
         "concurrency",
@@ -1233,7 +1233,7 @@
       "nested": [
         {
           "path": "nacos",
-          "latest": "v0.3.30",
+          "latest": "v0.3.31",
           "breakingIndex": [
             {
               "version": "nacos/v0.3.0",
@@ -1543,13 +1543,14 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.21.0",
+      "tag": "v0.22.1",
       "modules": {
         "github.com/oekit/bootstrap": "v0.9.7",
-        "github.com/oekit/bootstrap/nacos": "v0.3.30",
+        "github.com/oekit/bootstrap/nacos": "v0.3.31",
         "github.com/oekit/bootstrap/obs": "v0.2.30",
-        "github.com/oekit/concurrency": "v0.55.9",
-        "github.com/oekit/core": "v0.25.7",
+        "github.com/oekit/concurrency": "v0.56.0",
+        "github.com/oekit/concurrency/timertask/redis": "v0.1.0",
+        "github.com/oekit/core": "v0.26.0",
         "github.com/oekit/core/transport/hertzbridge": "v0.1.4",
         "github.com/oekit/data": "v0.33.2",
         "github.com/oekit/etcdx": "v0.7.5",
@@ -1576,19 +1577,15 @@
         "github.com/oekit/middleware": "v0.35.1",
         "github.com/oekit/network": "v0.19.7",
         "github.com/oekit/nns": "v0.19.3",
-        "github.com/oekit/nns-endpoint": "v0.7.3",
-        "github.com/oekit/nns/nacos": "v0.3.1",
+        "github.com/oekit/nns-endpoint": "v0.7.4",
+        "github.com/oekit/nns/nacos": "v0.3.2",
         "github.com/oekit/pkg": "v0.95.2",
         "github.com/oekit/redisx": "v0.27.7",
         "github.com/oekit/registry": "v0.12.4",
-        "github.com/oekit/registry/nacos": "v0.4.3",
-        "github.com/oekit/registry/nacosimpl": "v0.3.10",
-        "github.com/oekit/timertask": "v0.6.11",
-        "github.com/oekit/timertask/redis": "v0.5.9",
+        "github.com/oekit/registry/nacos": "v0.5.0",
         "github.com/oekit/tracing": "v0.11.3",
         "github.com/oekit/tracing/gormotel": "v0.1.2",
-        "github.com/oekit/tracing/redisotel": "v0.1.2",
-        "github.com/oekit/workflow": "v0.14.4"
+        "github.com/oekit/tracing/redisotel": "v0.1.2"
       }
     }
   ]
