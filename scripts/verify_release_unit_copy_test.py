@@ -41,8 +41,8 @@ class VerifyReleaseUnitCopyTest(unittest.TestCase):
         p = site / "docs/index.md"
         p.write_text(
             p.read_text(encoding="utf-8").replace(
-                "23 个独立发版的根模块 + 21 个嵌套模块 + 1 个 BOM 伞仓 = 45 个发版单元",
-                "23 个独立发版的 Go 模块（根模块）＋ 21 个嵌套模块，合计 45 个发版单元",
+                "21 个独立发版的根模块 + 20 个嵌套模块 + 1 个 BOM 伞仓 = 42 个发版单元",
+                "21 个独立发版的 Go 模块（根模块）＋ 20 个嵌套模块，合计 42 个发版单元",
             ),
             encoding="utf-8",
         )
@@ -54,8 +54,8 @@ class VerifyReleaseUnitCopyTest(unittest.TestCase):
         p = site / "docs/about/architecture.md"
         p.write_text(
             p.read_text(encoding="utf-8").replace(
-                "23 个独立发版的根模块 + 21 个嵌套模块 + 1 个 BOM 伞仓 = 45 个发版单元",
-                "23 个独立发版的 Go 模块仓库（根模块），另有 21 个嵌套模块各自独立发版，合计 45 个发版单元",
+                "21 个独立发版的根模块 + 20 个嵌套模块 + 1 个 BOM 伞仓 = 42 个发版单元",
+                "21 个独立发版的 Go 模块仓库（根模块），另有 20 个嵌套模块各自独立发版，合计 42 个发版单元",
             ),
             encoding="utf-8",
         )
@@ -67,8 +67,8 @@ class VerifyReleaseUnitCopyTest(unittest.TestCase):
         p = site / "docs/public/llms.txt"
         p.write_text(
             p.read_text(encoding="utf-8").replace(
-                "23 个独立发版的根模块 + 21 个嵌套模块 + 1 个 BOM 伞仓 `oekit` = 45 个发版单元",
-                "23 个独立发版的 Go 模块（根模块），另有 21 个嵌套模块各自独立发版，合计 45 个发版单元",
+                "21 个独立发版的根模块 + 20 个嵌套模块 + 1 个 BOM 伞仓 `oekit` = 42 个发版单元",
+                "21 个独立发版的 Go 模块（根模块），另有 20 个嵌套模块各自独立发版，合计 42 个发版单元",
             ),
             encoding="utf-8",
         )
@@ -114,8 +114,8 @@ class VerifyReleaseUnitCopyTest(unittest.TestCase):
         p = site / "docs/en/index.md"
         p.write_text(
             p.read_text(encoding="utf-8").replace(
-                "23 independently released root modules + 21 nested modules + 1 BOM umbrella repo = 45 release units",
-                "23 independently released root modules + 15 nested modules + 1 BOM umbrella repo = 39 release units",
+                "21 independently released root modules + 20 nested modules + 1 BOM umbrella repo = 42 release units",
+                "21 independently released root modules + 15 nested modules + 1 BOM umbrella repo = 37 release units",
             ),
             encoding="utf-8",
         )
