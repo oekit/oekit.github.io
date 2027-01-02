@@ -14,6 +14,9 @@ title: 迁移指南
 | github.com/oekit/authx（module） | github.com/oekit/kitx | 2027-01-01 改回 kitx（BREAKING，v0.27.0 起：改 import 前缀 + require 抬 v0.27.0；旧 module 路径冻结在 v0.26.4） |
 | github.com/oekit/redis | github.com/oekit/redisx | 2026-10-16 更名（消 go-redis 包名撞车）；旧路径重定向 ≤ v0.4.0 |
 | github.com/oekit/gorm | github.com/oekit/gormx | 2026-10-16 更名（避 gorm.io/gorm 混淆）；旧路径重定向 ≤ v0.2.1 |
+| github.com/oekit/workflow | github.com/oekit/core/workflow | 2027-01-02 并回 core（core v0.26.0，BREAKING：改 import 前缀 + core 抬 v0.26.0；旧顶层模块冻结在 v0.14.4；core#425） |
+| github.com/oekit/timertask（含 /local） | github.com/oekit/concurrency/timertask | 2027-01-02 并回 concurrency（concurrency v0.56.0，BREAKING：改 import 前缀 + concurrency 抬 v0.56.0；旧顶层模块冻结在 v0.6.11；concurrency#608）；Redis 后端同时迁为嵌套模块 github.com/oekit/concurrency/timertask/redis（嵌套 tag timertask/redis/v0.1.0） |
+| github.com/oekit/registry/nacosimpl | github.com/oekit/registry/nacos/nacosimpl | 2027-01-02 并入 registry/nacos 模块（registry/nacos v0.5.0，BREAKING：改 import 前缀 + registry/nacos 抬 v0.5.0；旧嵌套 tag 线冻结在 nacosimpl/v0.3.10；registry#456） |
 
 ### ekit 单体 import → oekit 模块（完整路径映射）
 
@@ -49,13 +52,13 @@ title: 迁移指南
 > bootstrap 的 `bootstrap/nacos`、`bootstrap/obs`、`logx/sink` 等是**独立嵌套模块**
 > （有自己的 tag），不是双层目录残留。
 >
-> **全矩阵共 21 个嵌套模块**（各自独立发版，import 路径即 module 路径）：
+> **全矩阵共 20 个嵌套模块**（各自独立发版，import 路径即 module 路径）：
 > `bootstrap/nacos`、`bootstrap/obs`、`logx/sink`、`logx/hlog`、`logx/hertzlog`、
-> `logx/kitexlog`、`timertask/redis`、`registry/nacosimpl`、`registry/nacos`、
+> `logx/kitexlog`、`concurrency/timertask/redis`、`registry/nacos`、
 > `kitex/observability/tracing/instrumentation/kitexotel`、`kitex/istio`、
 > `tracing/gormotel`、`tracing/redisotel`、`core/transport/hertzbridge`（2026-11-28 治理拆分）、
 > `hertz/crudh`、`hertz/health/redischeck`（2026-11-29 治理拆分）。
-> （原 `kitex/cmd/thrift2openapi` 与 `hertz/validatorh` 已于 2027-01 并回各自根模块——
+> （2027-01-02 三条 RFC 并回（用户拍板）：`workflow` → `core/workflow`、`timertask` → `concurrency/timertask`、`registry/nacosimpl` → `registry/nacos/nacosimpl`——旧顶层模块/旧嵌套 tag 冻结在最后版本；原 `kitex/cmd/thrift2openapi` 与 `hertz/validatorh` 已于 2027-01 并回各自根模块——
 > 合并依赖增量实测 0 模块，import 路径不变，不再是独立嵌套模块。）
 > 它们是**依赖隔离**的载体——只 import 根模块的
 > 消费者不会被拉入这些重依赖（`logx/sink` 隔离 lumberjack、`bootstrap/nacos` 隔离

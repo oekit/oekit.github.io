@@ -9,7 +9,7 @@ title: AI Agent 使用指南
   
 | 入口 | 地址 | 用途 |
 |---|---|---|
-| llms.txt | [oekit.github.io/llms.txt](https://oekit.github.io/llms.txt) | 全矩阵机器可读索引：23 个独立发版的根模块 + 21 个嵌套模块 + 1 个 BOM 伞仓 `oekit` = 45 个发版单元一句话说明 + 全部文档链接，一次抓取即建立全局认知 |
+| llms.txt | [oekit.github.io/llms.txt](https://oekit.github.io/llms.txt) | 全矩阵机器可读索引：21 个独立发版的根模块 + 20 个嵌套模块 + 1 个 BOM 伞仓 `oekit` = 42 个发版单元一句话说明 + 全部文档链接，一次抓取即建立全局认知 |
 | AGENTS.md | 每个仓库根目录 | 该仓的权威开发规范：错误处理/日志/并发的硬规则 + 本仓包清单。改代码前必读 |
 | go doc | `go doc github.com/oekit/` | 接口签名以源码为准；每仓均带测试，可疑用法直接看 _test.go |
 
@@ -104,7 +104,7 @@ title: AI Agent 使用指南
   - **安全扫描（Go CodeQL）**：共享 reusable workflow `codeql-go.yml@main`
     （默认 `security-extended` 查询套件，manual 模式构建根模块 + 全部嵌套子模块）——
     仅 schedule（每周一错峰）+ 手动触发，**绝不挂 PR/push 门禁**，静态安全发现不阻塞合并；
-    已覆盖全矩阵 **23/23 Go 模块仓**。
+    已覆盖全矩阵 **21/21 Go 模块仓**。
   - 新仓接入：拷 `.github` README 里的接入模板，或跑其 `scripts/sync-callers.sh`
     从旧版完整 ci.yml 自动生成。
   - caller 引用 `@main` 即时生效；要锁定稳定性可改为 tag 引用（如 `@v1`）。

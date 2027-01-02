@@ -51,7 +51,7 @@ Migrating from the ekit monolith to oekit: path mapping, API changes, version co
 > etc. are **standalone nested modules** (with their own tags), not leftovers of two-level
 > directories.
 >
-> **The full matrix has 21 nested modules** (each released independently; the import path is the
+> **The full matrix has 20 nested modules** (each released independently; the import path is the
 > module path): `bootstrap/nacos`, `bootstrap/obs`, `logx/sink`, `logx/hlog`, `logx/hertzlog`,
 > `logx/kitexlog`, `timertask/redis`, `registry/nacosimpl`, `registry/nacos`,
 > `kitex/observability/tracing/instrumentation/kitexotel`, `kitex/istio`,

@@ -28,7 +28,7 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 | Services that own their response bodies | `middleware` | `StackConfig{DisableResponseWrap: true}` for one-shot (TraceID→Recovery→AccessLog) or hand-roll with `MinimalMiddleware` | Recovery is still mandatory (Hertz has no default PanicHandler) |
 | Health checks / K8s readiness | `bootstrap/healthz` + `hertz` | liveness/readiness with concurrent checks, panic isolation; call `app.Ready()` only after the business health gate passes | TCP probing only proves the port accepts connections, not business health |
 | K8s client / Lease leader election | `k8s` (+`k8s/leaderelection`) | kubeconfig→KUBECONFIG→in-cluster fallback chain; active/passive single-leader OnStarted/StoppedLeading callbacks | When leadership loss and ctx cancel coincide, leadership loss wins and raises ErrLostLeadership |
-| Composable workflow orchestration | `workflow` | serial/parallel/async/conditional branching + Hook AOP | — |
+| Composable workflow orchestration | `core/workflow` | serial/parallel/async/conditional branching + Hook AOP | — |
 | Real-time messaging channels (WebSocket room broadcast / NATS) | `network/wsutil` (broadcast primitives) + `network/nats` (JetStream); lightweight connection & MQ abstractions `network/conn` `network/mq` | wsutil room broadcast is backpressure-safe (slow connections are skipped on timeout, never stalling the loop) + per-connection bounded `Outbox` (single writer; a slow consumer never blocks the sender); the NATS client is friendly to embedded tests | For lightweight messaging use network — don't pull in httpx's discovery/circuit-breaker heavy semantics; when `Outbox` is full it **only reports, never acts** — backpressure policy is the caller's call |
 
 ### Outbound calls & resilience
@@ -51,7 +51,7 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 | Distributed caching | `data/rediscache` / `redisx` | Redis implementation of CacheAside, pipelined MGet | `redis.Nil` is a miss, not an error |
 | Distributed locks / semaphores | `redisx/distlock` or `etcdx/distlock` (interface contract single-sourced in `pkg/distlock`) | Locker/sentinel set/WithLock defined once in `pkg/distlock` (backend-neutral; errors.Is classifies correctly across packages); auto-renewal via `WithAutoRenew`; Semaphore uses ZSET slots | `Renew` returning false = lock lost; Semaphore fails fast without Redis — no degradation |
 | Generic CRUD / lost-update prevention | `gormx/crud` (HTTP layer `hertz/crudh`) | `NewBaseService[T, ID, Req]`; when the repo implements `TxRepository`, Update automatically uses transactions + FOR UPDATE row-lock reads | A failing afterUpdate hook rolls back the whole operation |
-| Sharded scheduled tasks | `timertask` (add nested `timertask/redis` for distributed) | Single-node `Scheduler` (cron expressions reuse pkg/timex/cron; FakeClock for deterministic assertions); distributed RedisBackend + reliable delivery | Reliable delivery only takes effect once wired into the lifecycle |
+| Sharded scheduled tasks | `concurrency/timertask` (nested `concurrency/timertask/redis` for distributed) | Single-node `Scheduler` (cron expressions reuse pkg/timex/cron; FakeClock for deterministic assertions); distributed RedisBackend + reliable delivery | Reliable delivery only takes effect once wired into the lifecycle |
 
 ### Flow control & protection
 
@@ -81,7 +81,7 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 | Graceful shutdown | `core/lifecycle` (`bootstrap` composition root) | Manager: closer registration / Drain reference counting / per-job timeouts / panic isolation; shutdown order nns deregistration → server.Shutdown | Component Close uniformly `Close(ctx) error` + sync.Once idempotent |
 | ID generation / validation / hashing | `kitx` (renamed back from authx on 2027-01-01) | uidgen (Snowflake singleton + Extract metadata / RFC4122 v4); validator: failed validation Unwraps to BizError 400; hash is non-cryptographic, for cache keys | — |
 | Log backend bridging / file rotation | `logx/sink` · `logx/hlog` · `logx/hertzlog` · `logx/kitexlog` (nested modules, pull in as needed) | file/rotation/multi-target Sink; hlog bridges four backends logrus/zap/zerolog/slog; Kitex klog bridging | Guard against recursion: don't feed the hlog backend back into the framework bridge (kitexlog panic defense) |
-| Service registry & discovery / Nacos config | `registry` (+ nested `registry/nacos`·`registry/nacosimpl`), client facade `nns` | SPI-agnostic: Registrar/Discoverer/ConfigStore + registrymocks test doubles; heavy Nacos deps live in the nested modules | — |
+| Service registry & discovery / Nacos config | `registry` (+ nested `registry/nacos`, which now includes the `nacosimpl` subpackage), client facade `nns` | SPI-agnostic: Registrar/Discoverer/ConfigStore + registrymocks test doubles; heavy Nacos deps live in the nested modules | — |
 
 ### Scenario install lines (copy & paste)
 
@@ -91,7 +91,7 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 - Services that own their response bodies: `go get github.com/oekit/middleware`
 - Health checks / K8s readiness: `go get github.com/oekit/bootstrap github.com/oekit/hertz`
 - K8s client / Lease leader election: `go get github.com/oekit/k8s`
-- Composable workflow orchestration: `go get github.com/oekit/workflow`
+- Composable workflow orchestration: `go get github.com/oekit/core`
 - Real-time messaging channels (WebSocket room broadcast / NATS): `go get github.com/oekit/network`
 - Internal service HTTP calls (discovery + circuit breaking + retry + LB): `go get github.com/oekit/httpx github.com/oekit/nns`
 - Outbound SSRF protection: `go get github.com/oekit/pkg github.com/oekit/httpx`
@@ -104,7 +104,7 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 - Distributed caching: `go get github.com/oekit/data github.com/oekit/redisx`
 - Distributed locks / semaphores: `go get github.com/oekit/redisx github.com/oekit/etcdx github.com/oekit/pkg`
 - Generic CRUD / lost-update prevention: `go get github.com/oekit/gormx github.com/oekit/hertz`
-- Sharded scheduled tasks: `go get github.com/oekit/timertask`
+- Sharded scheduled tasks: `go get github.com/oekit/concurrency`
 - In-process rate limiting / circuit breaking / load shedding: `go get github.com/oekit/concurrency`
 - Distributed rate limiting: `go get github.com/oekit/redisx`
 - HTTP server overload protection: `go get github.com/oekit/middleware`
@@ -226,7 +226,6 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 | [hertz](https://github.com/oekit/hertz) | Hertz runtime integration (module root flattened) — log bridging, lifecycle, SSE/health/metrics, adapters, OTel, crudh/validatorh (based on kitx… | `hertz/AGENTS.md` |
 | [kitex](https://github.com/oekit/kitex) | Kitex ecosystem — log bridging, hot-reloaded governance, lifecycle, BizError bridging, kitexotel, istio (xDS dynamic circuit breaking, formerly the istio micro-repo, now folded in) | `kitex/AGENTS.md` |
 | [middleware](https://github.com/oekit/middleware) | Hertz standard middleware stack (module root mw, two-level directory flattened) + contrib bridges + hmw + SheddingMiddleware adaptive load shedding + chainmw… | `middleware/AGENTS.md` |
-| [workflow](https://github.com/oekit/workflow) | Composable workflow orchestration — serial/parallel/async/conditional branching + Hook AOP | `workflow/AGENTS.md` |
 | [k8s](https://github.com/oekit/k8s) | Kubernetes client wrappers — RESTConfig/Clientset/DynamicClient construction (explicit kubeconfig → KUBECONFIG explicit intent… | `k8s/AGENTS.md` |
 
 ## Data access
@@ -237,7 +236,6 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 | [redisx](https://github.com/oekit/redisx) | Full Redis toolkit — client wrapper (root package), distributed cache cache/, distributed lock distlock (Locker shape-compatible and interchangeable; Renew manual renewal (false = lock lost, not re… | `redisx/AGENTS.md` |
 | [etcdx](https://github.com/oekit/etcdx) | Full etcd toolkit — client wrapper (root package: production defaults / Health probing / Close(ctx) idempotent), service registry & discovery implementation (SPI plugs into registry… | `etcdx/AGENTS.md` |
 | [data](https://github.com/oekit/data) | Data access facade — replicates the ekit data/ capability surface: cache/rediscache/crud/distlock/gormx/redisx… | `data/AGENTS.md` |
-| [timertask](https://github.com/oekit/timertask) | Sharded scheduled tasks (FNV-1a, heartbeat renewal) | `timertask/AGENTS.md` |
 
 ## Communication · Service governance
 
@@ -276,9 +274,8 @@ sourced from [matrix.py](https://github.com/oekit/matrix-tools/blob/main/matrix.
 | logx | `hlog` | logx.Logger implementation on Hertz hlog (structured kv degrades to string concatenation; output format aligned with Hertz hlog) | `go get github.com/oekit/logx/hlog@latest` |
 | logx | `hertzlog` | Hertz log backend bridging — each of the four backends logrus/zap/zerolog/slog implements hlog.FullLogger (dependency isolation; the logx root package pulls in no third-party logging libs) | `go get github.com/oekit/logx/hertzlog@latest` |
 | logx | `kitexlog` | Kitex log backend bridging — adapts logx.Logger to Kitex klog.FullLogger (dependency isolation; the logx root package does not pull in kitex) | `go get github.com/oekit/logx/kitexlog@latest` |
-| timertask | `redis` | timertask's Redis backend — RedisBackend/ShardManager and reliable delivery; go-redis isolated here, root package has zero redis dependencies (since v0.2.0) | `go get github.com/oekit/timertask/redis@latest` |
-| registry | `nacosimpl` | Nacos SPI implementation — Discoverer/ConfigStore/Registrar based on nacos-sdk-go v2 (the heavy nacos-sdk dependency is isolated here; the registry root repo has zero nacos-sdk) | `go get github.com/oekit/registry/nacosimpl@latest` |
-| registry | `nacos` | Nacos client facade — Bootstrap config, client factory and config loading (implements core/config.ConfigSource; pairs with ConfigWatcher for hot reload) | `go get github.com/oekit/registry/nacos@latest` |
+| concurrency | `timertask/redis` | timertask's Redis backend — RedisBackend/ShardManager and reliable delivery; go-redis isolated here (moved to concurrency/timertask/redis when timertask folded back, concurrency#608) | `go get github.com/oekit/concurrency/timertask/redis@latest` |
+| registry | `nacos` | Nacos client facade + SPI implementation (nacosimpl subpackage) — Bootstrap config, client factory and config loading (implements core/config.ConfigSource; pairs with ConfigWatcher for hot reload) | `go get github.com/oekit/registry/nacos@latest` |
 | kitex | `observability/tracing/instrumentation/kitexotel` | Kitex OpenTelemetry tracing integration — client/server suite + metainfo passthrough (the heavy obs-opentelemetry dependency is isolated here; the kitex root repo returns to zero… | `go get github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel@latest` |
 | kitex | `istio` | Kitex xDS / Proxyless / Istio integration bridge — xDS resource manager + dynamic circuit breaking (the heavy kitex-contrib/xds dependency is isolated here; the kitex root repo returns to zero apache/thrift) | `go get github.com/oekit/kitex/istio@latest` |
 
