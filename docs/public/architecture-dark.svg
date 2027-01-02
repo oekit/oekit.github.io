@@ -8,7 +8,7 @@
   <rect x="0" y="0" width="1240" height="1264.0" rx="16" fill="#0D1117"/>
   <rect x="0.5" y="0.5" width="1239" height="1263.0" rx="16" fill="none" stroke="#30363D"/>
   <text x="40" y="48" font-size="26" font-weight="700" fill="#E6EDF3">oekit 模块矩阵 · 架构总览</text>
-  <text x="40" y="74" font-size="13" fill="#9DA7B3">23 个模块仓库（另有 21 个嵌套模块，共 44 个发版模块）· 依赖自底向上 · github.com/oekit</text>
+  <text x="40" y="74" font-size="13" fill="#9DA7B3">21 个模块仓库（另有 20 个嵌套模块，共 41 个发版模块）· 依赖自底向上 · github.com/oekit</text>
   <text x="1200" y="48" font-size="12" fill="#7D8590" text-anchor="end">Go 1.26+ · MIT</text>
   <rect x="32" y="96" width="1176" height="56" rx="10" fill="#0D1117" stroke="#6E7681" stroke-dasharray="6 4"/>
   <text x="620" y="130" font-size="15" font-weight="600" fill="#C9D1D9" text-anchor="middle">你的服务 · 业务微服务（Hertz HTTP / Kitex RPC）</text>
@@ -19,9 +19,6 @@
   <rect x="48" y="214" width="161" height="72" rx="8" fill="#10151D" stroke="#39466F"/>
   <text x="64" y="241" font-size="15" font-weight="600" fill="#A5B4FF">k8s</text>
   <text x="64" y="264" font-size="11.5" fill="#9DA7B3">客户端构建 · Lease 选主</text>
-  <rect x="229" y="214" width="175" height="72" rx="8" fill="#10151D" stroke="#39466F"/>
-  <text x="245" y="241" font-size="15" font-weight="600" fill="#A5B4FF">workflow</text>
-  <text x="245" y="264" font-size="11.5" fill="#9DA7B3">串行/并行/异步编排 · Hook</text>
   <rect x="48" y="312" width="220" height="72" rx="8" fill="#10151D" stroke="#39466F"/>
   <text x="64" y="339" font-size="15" font-weight="600" fill="#A5B4FF">hertz</text>
   <text x="64" y="362" font-size="11.5" fill="#9DA7B3">SSE/health · CRUD Handler · OTel</text>
@@ -52,9 +49,6 @@
   <rect x="689" y="464" width="192" height="72" rx="8" fill="#10151D" stroke="#6B5222"/>
   <text x="705" y="491" font-size="15" font-weight="600" fill="#FFC178">data</text>
   <text x="705" y="514" font-size="11.5" fill="#9DA7B3">门面 · cached 编排 · 两级缓存</text>
-  <rect x="901" y="464" width="150" height="72" rx="8" fill="#10151D" stroke="#6B5222"/>
-  <text x="917" y="491" font-size="15" font-weight="600" fill="#FFC178">timertask</text>
-  <text x="917" y="514" font-size="11.5" fill="#9DA7B3">分片定时 · 心跳续约</text>
   <line x1="620" y1="552" x2="620" y2="570" stroke="#6E7681" stroke-width="1.5" marker-end="url(#arr-gray)"/>
   <rect x="32" y="580.0" width="1176" height="220" rx="12" fill="#0F1D18" stroke="#2B5245"/>
   <text x="48" y="604.0" font-size="13" font-weight="700" fill="#5EEAB4">通信 · 服务治理</text>
@@ -95,18 +89,18 @@
   <text x="64" y="1055" font-size="10" fill="#7D8590">errors · stringx · slicex · enumx · convert · encoding · jsonrepair · httpjson</text>
   <text x="64" y="1067" font-size="10" fill="#7D8590">mathx · pathx · pagination · ptrx · timex · bloomx · cache · container</text>
   <text x="64" y="1079" font-size="10" fill="#7D8590">contextx · bufiox · strmap · singleflighttest · urlguard · cli · pack</text>
-  <rect x="494" y="1018" width="204" height="72" rx="8" fill="#10151D" stroke="#3D444D"/>
+  <rect x="494" y="1018" width="274" height="72" rx="8" fill="#10151D" stroke="#3D444D"/>
   <text x="510" y="1045" font-size="15" font-weight="600" fill="#E6EDF3">concurrency</text>
-  <text x="510" y="1068" font-size="11.5" fill="#9DA7B3">GoSafe · singleflight · retry</text>
-  <rect x="718" y="1018" width="164" height="72" rx="8" fill="#10151D" stroke="#3D444D"/>
-  <text x="734" y="1045" font-size="15" font-weight="600" fill="#E6EDF3">logx</text>
-  <text x="734" y="1068" font-size="11.5" fill="#9DA7B3">统一门面 · 多后端 · Sink</text>
-  <rect x="48" y="1116" width="248" height="72" rx="8" fill="#10151D" stroke="#3D444D"/>
+  <text x="510" y="1068" font-size="11.5" fill="#9DA7B3">GoSafe · singleflight · retry · timertask</text>
+  <rect x="788" y="1018" width="164" height="72" rx="8" fill="#10151D" stroke="#3D444D"/>
+  <text x="804" y="1045" font-size="15" font-weight="600" fill="#E6EDF3">logx</text>
+  <text x="804" y="1068" font-size="11.5" fill="#9DA7B3">统一门面 · 多后端 · Sink</text>
+  <rect x="48" y="1116" width="274" height="72" rx="8" fill="#10151D" stroke="#3D444D"/>
   <text x="64" y="1143" font-size="15" font-weight="600" fill="#E6EDF3">core</text>
-  <text x="64" y="1166" font-size="11.5" fill="#9DA7B3">config · transport/chain · lifecycle</text>
-  <rect x="316" y="1116" width="150" height="72" rx="8" fill="#10151D" stroke="#3D444D"/>
-  <text x="332" y="1143" font-size="15" font-weight="600" fill="#E6EDF3">kitx</text>
-  <text x="332" y="1166" font-size="11.5" fill="#9DA7B3">UUID/雪花 · 校验门面</text>
+  <text x="64" y="1166" font-size="11.5" fill="#9DA7B3">config · transport · lifecycle · workflow</text>
+  <rect x="342" y="1116" width="150" height="72" rx="8" fill="#10151D" stroke="#3D444D"/>
+  <text x="358" y="1143" font-size="15" font-weight="600" fill="#E6EDF3">kitx</text>
+  <text x="358" y="1166" font-size="11.5" fill="#9DA7B3">UUID/雪花 · 校验门面</text>
   <line x1="269" y1="348" x2="285" y2="348" stroke="#7D94F7" stroke-width="1.5" marker-end="url(#arr-blue)"/>
   <path d="M 773 310 C 673 299, 492 299, 352 310" fill="none" stroke="#7D94F7" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr-blue)"/>
   <line x1="222" y1="750" x2="238" y2="750" stroke="#4ADE9E" stroke-width="1.5" marker-end="url(#arr-teal)"/>
