@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T15:17:12Z",
+  "generatedAt": "2027-01-02T01:08:24Z",
   "org": "oekit",
   "modules": [
     {
@@ -1472,7 +1472,7 @@
     },
     {
       "module": "kitex",
-      "latest": "v0.17.0",
+      "latest": "v0.18.0",
       "nested": [
         {
           "path": "istio",
@@ -1510,6 +1510,22 @@
         "tracing"
       ],
       "breakingIndex": [
+        {
+          "version": "v0.18.0",
+          "line": "BREAKING：`registry/kitex` → `registry`、`nns/kitex` → `nns` 路径拍平（import 路径变更、导出符号与签名零变化；消费方别名 registrykitex / nnskitex 不变，仅换 import 路径）；包名对齐 hertz 孪生（package registry / nns），SPI import 统一 `ereg` 别名（kr…"
+        },
+        {
+          "version": "v0.18.0",
+          "line": "BREAKING：`cmd/thrift2openapi` → `thrift2openapi` 路径拍平（go install 行变更，package main 内容零变化）——cmd/ 是全 org 唯一的 cmd 目录、单子项，本仓其余根包全部单层、清单里也是唯一带 cmd/ 前缀的包条目，与 registry/kitex 同病多一层零信息（#570）"
+        },
+        {
+          "version": "v0.18.0",
+          "line": "BREAKING：`observability/metrics/instrumentation/kitexprom` → `kitexprom` 路径拍平（import 路径变更，package kitexprom 签名零变化）——根包里唯一 4 层深路径，hertz 孪生 hertzotel / hertztracer 全单层；kitexotel 因嵌套模块路径被 module 身份钉死不参与…"
+        },
+        {
+          "version": "v0.18.0",
+          "line": "api-lifecycle / api-compat 承诺自 v0.18.0 起算（import / go install 路径 breaking，kitexmeta v0.6.0 迁移先例同口径）（#570）"
+        },
         {
           "version": "v0.17.0",
           "line": "BREAKING：`cmd/thrift2openapi` 并回根模块——删除嵌套 go.mod（合并零新依赖模块：thriftgo / yaml.v3 已在根 require 图内）；import 路径不变，下游把 require 从 `github.com/oekit/kitex/cmd/thrift2openapi` 改为 `github.com/oekit/kitex` 即可，原嵌套 t…"
@@ -1583,7 +1599,7 @@
   ],
   "verifiedCombos": [
     {
-      "tag": "v0.20.3",
+      "tag": "v0.20.4",
       "modules": {
         "github.com/oekit/bootstrap": "v0.9.7",
         "github.com/oekit/bootstrap/nacos": "v0.3.30",
@@ -1595,8 +1611,8 @@
         "github.com/oekit/etcdx": "v0.7.5",
         "github.com/oekit/gormx": "v0.24.1",
         "github.com/oekit/hertz": "v0.24.0",
-        "github.com/oekit/hertz/crudh": "v0.2.1",
-        "github.com/oekit/hertz/health/redischeck": "v0.1.3",
+        "github.com/oekit/hertz/crudh": "v0.2.2",
+        "github.com/oekit/hertz/health/redischeck": "v0.1.4",
         "github.com/oekit/hertz/hertzotel": "v0.1.5",
         "github.com/oekit/hertz/hertztracer": "v0.1.4",
         "github.com/oekit/hertz/render": "v0.1.4",
